@@ -1,0 +1,32 @@
+from app.db import SessionLocal
+from app.models import Academy, Region
+
+
+def test_region_academy_roundtrip() -> None:
+    session = SessionLocal()
+    try:
+        sido = Region(name="서울특별시", level="sido")
+        session.add(sido)
+        session.flush()
+
+        dong = Region(name="역삼동", level="dong", parent_id=sido.id)
+        session.add(dong)
+        session.flush()
+
+        academy = Academy(
+            name="테스트학원",
+            region_id=dong.id,
+            tuition_fee=300000,
+            capacity=50,
+            instructor_count=5,
+        )
+        session.add(academy)
+        session.flush()
+
+        fetched = session.get(Academy, academy.id)
+        assert fetched is not None
+        assert fetched.region_id == dong.id
+        assert fetched.tuition_fee == 300000
+    finally:
+        session.rollback()
+        session.close()
