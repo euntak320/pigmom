@@ -23,6 +23,7 @@
 
 - "간단한 작업"과 "큰 작업"의 경계가 애매하면 plan 쪽으로 기운다 (plan 문서를 쓰는 비용은 작고, 잘못된 구조적 변경을 되돌리는 비용은 크다).
 - plan 문서 템플릿은 별도 결정 예정 (`docs/exec-plans/`).
+- **기본적인 패키지/런타임 설치(Python, Node 패키지, Docker, DB 엔진 등 개발에 필요한 표준 도구)는 사람에게 묻지 않고 바로 진행한다.** (예: winget/npm/pip install 등) 단, 시크릿/자격증명이 필요하거나 시스템 전역 설정을 바꾸는 설치는 7장 guardrails를 따른다.
 
 ## 3. 기술 스택
 
@@ -101,7 +102,11 @@ python -m venv .venv                          # 가상환경 생성 (최초 1회
 ./.venv/Scripts/python.exe -m pytest -q                          # 테스트
 ./.venv/Scripts/python.exe -m ruff check .                       # lint
 ./.venv/Scripts/python.exe -m black .                             # format
+./.venv/Scripts/python.exe -m alembic revision --autogenerate -m "..."  # 마이그레이션 생성
+./.venv/Scripts/python.exe -m alembic upgrade head                      # 마이그레이션 적용
 ```
+
+**로컬 DB**: PostgreSQL 16을 시스템에 직접 설치(서비스명 `postgresql-x64-16`)해서 사용합니다 (Docker는 이 머신에서 가상화 미지원으로 사용 불가). 접속 정보는 `backend/.env`(`.env.example` 참고).
 
 ## 9. 사람에게 확인이 필요한 시점
 
@@ -117,3 +122,4 @@ python -m venv .venv                          # 가상환경 생성 (최초 1회
 - 최초 작성: 제품 컨셉 합의 단계 / 기술 스택·자율성 수준 미결정 상태의 초안
 - 2026-06-27: repository 구조(`docs/design-docs/`, `docs/exec-plans/`) 실체화. 자율성 수준(B), 기술스택(Next.js+FastAPI+PostgreSQL), 코드 스타일, 테스트 정책, 커밋/PR 규칙 확정. guardrails 보강. 8장은 스캐폴딩 생성 전까지 보류.
 - 2026-06-27: guardrails에 "git push 금지(커밋·로컬 머지는 허용)", "작업 진행 여부 확인 질문 금지" 추가.
+- 2026-06-27: 기본 패키지/런타임 설치는 확인 없이 진행하도록 2장에 추가.
