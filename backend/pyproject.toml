@@ -6,6 +6,7 @@ exclude = ["alembic/versions"]
 [tool.black]
 line-length = 100
 target-version = ["py312"]
+extend-exclude = "alembic/"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
