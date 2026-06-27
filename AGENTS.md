@@ -1,0 +1,119 @@
+# AGENTS.md
+
+> 이 문서는 AI 에이전트(Claude 등)가 이 코드베이스에서 작업할 때 따라야 할 규칙을 정의합니다.
+> **이 문서는 초안입니다.** 아래 TODO 항목들이 결정되면 채워 넣어야 합니다.
+
+## 0. 프로젝트 개요
+
+- 프로젝트: 학원분석앱 — 학부모 대상 학원 비교/탐색 서비스
+- 제품 컨셉 상세: [`docs/design-docs/core-beliefs.md`](docs/design-docs/core-beliefs.md) 참고
+- 이 문서를 읽기 전에 위 core-beliefs.md를 먼저 읽을 것
+
+## 1. 작업 시작 전 체크리스트
+
+에이전트는 새로운 작업을 시작하기 전 다음을 확인해야 합니다.
+
+1. `docs/design-docs/core-beliefs.md` — 제품 전제 확인
+2. `docs/exec-plans/active/` — 현재 진행 중인 작업이 있는지 확인 (중복 작업 방지)
+3. `docs/exec-plans/tech-debt-tracker.md` — 알려진 기술 부채 확인
+
+## 2. 에이전트 자율성 수준
+
+**확정: (B)** 간단한 작업은 plan 없이 바로 진행, 구조적으로 영향이 큰 변경(DB 스키마, 외부 데이터 연동 방식, 인증/결제 등)은 `docs/exec-plans/active/`에 plan 문서를 먼저 작성하고 사람 승인 후 진행합니다.
+
+- "간단한 작업"과 "큰 작업"의 경계가 애매하면 plan 쪽으로 기운다 (plan 문서를 쓰는 비용은 작고, 잘못된 구조적 변경을 되돌리는 비용은 크다).
+- plan 문서 템플릿은 별도 결정 예정 (`docs/exec-plans/`).
+
+## 3. 기술 스택
+
+**확정:**
+
+| 영역 | 선택 |
+|---|---|
+| 프론트엔드 | TypeScript / Next.js |
+| 백엔드 | Python / FastAPI |
+| DB | PostgreSQL |
+
+- 지역 계층 구조(시/도 → 시/군/구 → 동)는 PostgreSQL에서 FK/인덱스 기반으로 모델링. 필요 시 PostGIS 확장 도입은 별도 plan 문서로 사람 승인 후 진행.
+- 세부 아키텍처(폴더 구조, API 설계, 배포 등)는 별도 ARCHITECTURE.md 문서에서 확정.
+
+## 4. 코드 스타일 / 컨벤션
+
+**확정:**
+
+| 영역 | 도구 |
+|---|---|
+| 프론트엔드 (Next.js/TS) | ESLint + Prettier (기본 설정) |
+| 백엔드 (FastAPI/Python) | ruff + black (기본 설정) |
+
+- 둘 다 커뮤니티 기본값을 그대로 사용하고, 별도 커스텀 규칙은 필요성이 생길 때 합의 후 추가합니다 (지금은 추가 그뉴얼 없음).
+- 커밋 전 린트/포맷이 통과해야 합니다.
+
+## 5. 테스트 정책
+
+**확정:** 프론트엔드·백엔드 동일한 기준 적용 — 새로운 비즈니스 로직/API 엔드포인트는 테스트를 동반해야 합니다.
+
+- 백엔드: FastAPI 엔드포인트, 데이터 파싱/비교 로직은 pytest로 테스트 작성 (필수).
+- 프론트엔드: 핵심 사용자 흐름에 대한 컴포넌트/통합 테스트 작성 (필수). 단순 표시용 컴포넌트는 생략 가능.
+- 커버리지 % 같은 정량 기준은 아직 정하지 않음 — 필요해지면 별도 논의.
+- 버그 수정 시 회귀 테스트를 같이 추가합니다.
+
+## 6. 커밋 / PR 규칙
+
+**확정:**
+
+- 커밋 메시지는 [Conventional Commits](https://www.conventionalcommits.org/) 형식 (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:` 등) 사용.
+- 하나의 커밋/PR은 논리적으로 한 가지 변경만 담습니다 (기능 추가와 무관한 리팩토링을 같은 커밋에 섞지 않음).
+- PR은 작업 단위로 작게 나눠서 올립니다. 큰 작업이라 plan 문서가 있는 경우, PR 본문에 해당 plan 문서 링크를 남깁니다.
+- 머지 전 린트(4장)·테스트(5장) 통과 필수.
+
+## 7. 금지사항 (Guardrails)
+
+확정된 항목:
+
+- 학원정보공시 데이터 외의 출처(예: 학부모 후기, 비공식 크롤링 등)는 **임의로 추가하지 않는다.** 데이터 소스 확장은 반드시 `docs/design-docs/core-beliefs.md` 업데이트 + 사람 승인을 거친다.
+- 비교/정렬은 공시된 정량적 수치(수강료, 정원, 강사 수, 수강과정 등)만 사용한다. "추천", "합격률", "만족도" 등 공시되지 않거나 주관적 판단이 들어간 항목은 점수화·배지·추천 마크 등 어떤 형태로도 노출하지 않는다 (확정 사항, core-beliefs.md 3장 참고).
+- 프로덕션 DB 직접 수정 금지 (마이그레이션을 통해서만 변경)
+- 시크릿/API 키를 코드나 커밋에 포함하지 않는다.
+- `.env` 등 시크릿 파일은 `.gitignore`에서 항상 제외 상태를 유지한다 (FastAPI/Next.js 둘 다 환경변수로 DB 접속정보·API 키 관리).
+- PostgreSQL 스키마 변경은 마이그레이션 도구(예: Alembic)를 통해서만 한다. 수동 ALTER/직접 DDL 실행 금지.
+- `npm audit`/`pip` 의존성 추가 시 알려지지 않은 패키지를 임의로 추가하지 않는다 (특히 공시 데이터 크롤링/파싱 관련 패키지는 신뢰도 확인 후 사람 승인).
+- **git push 금지.** 커밋·머지(로컬)는 진행해도 되지만, 원격으로 push하는 행위는 항상 금지한다. push는 사람이 직접 한다.
+- **작업 진행 여부를 묻는 질문 금지.** "계속 이어서 작업할까요?", "여기서 끊을까요?" 같은 진행 여부 확인 질문은 하지 않는다. 작업 범위가 명확하면 끝까지 진행한다. (단, 9장에 명시된 — 구조적으로 영향이 큰 결정이 필요한 — 경우는 예외이며 이때는 "진행할지"가 아니라 "어떤 선택을 할지"를 묻는다.)
+
+## 8. 자주 쓰는 명령어
+
+**프론트엔드 (`frontend/`)**
+
+```bash
+npm install        # 의존성 설치
+npm run dev         # 개발 서버
+npm run build       # 빌드
+npm run lint        # ESLint
+```
+
+**백엔드 (`backend/`)**
+
+```bash
+python -m venv .venv                          # 가상환경 생성 (최초 1회)
+./.venv/Scripts/python.exe -m pip install -r requirements.txt   # 의존성 설치
+./.venv/Scripts/python.exe -m uvicorn app.main:app --reload     # 개발 서버
+./.venv/Scripts/python.exe -m pytest -q                          # 테스트
+./.venv/Scripts/python.exe -m ruff check .                       # lint
+./.venv/Scripts/python.exe -m black .                             # format
+```
+
+## 9. 사람에게 확인이 필요한 시점
+
+다음 경우 작업을 멈추고 사람에게 확인을 받습니다.
+
+- core-beliefs.md에 TODO로 표시된 항목과 관련된 결정이 필요할 때
+- 데이터 모델(DB 스키마) 변경
+- 외부 데이터 연동 방식 변경
+- 비교/랭킹 로직 등 사용자에게 직접 노출되는 판단 기준 구현
+
+## 변경 이력
+
+- 최초 작성: 제품 컨셉 합의 단계 / 기술 스택·자율성 수준 미결정 상태의 초안
+- 2026-06-27: repository 구조(`docs/design-docs/`, `docs/exec-plans/`) 실체화. 자율성 수준(B), 기술스택(Next.js+FastAPI+PostgreSQL), 코드 스타일, 테스트 정책, 커밋/PR 규칙 확정. guardrails 보강. 8장은 스캐폴딩 생성 전까지 보류.
+- 2026-06-27: guardrails에 "git push 금지(커밋·로컬 머지는 허용)", "작업 진행 여부 확인 질문 금지" 추가.

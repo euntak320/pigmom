@@ -1,0 +1,21 @@
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# backend
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/
+
+# env / secrets
+.env
+*.env
+!.env.example
+!*/.env.example
+
+# editor / os
+.DS_Store
+.vscode/
