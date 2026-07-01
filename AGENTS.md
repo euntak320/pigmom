@@ -104,6 +104,8 @@ python -m venv .venv                          # 가상환경 생성 (최초 1회
 ./.venv/Scripts/python.exe -m black .                             # format
 ./.venv/Scripts/python.exe -m alembic revision --autogenerate -m "..."  # 마이그레이션 생성
 ./.venv/Scripts/python.exe -m alembic upgrade head                      # 마이그레이션 적용
+./.venv/Scripts/python.exe -m scripts.load_academies --codes B10        # 서울 학원 데이터 적재
+./.venv/Scripts/python.exe -m scripts.load_academies                    # 전국 적재
 ```
 
 **로컬 DB**: PostgreSQL 16을 시스템에 직접 설치(서비스명 `postgresql-x64-16`)해서 사용합니다 (Docker는 이 머신에서 가상화 미지원으로 사용 불가). 접속 정보는 `backend/.env`(`.env.example` 참고).
