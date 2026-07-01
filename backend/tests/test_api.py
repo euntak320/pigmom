@@ -18,9 +18,9 @@ def test_list_regions_and_academies() -> None:
         session.add(dong)
         session.flush()
 
-        cheap = Academy(name="A학원", region_id=dong.id, tuition_fee=100000)
-        expensive = Academy(name="B학원", region_id=dong.id, tuition_fee=500000)
-        session.add_all([cheap, expensive])
+        small = Academy(name="A학원", region_id=dong.id, capacity=10)
+        large = Academy(name="B학원", region_id=dong.id, capacity=100)
+        session.add_all([small, large])
         session.commit()
 
         try:
@@ -29,14 +29,14 @@ def test_list_regions_and_academies() -> None:
             assert any(r["id"] == dong.id for r in regions_resp.json())
 
             academies_resp = client.get(
-                "/academies", params={"region_id": dong.id, "sort_by": "tuition_fee"}
+                "/academies", params={"region_id": dong.id, "sort_by": "capacity"}
             )
             assert academies_resp.status_code == 200
             names = [a["name"] for a in academies_resp.json()]
             assert names == ["A학원", "B학원"]
         finally:
-            session.delete(cheap)
-            session.delete(expensive)
+            session.delete(small)
+            session.delete(large)
             session.flush()
             session.delete(dong)
             session.delete(sido)

@@ -16,7 +16,7 @@ def test_region_academy_roundtrip() -> None:
         academy = Academy(
             name="테스트학원",
             region_id=dong.id,
-            tuition_fee=300000,
+            tuition_fee_raw="월 300,000원",
             capacity=50,
             instructor_count=5,
         )
@@ -26,7 +26,7 @@ def test_region_academy_roundtrip() -> None:
         fetched = session.get(Academy, academy.id)
         assert fetched is not None
         assert fetched.region_id == dong.id
-        assert fetched.tuition_fee == 300000
+        assert fetched.tuition_fee_raw == "월 300,000원"
     finally:
         session.rollback()
         session.close()
