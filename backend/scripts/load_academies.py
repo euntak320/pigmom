@@ -82,11 +82,14 @@ def load_atpt(session, client: httpx.Client, atpt_code: str, page_size: int) -> 
 
         for row in rows:
             # 시/군/구 — 행정구역명에서 추출 (예: "서울특별시 강남구")
-            admst = row.get("ADMST_ZONE_NM", "").strip()
+            admst = (row.get("ADMST_ZONE_NM") or "").strip()
             sigungu_name = admst.split()[-1] if admst else "기타"
             sigungu_id = get_or_create_region(session, sigungu_name, "sigungu", sido_id)
 
-            aca_asnum = row.get("ACA_ASNUM", "").strip() or None
+            def s(val) -> str | None:
+                return (val or "").strip() or None
+
+            aca_asnum = s(row.get("ACA_ASNUM"))
             if aca_asnum:
                 existing = session.scalars(
                     select(Academy).where(Academy.aca_asnum == aca_asnum)
@@ -96,17 +99,17 @@ def load_atpt(session, client: httpx.Client, atpt_code: str, page_size: int) -> 
 
             academy = Academy(
                 aca_asnum=aca_asnum,
-                name=row.get("ACA_NM", "").strip(),
+                name=s(row.get("ACA_NM")) or "",
                 region_id=sigungu_id,
-                registration_status=row.get("REG_STTUS_NM", "").strip() or None,
-                capacity=int(row["TOFOR_SMTOT"]) if row.get("TOFOR_SMTOT", "").strip() else None,
-                field_name=row.get("REALM_SC_NM", "").strip() or None,
-                series_name=row.get("LE_ORD_NM", "").strip() or None,
-                course_name=row.get("LE_CRSE_NM", "").strip() or None,
-                tuition_fee_raw=row.get("PSNBY_THCC_CNTNT", "").strip() or None,
-                tuition_disclosed=parse_bool(row.get("THCC_OTHBC_YN", "")),
-                is_dormitory=parse_bool(row.get("BRHS_ACA_YN", "")),
-                road_address=row.get("FA_RDNMA", "").strip() or None,
+                registration_status=s(row.get("REG_STTUS_NM")),
+                capacity=row.get("TOFOR_SMTOT") or None,
+                field_name=s(row.get("REALM_SC_NM")),
+                series_name=s(row.get("LE_ORD_NM")),
+                course_name=s(row.get("LE_CRSE_NM")),
+                tuition_fee_raw=s(row.get("PSNBY_THCC_CNTNT")),
+                tuition_disclosed=parse_bool(row.get("THCC_OTHBC_YN") or ""),
+                is_dormitory=parse_bool(row.get("BRHS_ACA_YN") or ""),
+                road_address=s(row.get("FA_RDNMA")),
             )
             session.add(academy)
             total += 1
