@@ -131,6 +131,10 @@ def main() -> None:
     parser.add_argument("--page-size", type=int, default=1000)
     args = parser.parse_args()
 
+    if args.page_size > 1000:
+        print("오류: --page-size는 1000을 초과할 수 없습니다 (NEIS API 제한).")
+        sys.exit(1)
+
     invalid = [c for c in args.codes if c not in ATPT_CODES]
     if invalid:
         print(f"알 수 없는 교육청 코드: {invalid}")
