@@ -20,8 +20,9 @@
 }
 
 .logo {
+  font-family: var(--font-jua), sans-serif;
   font-size: var(--fs-lg);
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .logoAccent {

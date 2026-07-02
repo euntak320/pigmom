@@ -4,6 +4,17 @@
   text-align: center;
 }
 
+.heroEyebrow {
+  display: inline-block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+  border-radius: 999px;
+  padding: var(--sp-xs) var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+
 .title {
   font-size: var(--fs-xxl);
   line-height: 1.3;

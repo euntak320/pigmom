@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import { Jua, Noto_Sans_KR } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import styles from "./layout.module.css";
@@ -8,6 +8,12 @@ const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-sans-kr",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+});
+
+const jua = Jua({
+  variable: "--font-jua",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -22,12 +28,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={notoSansKr.variable}>
+    <html lang="ko" className={`${notoSansKr.variable} ${jua.variable}`}>
       <body className={styles.body}>
         <header className={styles.header}>
           <div className={`container ${styles.headerInner}`}>
             <Link href="/" className={styles.logo}>
-              학원<span className={styles.logoAccent}>비교</span>
+              <span aria-hidden="true">🏫</span> 학원
+              <span className={styles.logoAccent}>비교</span>
             </Link>
             <nav className={styles.nav}>
               <Link href="/">홈</Link>
@@ -39,8 +46,9 @@ export default function RootLayout({
         <footer className={styles.footer}>
           <div className="container">
             <p>
-              데이터 출처: 학원정보공시(NEIS) 공식 공시 데이터 · 공시된 정량
-              수치만 제공하며 추천·평가 정보는 포함하지 않습니다.
+              <span aria-hidden="true">🧾</span> 데이터 출처: 학원정보공시(NEIS)
+              공식 공시 데이터 · 공시된 정량 수치만 제공하며 추천·평가 정보는
+              포함하지 않아요.
             </p>
           </div>
         </footer>

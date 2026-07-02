@@ -64,13 +64,13 @@ export default function CompareChart({ academies }: { academies: Academy[] }) {
         title="정원 (명)"
         labels={labels}
         values={academies.map((a) => a.capacity)}
-        color="#2563eb"
+        color="#f26b5b"
       />
       <StatChart
         title="강사 수 (명)"
         labels={labels}
         values={academies.map((a) => a.instructor_count)}
-        color="#0ea5e9"
+        color="#4aa397"
       />
     </div>
   );

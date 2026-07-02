@@ -1,14 +1,16 @@
 :root {
-  /* 색상 */
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-primary-soft: #eff6ff;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
+  /* 색상 — 따뜻하고 친근한 톤 (학부모 타겟) */
+  --background: #fdf8f2;
+  --foreground: #443a33;
+  --color-primary: #f26b5b;
+  --color-primary-dark: #d94f3f;
+  --color-primary-soft: #fdeee9;
+  --color-accent: #4aa397;
+  --color-accent-soft: #e8f5f2;
+  --color-muted: #97877b;
+  --color-border: #f0e2d6;
   --color-card: #ffffff;
-  --color-danger: #dc2626;
+  --color-danger: #d64545;
 
   /* 글자 크기 토큰 (데스크톱 기본값) */
   --fs-xs: 0.75rem;
@@ -26,9 +28,9 @@
   --sp-xl: 40px;
   --sp-xxl: 64px;
 
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-card: 0 2px 8px rgba(120, 84, 60, 0.08);
   --container-max: 1120px;
   --header-h: 64px;
 
@@ -116,6 +118,15 @@ select,
 input {
   font: inherit;
   color: inherit;
+}
+
+/* 제목은 둥글고 친근한 서체 */
+h1,
+h2,
+h3 {
+  font-family: var(--font-jua), var(--font-noto-sans-kr), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 /* 공통 레이아웃 유틸 */
