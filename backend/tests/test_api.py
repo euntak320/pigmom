@@ -18,8 +18,8 @@ def test_list_regions_and_academies() -> None:
         session.add(dong)
         session.flush()
 
-        small = Academy(name="A학원", region_id=dong.id, capacity=10)
-        large = Academy(name="B학원", region_id=dong.id, capacity=100)
+        small = Academy(name="A학원", region_id=dong.id, capacity=10, field_name="보습")
+        large = Academy(name="B학원", region_id=dong.id, capacity=100, field_name="보습")
         session.add_all([small, large])
         session.commit()
 
@@ -32,8 +32,36 @@ def test_list_regions_and_academies() -> None:
                 "/academies", params={"region_id": dong.id, "sort_by": "capacity"}
             )
             assert academies_resp.status_code == 200
-            names = [a["name"] for a in academies_resp.json()]
+            body = academies_resp.json()
+            assert body["total"] == 2
+            names = [a["name"] for a in body["items"]]
             assert names == ["A학원", "B학원"]
+
+            desc_resp = client.get(
+                "/academies",
+                params={"region_id": dong.id, "sort_by": "capacity", "order": "desc"},
+            )
+            assert [a["name"] for a in desc_resp.json()["items"]] == ["B학원", "A학원"]
+
+            paged_resp = client.get(
+                "/academies",
+                params={"region_id": dong.id, "sort_by": "capacity", "limit": 1, "offset": 1},
+            )
+            paged = paged_resp.json()
+            assert paged["total"] == 2
+            assert [a["name"] for a in paged["items"]] == ["B학원"]
+
+            fields_resp = client.get("/academies/fields", params={"region_id": dong.id})
+            assert fields_resp.status_code == 200
+            assert fields_resp.json() == ["보습"]
+
+            detail_resp = client.get(f"/academies/{small.id}")
+            assert detail_resp.status_code == 200
+            assert detail_resp.json()["name"] == "A학원"
+
+            ids_resp = client.get("/academies", params=[("ids", small.id), ("ids", large.id)])
+            assert ids_resp.status_code == 200
+            assert {a["id"] for a in ids_resp.json()["items"]} == {small.id, large.id}
         finally:
             session.delete(small)
             session.delete(large)
@@ -43,3 +71,8 @@ def test_list_regions_and_academies() -> None:
             session.commit()
     finally:
         session.close()
+
+
+def test_get_academy_not_found() -> None:
+    resp = client.get("/academies/999999999")
+    assert resp.status_code == 404
