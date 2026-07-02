@@ -1,0 +1,64 @@
+.pageTitle {
+  font-size: var(--fs-xl);
+  padding-top: var(--sp-xl);
+  margin-bottom: var(--sp-lg);
+}
+
+.chartSection {
+  margin-bottom: var(--sp-lg);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--sp-md);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  min-width: 140px;
+}
+
+.table thead th {
+  background: var(--color-primary-soft);
+  font-size: var(--fs-md);
+}
+
+.table tbody th {
+  color: var(--color-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tuitionCell {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 320px;
+}
+
+.link {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.error {
+  padding-top: var(--sp-xl);
+  color: var(--color-danger);
+}
+
+.hint {
+  padding-top: var(--sp-xl);
+  color: var(--color-muted);
+}

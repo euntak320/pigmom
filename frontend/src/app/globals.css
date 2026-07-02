@@ -1,12 +1,86 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 색상 */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-card: #ffffff;
+  --color-danger: #dc2626;
+
+  /* 글자 크기 토큰 (데스크톱 기본값) */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-xxl: 2.5rem;
+
+  /* 여백 토큰 (데스크톱 기본값) */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 40px;
+  --sp-xxl: 64px;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --container-max: 1120px;
+  --header-h: 64px;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+/* 태블릿: 768px ~ 1023px */
+@media (max-width: 1023px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.5rem;
+    --fs-xxl: 2rem;
+    --sp-xl: 32px;
+    --sp-xxl: 48px;
+  }
+}
+
+/* 모바일: < 768px */
+@media (max-width: 767px) {
+  :root {
+    --fs-md: 0.9375rem;
+    --fs-lg: 1.0625rem;
+    --fs-xl: 1.25rem;
+    --fs-xxl: 1.625rem;
+    --sp-md: 12px;
+    --sp-lg: 16px;
+    --sp-xl: 24px;
+    --sp-xxl: 32px;
+    --header-h: 56px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* 반응형 토큰 변화 시 간단한 트랜지션 (AGENTS.md 4.5장) */
+body *,
+body {
+  transition:
+    font-size 0.2s ease,
+    padding 0.2s ease,
+    margin 0.2s ease,
+    gap 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body *,
+  body {
+    transition: none;
   }
 }
 
@@ -26,15 +100,10 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--fs-md);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
@@ -42,8 +111,23 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* 공통 레이아웃 유틸 */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--sp-lg);
+  padding-right: var(--sp-lg);
+}
+
+/* Swiper 페이지네이션 색상 */
+.swiper-pagination-bullet-active {
+  background: var(--color-primary);
 }

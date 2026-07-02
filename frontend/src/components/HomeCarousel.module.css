@@ -1,0 +1,26 @@
+.swiper {
+  padding-bottom: var(--sp-xl);
+}
+
+.card {
+  height: 100%;
+  min-height: 180px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.cardTitle {
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+}
+
+.cardBody {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}

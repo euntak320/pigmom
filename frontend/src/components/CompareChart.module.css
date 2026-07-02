@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-md);
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartCard {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-md);
+}
+
+.chartTitle {
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-sm);
+}
+
+.canvasWrap {
+  position: relative;
+  height: 260px;
+}
