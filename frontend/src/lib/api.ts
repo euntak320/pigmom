@@ -1,4 +1,4 @@
-import type { Academy, Region, SortKey, User } from "./types";
+import type { Academy, Group, Region, SortKey, User } from "./types";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -84,4 +84,16 @@ export function fetchMe(): Promise<User> {
 
 export function logout(): Promise<{ status: string }> {
   return mutate("/auth/logout", "POST");
+}
+
+export function joinGroup(regionId: number): Promise<Group> {
+  return mutate<Group>("/groups/join", "POST", { region_id: regionId });
+}
+
+export function leaveGroup(groupId: number): Promise<{ status: string }> {
+  return mutate(`/groups/${groupId}/leave`, "POST");
+}
+
+export function fetchMyGroups(): Promise<Group[]> {
+  return apiFetch<Group[]>("/groups/mine", { credentials: "include" });
 }

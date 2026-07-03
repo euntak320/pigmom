@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.academies import router as academies_router
 from app.api.auth import router as auth_router
+from app.api.groups import router as groups_router
 from app.api.regions import router as regions_router
 from app.config import settings
 
@@ -17,6 +18,7 @@ app.add_middleware(
 app.include_router(regions_router)
 app.include_router(academies_router)
 app.include_router(auth_router)
+app.include_router(groups_router)
 
 
 @app.get("/health")

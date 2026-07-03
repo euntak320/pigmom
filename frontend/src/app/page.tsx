@@ -1,4 +1,5 @@
 import HomeCarousel from "@/components/HomeCarousel";
+import JoinGroupPanel from "@/components/JoinGroupPanel";
 import RegionSelector from "@/components/RegionSelector";
 import styles from "./page.module.css";
 
@@ -18,6 +19,13 @@ export default function Home() {
           광고도, 후기도 아닌 학원정보공시 공식 데이터 — 수강료, 정원, 강사
           수를 있는 그대로 보여 드려요.
         </p>
+      </section>
+
+      <section className={styles.searchCard} aria-label="우리 동네 모임 가입">
+        <h2 className={styles.sectionTitle}>
+          <span aria-hidden="true">👋</span> 우리 동네 모임 가입하기
+        </h2>
+        <JoinGroupPanel />
       </section>
 
       <section className={styles.searchCard} aria-label="지역으로 학원 찾기">

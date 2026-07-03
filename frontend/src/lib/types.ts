@@ -33,3 +33,10 @@ export interface User {
   profile_image_url: string | null;
   home_region_id: number | null;
 }
+
+export interface Group {
+  id: number;
+  region_id: number;
+  name: string;
+  created_at: string;
+}
