@@ -7,6 +7,7 @@ from app.api.comments import comments_router, posts_router as post_comments_rout
 from app.api.groups import router as groups_router
 from app.api.posts import router as posts_router
 from app.api.regions import router as regions_router
+from app.api.reviews import router as reviews_router
 from app.config import settings
 
 app = FastAPI(title="academy-api")
@@ -24,6 +25,7 @@ app.include_router(groups_router)
 app.include_router(posts_router)
 app.include_router(post_comments_router)
 app.include_router(comments_router)
+app.include_router(reviews_router)
 
 
 @app.get("/health")

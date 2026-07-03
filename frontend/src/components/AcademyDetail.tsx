@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { fetchAcademy } from "@/lib/api";
 import type { Academy } from "@/lib/types";
+import ReviewForm from "./ReviewForm";
+import ReviewList from "./ReviewList";
 import styles from "./AcademyDetail.module.css";
 
 function Row({ label, value }: { label: string; value: string | null }) {
@@ -20,6 +22,7 @@ export default function AcademyDetail({ id }: { id: number }) {
     academy?: Academy;
     error?: true;
   } | null>(null);
+  const [reviewsVersion, setReviewsVersion] = useState(0);
   const validId = Number.isInteger(id);
 
   useEffect(() => {
@@ -35,7 +38,7 @@ export default function AcademyDetail({ id }: { id: number }) {
     return () => {
       cancelled = true;
     };
-  }, [id, validId]);
+  }, [id, validId, reviewsVersion]);
 
   const current = result && result.id === id ? result : null;
   const academy = current?.academy ?? null;
@@ -67,6 +70,11 @@ export default function AcademyDetail({ id }: { id: number }) {
           {academy.field_name && (
             <span className={styles.badge}>{academy.field_name}</span>
           )}
+          <span className={styles.ratingBadge}>
+            {academy.average_rating != null
+              ? `⭐ ${academy.average_rating.toFixed(1)} (${academy.review_count})`
+              : "아직 평점 없음"}
+          </span>
         </header>
 
         <section className={styles.section}>
@@ -115,6 +123,15 @@ export default function AcademyDetail({ id }: { id: number }) {
           ) : (
             <p className={styles.hint}>수강료가 공시되지 않은 학원입니다.</p>
           )}
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>리뷰</h2>
+          <ReviewList academyId={academy.id} refreshKey={reviewsVersion} />
+          <ReviewForm
+            academyId={academy.id}
+            onCreated={() => setReviewsVersion((v) => v + 1)}
+          />
         </section>
       </article>
     </div>

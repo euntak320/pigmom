@@ -22,6 +22,8 @@ export interface Academy {
   tuition_disclosed: boolean | null;
   is_dormitory: boolean | null;
   road_address: string | null;
+  average_rating: number | null;
+  review_count: number;
 }
 
 export type SortKey = "capacity" | "instructor_count";
@@ -61,6 +63,15 @@ export interface Comment {
   id: number;
   post_id: number;
   author_id: number;
+  body: string;
+  created_at: string;
+}
+
+export interface Review {
+  id: number;
+  academy_id: number;
+  author_name: string;
+  rating: number;
   body: string;
   created_at: string;
 }

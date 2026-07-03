@@ -1,5 +1,5 @@
 from app.db import SessionLocal
-from app.models import Academy, Comment, Group, GroupMembership, Post, Region, User
+from app.models import Academy, Comment, Group, GroupMembership, Post, Region, Review, User
 
 
 def test_user_roundtrip() -> None:
@@ -93,6 +93,35 @@ def test_post_comment_roundtrip() -> None:
         assert fetched_post.academy_id is None
         assert fetched_comment is not None
         assert fetched_comment.post_id == post.id
+    finally:
+        session.rollback()
+        session.close()
+
+
+def test_review_roundtrip() -> None:
+    session = SessionLocal()
+    try:
+        sido = Region(name="서울특별시", level="sido")
+        session.add(sido)
+        session.flush()
+
+        dong = Region(name="역삼동", level="dong", parent_id=sido.id)
+        session.add(dong)
+        session.flush()
+
+        academy = Academy(name="테스트학원", region_id=dong.id)
+        session.add(academy)
+        session.flush()
+
+        review = Review(academy_id=academy.id, author_name="익명맘", rating=4.5, body="친절해요")
+        session.add(review)
+        session.flush()
+
+        fetched = session.get(Review, review.id)
+        assert fetched is not None
+        assert fetched.academy_id == academy.id
+        assert fetched.rating == 4.5
+        assert fetched.created_at is not None
     finally:
         session.rollback()
         session.close()

@@ -1,4 +1,4 @@
-import type { Academy, Comment, Group, Page, Post, Region, SortKey, User } from "./types";
+import type { Academy, Comment, Group, Page, Post, Region, Review, SortKey, User } from "./types";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -144,4 +144,19 @@ export function createComment(postId: number, body: string): Promise<Comment> {
 
 export function deleteComment(id: number): Promise<{ status: string }> {
   return mutate(`/comments/${id}`, "DELETE");
+}
+
+export function fetchReviews(academyId: number): Promise<Review[]> {
+  return getJson<Review[]>(`/academies/${academyId}/reviews`);
+}
+
+export function createReview(
+  academyId: number,
+  input: { authorName: string; rating: number; body: string },
+): Promise<Review> {
+  return mutate<Review>(`/academies/${academyId}/reviews`, "POST", {
+    author_name: input.authorName,
+    rating: input.rating,
+    body: input.body,
+  });
 }

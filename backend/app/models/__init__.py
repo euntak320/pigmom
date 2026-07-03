@@ -4,6 +4,7 @@ from app.models.group import Group
 from app.models.group_membership import GroupMembership
 from app.models.post import Post
 from app.models.region import Region
+from app.models.review import Review
 from app.models.user import User
 
-__all__ = ["Region", "Academy", "User", "Group", "GroupMembership", "Post", "Comment"]
+__all__ = ["Region", "Academy", "User", "Group", "GroupMembership", "Post", "Comment", "Review"]

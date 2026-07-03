@@ -3,14 +3,28 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
-from app.models import Academy
+from app.models import Academy, Review
 
 router = APIRouter(prefix="/academies", tags=["academies"])
 
 SORTABLE = {"capacity", "instructor_count"}
 
 
-def _serialize(a: Academy) -> dict:
+def _rating_stats(session: Session, academy_ids: list[int]) -> dict[int, dict]:
+    if not academy_ids:
+        return {}
+    stmt = (
+        select(Review.academy_id, func.avg(Review.rating), func.count(Review.id))
+        .where(Review.academy_id.in_(academy_ids))
+        .group_by(Review.academy_id)
+    )
+    return {
+        academy_id: {"average_rating": round(avg, 1), "review_count": count}
+        for academy_id, avg, count in session.execute(stmt).all()
+    }
+
+
+def _serialize(a: Academy, rating: dict | None = None) -> dict:
     return {
         "id": a.id,
         "aca_asnum": a.aca_asnum,
@@ -26,6 +40,8 @@ def _serialize(a: Academy) -> dict:
         "tuition_disclosed": a.tuition_disclosed,
         "is_dormitory": a.is_dormitory,
         "road_address": a.road_address,
+        "average_rating": rating["average_rating"] if rating else None,
+        "review_count": rating["review_count"] if rating else 0,
     }
 
 
@@ -58,7 +74,8 @@ def list_academies(
         stmt = stmt.order_by(Academy.id)
 
     academies = session.scalars(stmt.limit(limit).offset(offset)).all()
-    return {"total": total, "items": [_serialize(a) for a in academies]}
+    stats = _rating_stats(session, [a.id for a in academies])
+    return {"total": total, "items": [_serialize(a, stats.get(a.id)) for a in academies]}
 
 
 @router.get("/fields")
@@ -77,4 +94,5 @@ def get_academy(academy_id: int, session: Session = Depends(get_session)):
     academy = session.get(Academy, academy_id)
     if academy is None:
         raise HTTPException(status_code=404, detail="academy not found")
-    return _serialize(academy)
+    stats = _rating_stats(session, [academy.id])
+    return _serialize(academy, stats.get(academy.id))

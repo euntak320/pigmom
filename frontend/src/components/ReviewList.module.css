@@ -1,0 +1,49 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-lg);
+}
+
+.item {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--sp-sm);
+}
+
+.itemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.author {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.rating {
+  font-size: var(--fs-sm);
+  color: var(--color-primary-dark);
+}
+
+.body {
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.date {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.hint,
+.error {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--sp-lg);
+}
+
+.error {
+  color: var(--color-danger);
+}
