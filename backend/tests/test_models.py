@@ -1,5 +1,5 @@
 from app.db import SessionLocal
-from app.models import Academy, Group, GroupMembership, Region, User
+from app.models import Academy, Comment, Group, GroupMembership, Post, Region, User
 
 
 def test_user_roundtrip() -> None:
@@ -52,6 +52,47 @@ def test_group_membership_roundtrip() -> None:
         assert fetched.group_id == group.id
         assert fetched.user_id == user.id
         assert fetched.joined_at is not None
+    finally:
+        session.rollback()
+        session.close()
+
+
+def test_post_comment_roundtrip() -> None:
+    session = SessionLocal()
+    try:
+        sido = Region(name="서울특별시", level="sido")
+        session.add(sido)
+        session.flush()
+
+        dong = Region(name="역삼동", level="dong", parent_id=sido.id)
+        session.add(dong)
+        session.flush()
+
+        group = Group(region_id=dong.id, name="역삼동 모임")
+        session.add(group)
+        session.flush()
+
+        author = User(nickname="역삼동돼지엄마", oauth_provider="google", oauth_sub="google-sub-2")
+        session.add(author)
+        session.flush()
+
+        post = Post(
+            author_id=author.id, group_id=group.id, title="영어학원 정보", body="공유합니다"
+        )
+        session.add(post)
+        session.flush()
+
+        comment = Comment(post_id=post.id, author_id=author.id, body="감사합니다")
+        session.add(comment)
+        session.flush()
+
+        fetched_post = session.get(Post, post.id)
+        fetched_comment = session.get(Comment, comment.id)
+        assert fetched_post is not None
+        assert fetched_post.group_id == group.id
+        assert fetched_post.academy_id is None
+        assert fetched_comment is not None
+        assert fetched_comment.post_id == post.id
     finally:
         session.rollback()
         session.close()

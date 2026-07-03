@@ -1,0 +1,48 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.item {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--sp-sm);
+}
+
+.body {
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--sp-xs);
+}
+
+.date {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.deleteButton {
+  border: none;
+  background: none;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  color: var(--color-danger);
+}
+
+.hint,
+.error {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}

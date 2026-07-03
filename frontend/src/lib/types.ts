@@ -26,6 +26,11 @@ export interface Academy {
 
 export type SortKey = "capacity" | "instructor_count";
 
+export interface Page<T> {
+  total: number;
+  items: T[];
+}
+
 export interface User {
   id: number;
   nickname: string;
@@ -38,5 +43,24 @@ export interface Group {
   id: number;
   region_id: number;
   name: string;
+  created_at: string;
+}
+
+export interface Post {
+  id: number;
+  author_id: number;
+  group_id: number;
+  academy_id: number | null;
+  title: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Comment {
+  id: number;
+  post_id: number;
+  author_id: number;
+  body: string;
   created_at: string;
 }
