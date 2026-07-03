@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { fetchAcademy } from "@/lib/api";
+import { formatTuitionFeeRaw } from "@/lib/tuition";
 import type { Academy } from "@/lib/types";
 import ReviewForm from "./ReviewForm";
 import ReviewList from "./ReviewList";
@@ -119,7 +120,9 @@ export default function AcademyDetail({ id }: { id: number }) {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>수강료 공시</h2>
           {academy.tuition_disclosed && academy.tuition_fee_raw ? (
-            <p className={styles.tuition}>{academy.tuition_fee_raw}</p>
+            <p className={styles.tuition}>
+              {formatTuitionFeeRaw(academy.tuition_fee_raw)}
+            </p>
           ) : (
             <p className={styles.hint}>수강료가 공시되지 않은 학원입니다.</p>
           )}

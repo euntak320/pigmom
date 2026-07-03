@@ -18,9 +18,9 @@ const jua = Jua({
 });
 
 export const metadata: Metadata = {
-  title: "학원비교 — 공시 데이터로 비교하는 우리 동네 학원",
+  title: "돼지엄마 — 우리 동네 학부모 커뮤니티",
   description:
-    "학원정보공시 공식 데이터를 기반으로 동네 학원을 검색하고 수강료·정원·강사 수를 비교하세요.",
+    "동네 학부모들과 학원·과외 정보를 나누고 모임에 가입해 보세요. 학원정보공시 기반 학원 검색·비교 기능도 함께 제공합니다.",
 };
 
 export default function RootLayout({
@@ -34,8 +34,8 @@ export default function RootLayout({
         <header className={styles.header}>
           <div className={`container ${styles.headerInner}`}>
             <Link href="/" className={styles.logo}>
-              <span aria-hidden="true">🏫</span> 학원
-              <span className={styles.logoAccent}>비교</span>
+              <span aria-hidden="true">🐷</span> 돼지
+              <span className={styles.logoAccent}>엄마</span>
             </Link>
             <div className={styles.headerRight}>
               <nav className={styles.nav}>
@@ -50,9 +50,12 @@ export default function RootLayout({
         <footer className={styles.footer}>
           <div className="container">
             <p>
-              <span aria-hidden="true">🧾</span> 데이터 출처: 학원정보공시(NEIS)
-              공식 공시 데이터 · 공시된 정량 수치만 제공하며 추천·평가 정보는
-              포함하지 않아요.
+              <span aria-hidden="true">💬</span> 게시글·댓글은 동네 학부모들이 직접
+              작성한 정보이며, 학원정보공시(NEIS) 공식 데이터와는 별개입니다.
+            </p>
+            <p>
+              <span aria-hidden="true">🧾</span> 학원 찾기·비교 기능은 학원정보공시
+              공시된 정량 수치만 제공하며 추천·평가 정보는 포함하지 않아요.
             </p>
           </div>
         </footer>

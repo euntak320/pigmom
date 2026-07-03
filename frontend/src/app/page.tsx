@@ -11,13 +11,12 @@ export default function Home() {
           <span aria-hidden="true">👩‍👧</span> 초등·중등 자녀를 둔 학부모님을 위한
         </p>
         <h1 className={styles.title}>
-          우리 아이 학원,
+          우리 동네 <em className={styles.titleAccent}>돼지엄마</em>들과
           <br />
-          <em className={styles.titleAccent}>공시 데이터</em>로 꼼꼼하게
+          학원·과외 정보 나누기
         </h1>
         <p className={styles.subtitle}>
-          광고도, 후기도 아닌 학원정보공시 공식 데이터 — 수강료, 정원, 강사
-          수를 있는 그대로 보여 드려요.
+          동네 모임에 가입하고 게시글과 댓글로 우리 아이 학원 정보를 주고받으세요.
         </p>
       </section>
 

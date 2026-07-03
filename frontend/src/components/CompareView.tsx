@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAcademiesByIds } from "@/lib/api";
+import { formatTuitionFeeRaw } from "@/lib/tuition";
 import type { Academy } from "@/lib/types";
 import CompareChart from "./CompareChart";
 import styles from "./CompareView.module.css";
@@ -109,7 +110,7 @@ export default function CompareView({ ids }: { ids: number[] }) {
               {academies.map((a) => (
                 <td key={a.id} className={styles.tuitionCell}>
                   {a.tuition_disclosed && a.tuition_fee_raw
-                    ? a.tuition_fee_raw
+                    ? formatTuitionFeeRaw(a.tuition_fee_raw)
                     : "비공개"}
                 </td>
               ))}
