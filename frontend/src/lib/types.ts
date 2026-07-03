@@ -25,3 +25,11 @@ export interface Academy {
 }
 
 export type SortKey = "capacity" | "instructor_count";
+
+export interface User {
+  id: number;
+  nickname: string;
+  email: string | null;
+  profile_image_url: string | null;
+  home_region_id: number | null;
+}

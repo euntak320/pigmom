@@ -6,5 +6,6 @@ psycopg[binary]
 pydantic-settings
 pytest
 httpx
+pyjwt
 ruff
 black

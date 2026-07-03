@@ -1,0 +1,18 @@
+.wrap {
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  padding-top: var(--sp-xxl);
+  padding-bottom: var(--sp-xxl);
+}
+
+.title {
+  font-family: var(--font-jua), sans-serif;
+  font-size: var(--fs-xl);
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: var(--fs-md);
+}

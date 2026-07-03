@@ -1,4 +1,4 @@
-import type { Academy, Region, SortKey } from "./types";
+import type { Academy, Region, SortKey, User } from "./types";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -8,12 +8,30 @@ export interface AcademyPage {
   items: Academy[];
 }
 
-async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`);
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    ...init,
+    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+  });
   if (!res.ok) {
     throw new Error(`API ${path} failed: ${res.status}`);
   }
+  if (res.status === 204) {
+    return undefined as T;
+  }
   return res.json();
+}
+
+function getJson<T>(path: string): Promise<T> {
+  return apiFetch<T>(path);
+}
+
+function mutate<T>(path: string, method: string, body?: unknown): Promise<T> {
+  return apiFetch<T>(path, {
+    method,
+    credentials: "include",
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
 }
 
 export function fetchRegions(parentId?: number): Promise<Region[]> {
@@ -54,4 +72,16 @@ export async function fetchAcademiesByIds(ids: number[]): Promise<Academy[]> {
   const query = ids.map((id) => `ids=${id}`).join("&");
   const page = await getJson<AcademyPage>(`/academies?${query}`);
   return page.items;
+}
+
+export function loginUrl(provider: "google" | "kakao"): string {
+  return `${API_BASE}/auth/${provider}/login`;
+}
+
+export function fetchMe(): Promise<User> {
+  return apiFetch<User>("/auth/me", { credentials: "include" });
+}
+
+export function logout(): Promise<{ status: string }> {
+  return mutate("/auth/logout", "POST");
 }

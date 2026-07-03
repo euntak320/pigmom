@@ -8,5 +8,20 @@ class Settings(BaseSettings):
     neis_api_key: str = "sample"  # open.neis.go.kr 발급 키로 교체
     cors_origins: list[str] = ["http://localhost:3000"]  # 프론트 개발 서버
 
+    frontend_base_url: str = "http://localhost:3000"
+
+    jwt_secret_key: str = "dev-secret-change-me"  # 프로덕션에서는 반드시 .env로 교체
+    jwt_algorithm: str = "HS256"
+    jwt_expires_minutes: int = 60 * 24 * 14  # 2주
+    cookie_secure: bool = False  # 프로덕션(HTTPS)에서는 True
+
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:8000/auth/google/callback"
+
+    kakao_client_id: str = ""
+    kakao_client_secret: str = ""
+    kakao_redirect_uri: str = "http://localhost:8000/auth/kakao/callback"
+
 
 settings = Settings()

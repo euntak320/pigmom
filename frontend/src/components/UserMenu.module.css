@@ -1,0 +1,29 @@
+.loginLink {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.nickname {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.logout {
+  border: none;
+  background: none;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.logout:hover {
+  color: var(--color-primary);
+}

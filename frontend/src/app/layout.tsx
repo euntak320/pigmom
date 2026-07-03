@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jua, Noto_Sans_KR } from "next/font/google";
 import Link from "next/link";
+import UserMenu from "@/components/UserMenu";
 import "./globals.css";
 import styles from "./layout.module.css";
 
@@ -36,10 +37,13 @@ export default function RootLayout({
               <span aria-hidden="true">🏫</span> 학원
               <span className={styles.logoAccent}>비교</span>
             </Link>
-            <nav className={styles.nav}>
-              <Link href="/">홈</Link>
-              <Link href="/academies">학원 찾기</Link>
-            </nav>
+            <div className={styles.headerRight}>
+              <nav className={styles.nav}>
+                <Link href="/">홈</Link>
+                <Link href="/academies">학원 찾기</Link>
+              </nav>
+              <UserMenu />
+            </div>
           </div>
         </header>
         <main className={styles.main}>{children}</main>

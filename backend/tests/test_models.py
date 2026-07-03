@@ -1,5 +1,27 @@
 from app.db import SessionLocal
-from app.models import Academy, Region
+from app.models import Academy, Region, User
+
+
+def test_user_roundtrip() -> None:
+    session = SessionLocal()
+    try:
+        user = User(
+            email="mom@example.com",
+            nickname="역삼동돼지엄마",
+            oauth_provider="google",
+            oauth_sub="google-sub-123",
+        )
+        session.add(user)
+        session.flush()
+
+        fetched = session.get(User, user.id)
+        assert fetched is not None
+        assert fetched.nickname == "역삼동돼지엄마"
+        assert fetched.oauth_provider == "google"
+        assert fetched.created_at is not None
+    finally:
+        session.rollback()
+        session.close()
 
 
 def test_region_academy_roundtrip() -> None:

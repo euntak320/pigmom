@@ -29,6 +29,12 @@
   color: var(--color-primary);
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-lg);
+}
+
 .nav {
   display: flex;
   gap: var(--sp-lg);
