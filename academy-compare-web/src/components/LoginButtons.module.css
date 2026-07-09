@@ -1,0 +1,37 @@
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.google {
+  background: #fff;
+  color: var(--ink);
+}
+
+.google:hover {
+  background: var(--line-2);
+}
+
+.kakao {
+  background: #fee500;
+  border-color: #fee500;
+  color: #191600;
+}
+
+.kakao:hover {
+  filter: brightness(0.96);
+}

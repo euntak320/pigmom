@@ -1,0 +1,160 @@
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-pop);
+}
+
+.thumb {
+  height: 170px;
+  flex: none;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--line-2),
+    var(--line-2) 7px,
+    var(--line) 7px,
+    var(--line) 14px
+  );
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.compact .thumb {
+  height: 150px;
+}
+
+.body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--brand-050);
+  color: var(--brand-700);
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name:hover {
+  color: var(--brand-700);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.rate {
+  color: var(--ink);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.rate svg {
+  color: var(--amber);
+}
+
+.noRate {
+  color: var(--faint);
+}
+
+.address {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 500;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line-2);
+}
+
+.fee {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.fee b {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.feeUnknown {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cmpBtn {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand-700);
+  background: var(--brand-050);
+  padding: 9px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cmpBtn.on {
+  background: var(--brand);
+  color: #fff;
+}
+
+.cmpBtn:disabled {
+  background: var(--line-2);
+  color: var(--faint);
+  cursor: not-allowed;
+}

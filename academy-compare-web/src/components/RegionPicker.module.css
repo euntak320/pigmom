@@ -1,0 +1,80 @@
+.picker {
+  display: flex;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid var(--brand-100);
+  border-radius: 16px;
+  padding: 10px 10px 10px 20px;
+  box-shadow: 0 14px 30px -18px rgba(23, 195, 163, 0.5);
+  align-items: end;
+}
+
+@media (max-width: 767px) {
+  .picker {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.select {
+  border: none;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 6px 0;
+}
+
+.select:disabled {
+  color: var(--faint);
+}
+
+.button {
+  flex: none;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 13px 22px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  background: var(--line);
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .button {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+.compact {
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}

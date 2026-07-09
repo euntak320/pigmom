@@ -6,7 +6,10 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://academy:academy@localhost:5432/academy"
     neis_api_key: str = "sample"  # open.neis.go.kr 발급 키로 교체
-    cors_origins: list[str] = ["http://localhost:3000"]  # 프론트 개발 서버
+    cors_origins: list[str] = [
+        "http://localhost:3000",  # 돼지엄마 프론트 개발 서버
+        "http://localhost:3100",  # 다니고(academy-compare-web) 프론트 개발 서버
+    ]
 
     frontend_base_url: str = "http://localhost:3000"
 
