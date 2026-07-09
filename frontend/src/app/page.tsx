@@ -11,7 +11,7 @@ export default function Home() {
           <span aria-hidden="true">👩‍👧</span> 초등·중등 자녀를 둔 학부모님을 위한
         </p>
         <h1 className={styles.title}>
-          우리 동네 <em className={styles.titleAccent}>돼지엄마</em>들과
+          우리 동네 <em className={styles.titleAccent}>엄마</em>들과
           <br />
           학원·과외 정보 나누기
         </h1>

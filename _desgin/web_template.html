@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+
+<title>다니고 — 웹 버전</title>
+<style>/*
+Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+*/
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 900;
+	font-display: swap;
+	src: local('Pretendard Black'), url("9c130122-de46-4e2c-8599-7c7b597b7f46") format('woff2'), url("0ed0d175-47e3-4c9d-a051-e7271f7380c5") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 800;
+	font-display: swap;
+	src: local('Pretendard ExtraBold'), url("cb5efba2-369c-4c50-a0fd-7ddd82eb2d33") format('woff2'), url("226782d7-de99-4acb-9b81-01a8ab6f3216") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 700;
+	font-display: swap;
+	src: local('Pretendard Bold'), url("2b7d9395-6fe8-4c27-9557-372361ecdadf") format('woff2'), url("391460f9-e810-4882-9f4c-2b408c29f209") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 600;
+	font-display: swap;
+	src: local('Pretendard SemiBold'), url("5b9e447b-b568-432e-8b00-ade6f35ecfe5") format('woff2'), url("811717ad-25c6-438c-989a-02933d966124") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 500;
+	font-display: swap;
+	src: local('Pretendard Medium'), url("4c65a50d-401c-4078-943d-0f767ffef7f0") format('woff2'), url("1ef3fd2b-93d9-4a8d-83dc-04bf3849af5c") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 400;
+	font-display: swap;
+	src: local('Pretendard Regular'), url("b0938575-d5fe-46f4-8ff1-592277670f32") format('woff2'), url("fd91562f-05f1-4862-bb72-c66ab896144e") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 300;
+	font-display: swap;
+	src: local('Pretendard Light'), url("f89f3482-2d8e-4616-a0d1-d13f22de6c80") format('woff2'), url("98d55d1a-cd60-413a-b0de-9e770fbd7817") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 200;
+	font-display: swap;
+	src: local('Pretendard ExtraLight'), url("e45f1ca9-6214-4056-b57e-baadd4ca72f3") format('woff2'), url("2e43cd03-f765-44ec-bea8-8888d750d677") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 100;
+	font-display: swap;
+	src: local('Pretendard Thin'), url("8267f49f-301c-43ea-be97-5f6c9ae24505") format('woff2'), url("244ec8e8-90ff-46d3-8817-68b252518601") format('woff');
+}
+</style>
+<style>
+  :root{
+    --brand:#17c3a3; --brand-600:#12a58a; --brand-700:#0e8874;
+    --brand-050:#e7f8f3; --brand-100:#cdf0e7;
+    --ink:#152a26; --ink-2:#41544f; --muted:#7d8f8a; --faint:#a9b7b2;
+    --line:#e9edeb; --line-2:#f1f4f3; --bg:#f4f7f6; --card:#ffffff;
+    --amber:#ffb020; --coral:#ff7a66;
+    --shadow: 0 24px 60px -22px rgba(20,50,44,.28), 0 8px 20px -12px rgba(20,50,44,.14);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{ background:#e7ecea; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+
+  .block{ position:absolute; container-type: inline-size; }
+  .label{ font-size:15px; font-weight:700; color:#33403c; margin-bottom:14px; display:flex; align-items:center; gap:9px;}
+  .label .dot{ width:9px; height:9px; border-radius:50%; background:var(--brand);}
+  .label .sub{ font-weight:500; color:#8b9994; font-size:13px;}
+
+  .page{ width:100%; background:var(--bg); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); border:1px solid #dfe6e3; }
+
+  /* ---------- hamburger (mobile only) ---------- */
+  .whamburger{ display:none; width:26px; height:26px; flex-direction:column; justify-content:center; gap:5px; cursor:pointer; flex:none;}
+  .whamburger i{ display:block; height:2px; border-radius:2px; background:var(--ink);}
+
+  /* ================= RESPONSIVE (container queries — each frame responds to its own width) ================= */
+  @container (max-width: 1024px){
+    .whd{ padding:0 28px; gap:20px;}
+    .wnav{ gap:18px;}
+    .hero-web{ flex-direction:column; padding:40px 28px; gap:32px;}
+    .hero-web h1{ font-size:32px;}
+    .hero-search{ max-width:none;}
+    .hero-visual{ width:100%;}
+    .sect{ padding:40px 28px;}
+    .promo-web{ margin:0 28px; padding:32px;}
+    .wcats{ grid-template-columns:repeat(3,1fr);}
+    .wgrid, .wgrid3{ grid-template-columns:repeat(2,1fr);}
+    .find-wrap{ flex-direction:column; padding:28px;}
+    .filters{ width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+    .fbox{ margin-bottom:0;}
+    .detail-body{ flex-direction:column; padding:28px; gap:28px;}
+    .dside{ width:100%;}
+    .side-card{ position:static;}
+    .teach-grid{ grid-template-columns:1fr;}
+    .cmp-wrap{ padding:28px;}
+    .cmp-scroll{ overflow-x:auto;}
+    .cmp-head-web, .cmp-r-web{ min-width:900px;}
+    .login-web{ height:auto;}
+    .lw-form{ width:100%;}
+  }
+  @container (max-width: 640px){
+    .whd{ padding:0 20px;}
+    .wnav{ display:none;}
+    .whd-right .wbtn-ghost{ display:none;}
+    .whamburger{ display:flex;}
+    .hero-web{ padding:32px 20px;}
+    .hero-web h1{ font-size:25px;}
+    .hero-web p{ font-size:14px;}
+    .hero-stats{ flex-wrap:wrap; gap:18px 28px;}
+    .hero-visual{ grid-template-columns:1fr 1fr;}
+    .hv-card.tall .hv-ph{ height:180px;}
+    .sect{ padding:32px 20px;}
+    .sect-head h2{ font-size:20px;}
+    .wcats{ grid-template-columns:repeat(3,1fr); gap:10px;}
+    .wcat{ padding:16px 6px;}
+    .wcat .cn{ font-size:12px;}
+    .wgrid, .wgrid3{ grid-template-columns:1fr;}
+    .promo-web{ margin:0 20px; flex-direction:column; align-items:flex-start; gap:18px; padding:26px;}
+    .promo-web h3{ font-size:20px;}
+    footer.wfoot{ flex-direction:column; gap:14px; align-items:flex-start; padding:28px 20px;}
+    .find-wrap{ padding:20px;}
+    .filters{ grid-template-columns:1fr;}
+    .selbar{ flex-direction:column; gap:12px; align-items:stretch; text-align:center;}
+    .detail-hero{ height:220px;}
+    .detail-crumb{ left:20px;}
+    .detail-body{ padding:20px;}
+    .dtitle-web h1{ font-size:24px;}
+    .info-grid{ grid-template-columns:1fr;}
+    .info-row-web{ padding-left:0 !important; padding-right:0 !important;}
+    .cmp-wrap{ padding:20px;}
+    .cmp-title{ flex-direction:column; align-items:flex-start; gap:8px;}
+    .login-web{ flex-direction:column;}
+    .lw-visual{ padding:36px 24px;}
+    .lw-form-wrap{ padding:28px 24px;}
+  }
+
+  /* ---------- header ---------- */
+  .whd{ height:78px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; padding:0 48px; gap:40px;}
+  .wlogo{ font-size:23px; font-weight:800; letter-spacing:-.03em; color:var(--brand-700); flex:none;}
+  .wlogo b{ color:var(--brand);}
+  .wnav{ display:flex; gap:34px; flex:1;}
+  .wnav a{ font-size:15px; font-weight:700; color:var(--ink-2); text-decoration:none; padding:8px 0; position:relative;}
+  .wnav a.on{ color:var(--ink);}
+  .wnav a.on::after{ content:""; position:absolute; left:0; right:0; bottom:-27px; height:3px; background:var(--brand); border-radius:3px 3px 0 0;}
+  .whd-right{ display:flex; align-items:center; gap:14px; flex:none;}
+  .wbtn-ghost{ font-size:14px; font-weight:700; color:var(--ink-2); padding:10px 18px; border-radius:10px; border:1px solid var(--line);}
+  .wbtn{ font-size:14px; font-weight:700; color:#fff; background:var(--brand); padding:11px 20px; border-radius:10px;}
+
+  /* ---------- hero ---------- */
+  .hero-web{ display:flex; align-items:center; padding:64px 48px; gap:56px; background:linear-gradient(160deg,#e7f8f3 0%,#f4f7f6 62%);}
+  .hero-web .txt{ flex:1;}
+  .hero-web h1{ font-size:44px; font-weight:800; letter-spacing:-.03em; line-height:1.32;}
+  .hero-web h1 em{ font-style:normal; color:var(--brand-700);}
+  .hero-web p{ font-size:16px; color:var(--ink-2); font-weight:500; margin-top:16px; line-height:1.6;}
+  .hero-search{ margin-top:30px; display:flex; gap:10px; background:#fff; border:1.5px solid var(--brand-100); border-radius:16px; padding:8px 8px 8px 20px; box-shadow:0 14px 30px -18px rgba(23,195,163,.5); max-width:560px;}
+  .hero-search svg{ color:var(--brand); flex:none; align-self:center;}
+  .hero-search span{ flex:1; align-self:center; font-size:15px; color:var(--muted); font-weight:500;}
+  .hero-search .go{ background:var(--brand); color:#fff; font-size:14.5px; font-weight:800; padding:13px 22px; border-radius:11px;}
+  .hero-stats{ display:flex; gap:36px; margin-top:34px;}
+  .hero-stats div b{ font-size:26px; font-weight:800; color:var(--ink); display:block;}
+  .hero-stats div span{ font-size:12.5px; color:var(--muted); font-weight:700;}
+  .hero-visual{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .hv-card{ background:#fff; border-radius:18px; padding:16px; box-shadow:var(--shadow); border:1px solid var(--line);}
+  .hv-ph{ height:130px; border-radius:12px; background:repeating-linear-gradient(45deg,#eef2f0,#eef2f0 7px,#e5eae7 7px,#e5eae7 14px); display:grid; place-items:center; color:#9fb0aa; font-size:11px; font-weight:600;}
+  .hv-card.tall{ grid-row: span 2;}
+  .hv-card.tall .hv-ph{ height:290px;}
+  .hv-mini{ display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; font-weight:700; color:var(--ink-2);}
+  .hv-mini .r{ color:var(--amber); display:flex; gap:2px;}
+
+  /* categories */
+  .sect{ padding:56px 48px;}
+  .sect-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px;}
+  .sect-head h2{ font-size:26px; font-weight:800; letter-spacing:-.02em;}
+  .sect-head .more{ font-size:14px; font-weight:700; color:var(--muted);}
+  .wcats{ display:grid; grid-template-columns:repeat(6,1fr); gap:16px;}
+  .wcat{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 10px; text-align:center;}
+  .wcat .ci{ width:52px; height:52px; margin:0 auto 12px; border-radius:16px; display:grid; place-items:center;}
+  .wcat .cn{ font-size:14px; font-weight:700;}
+  .c1{background:var(--brand-050);color:var(--brand-700)} .c2{background:#eaf3ff;color:#3b82f6}
+  .c3{background:#f2ecff;color:#7c5cf0} .c4{background:#fff0ec;color:#f2765c}
+  .c5{background:#fff6e3;color:#e2960a} .c6{background:#eafaf0;color:#22a35a}
+
+  /* academy grid card (web) */
+  .wgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .wcard{ background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; transition:box-shadow .2s;}
+  .wcard .thumb{ height:170px; position:relative;}
+  .wcard .ph{ width:100%; height:100%; background:repeating-linear-gradient(45deg,#eef2f0,#eef2f0 7px,#e5eae7 7px,#e5eae7 14px); display:grid; place-items:center; color:#9fb0aa; font-size:12px; font-weight:600;}
+  .wcard .heart{ position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; color:var(--coral);}
+  .wcard .body{ padding:18px;}
+  .tag{ font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; background:var(--brand-050); color:var(--brand-700); display:inline-block;}
+  .tag.b{background:#eaf3ff;color:#3b82f6} .tag.o{background:#fff0ec;color:#f2765c}
+  .wcard .name{ font-size:17px; font-weight:800; letter-spacing:-.02em; margin-top:10px;}
+  .wcard .meta{ display:flex; align-items:center; gap:9px; font-size:13px; color:var(--muted); font-weight:600; margin-top:7px;}
+  .wcard .meta .rate{ color:var(--ink); font-weight:800; display:flex; align-items:center; gap:3px;}
+  .wcard .meta .rate svg{ color:var(--amber);}
+  .wcard .bottom{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2);}
+  .wcard .fee{ font-size:12px; color:var(--faint); font-weight:600;}
+  .wcard .fee b{ display:block; font-size:17px; color:var(--ink); font-weight:800;}
+  .cmpbtn{ font-size:12.5px; font-weight:800; color:var(--brand-700); background:var(--brand-050); padding:9px 14px; border-radius:10px; display:flex; align-items:center; gap:5px;}
+
+  /* promo banner web */
+  .promo-web{ margin:0 48px; border-radius:24px; padding:40px 48px; color:#063a30; background:linear-gradient(120deg,#2fdcbb 0%,#17c3a3 55%,#12a58a 100%); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between;}
+  .promo-web .blob{ position:absolute; right:-60px; bottom:-80px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.16);}
+  .promo-web h3{ font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.4; position:relative;}
+  .promo-web p{ font-size:14px; font-weight:600; opacity:.85; margin-top:8px; position:relative;}
+  .promo-web .go{ position:relative; background:#fff; color:var(--brand-700); font-weight:800; font-size:14.5px; padding:14px 26px; border-radius:12px; flex:none;}
+
+  footer.wfoot{ padding:36px 48px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:#fff;}
+  footer.wfoot .fl{ font-size:13px; color:var(--muted); font-weight:600;}
+  footer.wfoot .fnav{ display:flex; gap:22px; font-size:13px; font-weight:600; color:var(--ink-2);}
+
+  /* ---------- FIND PAGE ---------- */
+  .find-wrap{ display:flex; gap:32px; padding:36px 48px 60px;}
+  .filters{ width:264px; flex:none;}
+  .fbox{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px;}
+  .fbox h4{ font-size:14px; font-weight:800; margin-bottom:14px;}
+  .frow{ display:flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600; color:var(--ink-2); padding:6px 0;}
+  .frow .box{ width:17px; height:17px; border-radius:5px; border:1.5px solid var(--line); flex:none;}
+  .frow.on .box{ background:var(--brand); border-color:var(--brand); display:grid; place-items:center;}
+  .frow.on{ color:var(--ink); font-weight:700;}
+  .frange{ height:5px; border-radius:4px; background:var(--line); margin:16px 4px 8px; position:relative;}
+  .frange i{ position:absolute; left:15%; right:35%; top:0; bottom:0; background:var(--brand); border-radius:4px;}
+  .frange b{ position:absolute; top:-6px; width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid var(--brand); box-shadow:0 2px 6px rgba(0,0,0,.15);}
+  .fmain{ flex:1;}
+  .fmain-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+  .fmain-top .cnt{ font-size:14.5px; font-weight:700; color:var(--ink-2);}
+  .fmain-top .cnt b{ color:var(--ink);}
+  .sortbar{ font-size:13.5px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--line); padding:9px 14px; border-radius:10px;}
+  .wgrid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .wcard.compact .thumb{ height:150px;}
+  .selbar{ position:sticky; bottom:24px; margin-top:28px; background:var(--ink); color:#fff; border-radius:16px; padding:18px 26px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 18px 34px -16px rgba(21,42,38,.6);}
+  .selbar .l{ font-size:15px; font-weight:800; display:flex; align-items:center; gap:10px;}
+  .selbar .l span{ background:var(--brand); font-size:12.5px; font-weight:800; padding:4px 10px; border-radius:999px;}
+  .selbar .go{ background:var(--brand); color:#fff; font-weight:800; font-size:14px; padding:11px 22px; border-radius:11px;}
+
+  /* ---------- DETAIL PAGE ---------- */
+  .detail-hero{ height:360px; position:relative;}
+  .detail-hero .ph{ border-radius:0;}
+  .detail-crumb{ position:absolute; top:20px; left:48px; display:flex; gap:8px; align-items:center; font-size:13px; font-weight:600; color:#fff; background:rgba(0,0,0,.35); padding:8px 14px; border-radius:999px;}
+  .detail-body{ display:flex; gap:40px; padding:32px 48px 60px;}
+  .dmain{ flex:1; min-width:0;}
+  .dtitle-web{ display:flex; align-items:flex-start; justify-content:space-between;}
+  .dtitle-web h1{ font-size:30px; font-weight:800; letter-spacing:-.02em;}
+  .dtitle-web .heart-web{ width:44px; height:44px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; color:var(--coral);}
+  .daddr{ font-size:14.5px; color:var(--muted); font-weight:600; margin-top:10px; display:flex; align-items:center; gap:6px;}
+  .dtabs{ display:flex; gap:30px; margin-top:26px; border-bottom:1.5px solid var(--line);}
+  .dtabs span{ padding-bottom:14px; font-size:15px; font-weight:700; color:var(--faint);}
+  .dtabs span.on{ color:var(--ink); box-shadow:inset 0 -2.5px 0 var(--brand);}
+  .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:22px;}
+  .info-row-web{ display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line-2); font-size:14.5px;}
+  .info-row-web .k{ color:var(--muted); font-weight:600;}
+  .info-row-web .v{ font-weight:700;}
+  .info-row-web .v em{ font-style:normal; color:var(--brand-700);}
+  .dsub{ font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:38px; margin-bottom:16px;}
+  .teach-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .teach-card{ display:flex; gap:14px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:14px;}
+  .tav{ width:56px; height:56px; border-radius:50%; flex:none; overflow:hidden;}
+  .rev-web{ padding:18px 0; border-bottom:1px solid var(--line-2);}
+  .rev-web .top{ display:flex; align-items:center; justify-content:space-between;}
+  .rev-web p{ font-size:14px; color:var(--ink-2); line-height:1.6; margin-top:10px; font-weight:500;}
+  .dside{ width:340px; flex:none;}
+  .side-card{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; position:sticky; top:24px; box-shadow:var(--shadow);}
+  .side-card .fee-big{ font-size:28px; font-weight:800; color:var(--ink);}
+  .side-card .fee-big span{ font-size:14px; color:var(--muted); font-weight:600;}
+  .side-actions{ display:flex; flex-direction:column; gap:10px; margin-top:20px;}
+  .side-actions .primary-b{ background:var(--brand); color:#fff; text-align:center; padding:15px; border-radius:12px; font-weight:800; font-size:15px;}
+  .side-actions .ghost-b{ border:1.5px solid var(--brand); color:var(--brand-700); text-align:center; padding:14px; border-radius:12px; font-weight:800; font-size:15px;}
+  .side-mini{ display:flex; justify-content:space-between; font-size:13px; padding:10px 0; border-bottom:1px solid var(--line-2); color:var(--ink-2); font-weight:600;}
+  .side-mini b{ color:var(--ink);}
+  .statrow-web .lb{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:7px; color:var(--ink-2);}
+  .track{ height:10px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .track i{ display:block; height:100%; border-radius:6px; background:var(--brand);}
+
+  /* ---------- COMPARE PAGE ---------- */
+  .cmp-wrap{ padding:36px 48px 60px;}
+  .cmp-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;}
+  .cmp-title h1{ font-size:28px; font-weight:800;}
+  .cmp-table{ background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden;}
+  .cmp-head-web{ display:grid; grid-template-columns:200px repeat(4,1fr); border-bottom:1px solid var(--line);}
+  .cmp-th-web{ padding:26px 20px; text-align:center; border-left:1px solid var(--line-2);}
+  .cmp-th-web:first-child{ border-left:0;}
+  .cmp-th-web .thumb{ width:76px; height:76px; border-radius:16px; margin:0 auto 12px; overflow:hidden;}
+  .cmp-th-web .name{ font-size:16px; font-weight:800;}
+  .cmp-th-web .best{ display:inline-block; margin-top:8px; font-size:11px; font-weight:800; color:#fff; background:var(--brand); padding:3px 10px; border-radius:7px;}
+  .cmp-th-web.add{ display:flex; align-items:center; justify-content:center; color:var(--faint); font-weight:700; font-size:14px; flex-direction:column; gap:8px; cursor:pointer;}
+  .cmp-r-web{ display:grid; grid-template-columns:200px repeat(4,1fr); border-top:1px solid var(--line-2);}
+  .cmp-r-web:first-child{ border-top:0;}
+  .cmp-k-web{ background:#f8faf9; padding:18px 20px; font-size:13.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; border-right:1px solid var(--line-2);}
+  .cmp-v-web{ padding:18px 16px; text-align:center; font-size:14px; font-weight:700; color:var(--ink); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; border-left:1px solid var(--line-2); line-height:1.4;}
+  .cmp-v-web.win{ background:var(--brand-050);}
+  .cmp-v-web small{ font-size:11.5px; color:var(--muted); font-weight:600;}
+  .cmp-v-web .rate{ color:var(--amber); display:flex; align-items:center; gap:3px;}
+  .cmp-insight{ margin-top:20px; display:flex; align-items:center; gap:12px; padding:18px 22px; background:var(--brand-050); border:1px solid var(--brand-100); border-radius:16px;}
+  .cmp-insight span{ font-size:14px; font-weight:600; color:var(--brand-700);}
+
+  /* ---------- LOGIN PAGE ---------- */
+  .login-web{ display:flex; height:820px;}
+  .lw-visual{ flex:1.1; background:linear-gradient(155deg,#0e8874,#17c3a3 55%,#2fdcbb); position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .lw-visual .blob{ position:absolute; border-radius:50%; background:rgba(255,255,255,.14);}
+  .lw-visual .b1{ width:340px; height:340px; top:-100px; left:-80px;}
+  .lw-visual .b2{ width:220px; height:220px; bottom:-60px; right:-40px;}
+  .lw-visual .msg{ position:relative; color:#fff; text-align:center; padding:0 60px;}
+  .lw-visual .msg .mk{ font-size:38px; font-weight:800; letter-spacing:-.03em;}
+  .lw-visual .msg p{ font-size:16px; font-weight:600; margin-top:16px; opacity:.9; line-height:1.6;}
+  .lw-visual .mock{ margin-top:34px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:16px; padding:18px; text-align:left; backdrop-filter:blur(6px);}
+  .lw-visual .mock .row{ display:flex; justify-content:space-between; font-size:13px; font-weight:700; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.2);}
+  .lw-form-wrap{ flex:1; display:flex; align-items:center; justify-content:center; background:#fff;}
+  .lw-form{ width:380px;}
+  .lw-form .mk2{ font-size:24px; font-weight:800; color:var(--ink);}
+  .lw-form p.sub2{ font-size:14px; color:var(--muted); font-weight:600; margin-top:8px;}
+  .field-web{ margin-top:18px;}
+  .field-web label{ font-size:13px; font-weight:700; color:var(--ink-2); margin-bottom:7px; display:block;}
+  .field-web .inp{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--faint); font-weight:500;}
+  .field-web .inp.filled{ color:var(--ink); font-weight:600; border-color:var(--brand-100);}
+  .row-between{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; font-size:13px; font-weight:600; color:var(--muted);}
+  .primary-web{ background:var(--brand); color:#fff; border-radius:12px; padding:15px; text-align:center; font-size:15px; font-weight:800; margin-top:22px;}
+  .divider-web{ display:flex; align-items:center; gap:12px; color:var(--faint); font-size:12.5px; font-weight:600; margin:24px 0;}
+  .divider-web::before,.divider-web::after{ content:""; flex:1; height:1px; background:var(--line);}
+  .social-web{ display:flex; gap:10px;}
+  .sbtn-web{ flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:12px; font-size:13.5px; font-weight:700; border:1px solid var(--line);}
+  .si{ width:19px; height:19px; border-radius:5px; display:grid; place-items:center; font-size:11px; font-weight:900;}
+  .sk{ background:#FEE500; color:#191600; border-color:#FEE500;}
+  .sn{ background:#03C75A; color:#fff; border-color:#03C75A;}
+  .foot-web{ text-align:center; margin-top:26px; font-size:13px; color:var(--muted); font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- ============ WEB MAIN ============ -->
+<div class="block" style="left:100px; top:100px; width:1440px;">
+  <div class="label" data-screen-label="웹 메인"><span class="dot"></span>웹 · 메인 (홈)</div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav">
+        <a class="on">홈</a><a>학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a>
+      </nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right">
+        <div class="wbtn-ghost">로그인</div>
+        <div class="wbtn">회원가입</div>
+      </div>
+    </div>
+
+    <div class="hero-web">
+      <div class="txt">
+        <h1>우리 아이에게 맞는<br><em>학원</em>, 비교하고 결정하세요</h1>
+        <p>수강료·후기·합격 실적까지 — 흩어진 학원 정보를 한 곳에서 비교하는 가장 쉬운 방법.</p>
+        <div class="hero-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span>학원명·과목·지역으로 검색해 보세요</span>
+          <div class="go">검색</div>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,400+</b><span>등록 학원</span></div>
+          <div><b>3.1만</b><span>누적 비교 건수</span></div>
+          <div><b>4.7</b><span>평균 만족도</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-card tall">
+          <div class="hv-ph">학원 사진</div>
+          <div class="name" style="font-size:16px;font-weight:800;margin-top:14px;">브릿지 어학원</div>
+          <div class="hv-mini"><span class="r"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span>후기 312 · 월 28만</div>
+        </div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+      </div>
+    </div>
+
+    <div class="sect" style="padding-bottom:0;">
+      <div class="sect-head"><h2>카테고리로 둘러보기</h2></div>
+      <div class="wcats">
+        <div class="wcat"><div class="ci c1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"></path><path d="M8 7h7M8 11h7"></path></svg></div><div class="cn">입시·보습</div></div>
+        <div class="wcat"><div class="ci c2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M12 5v16M7 21h10"></path><path d="M6 9l3 3-3 3M18 9l-3 3 3 3"></path></svg></div><div class="cn">영어·어학</div></div>
+        <div class="wcat"><div class="ci c3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"></path></svg></div><div class="cn">코딩·IT</div></div>
+        <div class="wcat"><div class="ci c4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5"></path><circle cx="12" cy="19" r="2.5"></circle><path d="M12 5c3 0 5 1 5 3s-2 2.5-5 2.5"></path></svg></div><div class="cn">예체능</div></div>
+        <div class="wcat"><div class="ci c5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="cn">자격·취업</div></div>
+        <div class="wcat"><div class="ci c6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div><div class="cn">성인·취미</div></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-head"><h2>지금 뜨는 비교 학원</h2><span class="more">전체보기 ›</span></div>
+      <div class="wgrid">
+        <div class="wcard">
+          <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+          <div class="body">
+            <span class="tag">입시수학</span>
+            <div class="name">에이플러스 수학학원</div>
+            <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.8</span><span>후기 214 · 0.4km</span></div>
+            <div class="bottom"><div class="fee">월<b>38만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div>
+          </div>
+        </div>
+        <div class="wcard">
+          <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+          <div class="body">
+            <span class="tag b">영어회화</span>
+            <div class="name">글로벌 영어스쿨</div>
+            <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div>
+            <div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div>
+          </div>
+        </div>
+        <div class="wcard">
+          <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+          <div class="body">
+            <span class="tag o">코딩</span>
+            <div class="name">코드포켓 코딩스쿨</div>
+            <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.7</span><span>후기 156 · 1.3km</span></div>
+            <div class="bottom"><div class="fee">월<b>32만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-web">
+      <div class="blob"></div>
+      <div><h3>학원 3곳까지 한눈에 비교해보세요</h3><p>수강료·후기·실적을 나란히 놓고 가장 좋은 선택을 하세요</p></div>
+      <div class="go">비교하러 가기</div>
+    </div>
+
+    <footer class="wfoot" style="margin-top:56px;">
+      <div class="fl">© 2026 다니고(Danigo). All rights reserved.</div>
+      <div class="fnav"><span>이용약관</span><span>개인정보처리방침</span><span>고객센터</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ WEB FIND ============ -->
+<div class="block" style="left:100px; top:1900px; width:1440px;">
+  <div class="label" data-screen-label="웹 학원 찾기"><span class="dot"></span>웹 · 학원 찾기</div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a class="on">학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div style="padding:28px 48px 0;">
+      <div class="hero-search" style="max-width:none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+        <span style="color:var(--ink); font-weight:600;">영어</span>
+        <div class="go">검색</div>
+      </div>
+    </div>
+    <div class="find-wrap">
+      <div class="filters">
+        <div class="fbox">
+          <h4>지역</h4>
+          <div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>강남구 역삼동</div>
+          <div class="frow"><div class="box"></div>강남구 대치동</div>
+          <div class="frow"><div class="box"></div>서초구 반포동</div>
+        </div>
+        <div class="fbox">
+          <h4>월 수강료</h4>
+          <div class="frange"><i></i><b style="left:15%;"></b><b style="left:65%;"></b></div>
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); font-weight:700;"><span>15만원</span><span>45만원</span></div>
+        </div>
+        <div class="fbox">
+          <h4>평점</h4>
+          <div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>4.5 이상</div>
+          <div class="frow"><div class="box"></div>4.0 이상</div>
+          <div class="frow"><div class="box"></div>전체</div>
+        </div>
+        <div class="fbox">
+          <h4>수업 방식</h4>
+          <div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>대면</div>
+          <div class="frow"><div class="box"></div>온라인</div>
+          <div class="frow"><div class="box"></div>대면+온라인</div>
+        </div>
+      </div>
+      <div class="fmain">
+        <div class="fmain-top">
+          <div class="cnt">총 <b>127</b>개 학원</div>
+          <div class="sortbar">거리순<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+        </div>
+        <div class="wgrid3">
+          <div class="wcard compact">
+            <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+            <div class="body">
+              <span class="tag b">영어회화</span><span class="tag o" style="margin-left:5px;">원어민</span>
+              <div class="name">글로벌 영어스쿨</div>
+              <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div>
+              <div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div>
+            </div>
+          </div>
+          <div class="wcard compact" style="outline:2px solid var(--brand); outline-offset:-1px;">
+            <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--coral)"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+            <div class="body">
+              <span class="tag b">입시영어</span>
+              <div class="name">브릿지 어학원</div>
+              <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><span>후기 312 · 1.1km</span></div>
+              <div class="bottom"><div class="fee">월<b>28만</b></div><div class="cmpbtn" style="background:var(--brand); color:#fff;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg>담김</div></div>
+            </div>
+          </div>
+          <div class="wcard compact">
+            <div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div>
+            <div class="body">
+              <span class="tag b">주니어영어</span>
+              <div class="name">키즈랩 잉글리시</div>
+              <div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><span>후기 76 · 1.6km</span></div>
+              <div class="bottom"><div class="fee">월<b>19만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="selbar">
+          <div class="l">선택한 학원 비교하기<span>2곳</span></div>
+          <div class="go">비교하기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WEB DETAIL ============ -->
+<div class="block" style="left:100px; top:3190px; width:1440px;">
+  <div class="label" data-screen-label="웹 학원 상세"><span class="dot"></span>웹 · 학원 상세</div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a class="on">학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div class="detail-hero">
+      <div class="ph">학원 대표 이미지 · 2400×900</div>
+      <div class="detail-crumb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>학원 찾기로 돌아가기</div>
+    </div>
+    <div class="detail-body">
+      <div class="dmain">
+        <span class="tag b">입시영어</span><span class="tag o" style="margin-left:6px;">원어민</span>
+        <div class="dtitle-web">
+          <h1>브릿지 어학원</h1>
+          <div class="heart-web"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div>
+        </div>
+        <div class="daddr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>서울 강남구 역삼동 · 역삼역 3번 출구 2분 &nbsp;·&nbsp; <span class="rate" style="color:var(--ink); font-weight:800; display:inline-flex; align-items:center; gap:3px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--amber)"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span> 후기 312개</div>
+
+        <div class="dtabs"><span class="on">정보</span><span>수업·강사</span><span>후기</span><span>시설</span></div>
+        <div class="info-grid">
+          <div class="info-row-web" style="padding-right:20px;"><span class="k">월 수강료</span><span class="v"><em>28만원</em> / 주 3회</span></div>
+          <div class="info-row-web" style="padding-left:20px;"><span class="k">반 규모</span><span class="v">정원 8명 · 소수정예</span></div>
+          <div class="info-row-web" style="padding-right:20px;"><span class="k">수업 방식</span><span class="v">대면 + 온라인 병행</span></div>
+          <div class="info-row-web" style="padding-left:20px;"><span class="k">대상 학년</span><span class="v">중1 ~ 고3</span></div>
+          <div class="info-row-web" style="padding-right:20px; border-bottom:0;"><span class="k">운영 시간</span><span class="v">평일 14:00–22:00</span></div>
+          <div class="info-row-web" style="padding-left:20px; border-bottom:0;"><span class="k">개원</span><span class="v">2014년</span></div>
+        </div>
+
+        <div class="dsub">강사진</div>
+        <div class="teach-grid">
+          <div class="teach-card"><div class="tav"><div class="ph">강사</div></div><div><div style="font-size:15px; font-weight:800;">James Park · 원장</div><div style="font-size:12.5px; color:var(--muted); font-weight:600; margin-top:3px;">TESOL · 입시영어 15년</div></div></div>
+          <div class="teach-card"><div class="tav"><div class="ph">강사</div></div><div><div style="font-size:15px; font-weight:800;">Sarah Kim · 원어민</div><div style="font-size:12.5px; color:var(--muted); font-weight:600; margin-top:3px;">회화·라이팅 전담</div></div></div>
+        </div>
+
+        <div class="dsub">합격·성적 실적</div>
+        <div class="statrow-web">
+          <div class="lb"><span>내신 1등급 향상</span><span style="color:var(--brand-700);">78%</span></div>
+          <div class="track"><i style="width:78%;"></i></div>
+        </div>
+        <div class="statrow-web" style="margin-top:16px;">
+          <div class="lb"><span>특목·자사고 합격</span><span style="color:var(--brand-700);">42명</span></div>
+          <div class="track"><i style="width:62%;"></i></div>
+        </div>
+
+        <div class="dsub">수강생 후기</div>
+        <div class="rev-web">
+          <div class="top"><div style="font-size:14.5px; font-weight:800;">학부모 이○○</div><div style="color:var(--amber); display:flex; gap:2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg></div></div>
+          <p>소수정예라 아이 한 명 한 명 꼼꼼히 봐주세요. 3개월 만에 내신이 확 올랐습니다.</p>
+        </div>
+        <div class="rev-web" style="border-bottom:0;">
+          <div class="top"><div style="font-size:14.5px; font-weight:800;">학생 김○○</div><div style="color:var(--amber); display:flex; gap:2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg></div></div>
+          <p>원어민 회화 수업이 정말 도움돼요. 발표에 자신감이 생겼어요.</p>
+        </div>
+      </div>
+
+      <div class="dside">
+        <div class="side-card">
+          <div class="fee-big">28만원 <span>/ 월</span></div>
+          <div style="height:4px;"></div>
+          <div class="side-mini"><span>반 규모</span><b>8명 · 소수정예</b></div>
+          <div class="side-mini"><span>수업 방식</span><b>대면 + 온라인</b></div>
+          <div class="side-mini" style="border-bottom:0;"><span>대상 학년</span><b>중1 ~ 고3</b></div>
+          <div class="side-actions">
+            <div class="primary-b">상담 신청하기</div>
+            <div class="ghost-b">비교담기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WEB COMPARE ============ -->
+<div class="block" style="left:100px; top:4650px; width:1440px;">
+  <div class="label" data-screen-label="웹 학원 비교"><span class="dot"></span>웹 · 학원 비교</div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a>학원 찾기</a><a class="on">학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div class="cmp-wrap">
+      <div class="cmp-title"><h1>학원 비교</h1><span style="font-size:13.5px; color:var(--muted); font-weight:700;">최대 4곳까지 비교할 수 있어요</span></div>
+      <div class="cmp-scroll"><div class="cmp-table">
+        <div class="cmp-head-web">
+          <div class="cmp-th-web" style="display:flex; align-items:center; justify-content:center; color:var(--faint); font-weight:700;">비교 항목</div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">브릿지 어학원</div><span class="best">추천</span></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">글로벌 영어스쿨</div></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">키즈랩 잉글리시</div></div>
+          <div class="cmp-th-web add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>학원 추가</div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">월 수강료</div>
+          <div class="cmp-v-web">28만원</div>
+          <div class="cmp-v-web">22만원</div>
+          <div class="cmp-v-web win"><span>19만원</span><span style="font-size:10.5px; font-weight:800; color:var(--brand-700);">최저</span></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">위치·거리</div>
+          <div class="cmp-v-web"><span>역삼동</span><small>1.1km</small></div>
+          <div class="cmp-v-web win"><span>역삼동</span><small>0.8km</small></div>
+          <div class="cmp-v-web"><span>대치동</span><small>1.6km</small></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">후기·평점</div>
+          <div class="cmp-v-web win"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><small>312개</small></div>
+          <div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><small>98개</small></div>
+          <div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><small>76개</small></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">합격·실적</div>
+          <div class="cmp-v-web win"><span>특목 42명</span><small>1등급 78%</small></div>
+          <div class="cmp-v-web"><span>회화 중심</span><small>실적 비공개</small></div>
+          <div class="cmp-v-web"><span>초등 위주</span><small>—</small></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">강사진</div>
+          <div class="cmp-v-web"><span>4명</span><small>원어민 2</small></div>
+          <div class="cmp-v-web"><span>6명</span><small>원어민 4</small></div>
+          <div class="cmp-v-web"><span>3명</span><small>원어민 1</small></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">반 규모</div>
+          <div class="cmp-v-web win"><span>8명</span><small>소수정예</small></div>
+          <div class="cmp-v-web"><span>12명</span></div>
+          <div class="cmp-v-web"><span>10명</span></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">수업 방식</div>
+          <div class="cmp-v-web"><span>대면+온라인</span></div>
+          <div class="cmp-v-web win"><span>대면+화상</span></div>
+          <div class="cmp-v-web"><span>대면</span></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+        <div class="cmp-r-web">
+          <div class="cmp-k-web">시설</div>
+          <div class="cmp-v-web"><span>자습실 O</span></div>
+          <div class="cmp-v-web"><span>라운지 O</span></div>
+          <div class="cmp-v-web"><span>놀이방 O</span></div>
+          <div class="cmp-v-web" style="border-right:0;"></div>
+        </div>
+      </div></div>
+      <div class="cmp-insight">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span><b>브릿지 어학원</b>이 평점·실적·반 규모에서 가장 앞서요</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WEB LOGIN ============ -->
+<div class="block" style="left:100px; top:5900px; width:1440px;">
+  <div class="label" data-screen-label="웹 로그인"><span class="dot"></span>웹 · 로그인</div>
+  <div class="page">
+    <div class="login-web">
+      <div class="lw-visual">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <div class="msg">
+          <div class="mk">다니<b>고</b></div>
+          <p>학원, 비교하고<br>똑똑하게 선택하세요</p>
+          <div class="mock">
+            <div class="row"><span>브릿지 어학원</span><span>월 28만원</span></div>
+            <div class="row"><span>글로벌 영어스쿨</span><span>월 22만원</span></div>
+            <div class="row" style="border-bottom:0;"><span>키즈랩 잉글리시</span><span>월 19만원</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lw-form-wrap">
+        <div class="lw-form">
+          <div class="mk2">로그인</div>
+          <p class="sub2">다니고 계정으로 학원 비교를 이어가세요</p>
+          <div class="field-web">
+            <label>이메일</label>
+            <div class="inp filled">parent@danigo.kr</div>
+          </div>
+          <div class="field-web">
+            <label>비밀번호</label>
+            <div class="inp">비밀번호를 입력하세요</div>
+          </div>
+          <div class="row-between">
+            <span style="display:flex; align-items:center; gap:6px;"><span style="width:16px;height:16px;border-radius:5px;background:var(--brand);display:grid;place-items:center;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></span>자동 로그인</span>
+            <span>비밀번호 찾기</span>
+          </div>
+          <div class="primary-web">로그인</div>
+          <div class="divider-web">간편 로그인</div>
+          <div class="social-web">
+            <div class="sbtn-web sk"><span class="si">K</span>카카오</div>
+            <div class="sbtn-web sn"><span class="si" style="color:#03C75A;background:#fff;">N</span>네이버</div>
+            <div class="sbtn-web" style="background:#fff;"><span class="si" style="background:#f1f4f3;color:var(--ink);">G</span>Google</div>
+          </div>
+          <div class="foot-web">아직 회원이 아니신가요? <a href="#">회원가입</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ RESPONSIVE BREAKPOINT PREVIEW ============ -->
+<!-- Same markup + CSS as the desktop frames above (container-query driven) — width is the only thing that changes. -->
+
+<div class="block" style="left:1650px; top:60px; width:834px;">
+  <div class="label"><span class="dot"></span>웹 · 메인 <span class="sub">· 태블릿 834px</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav">
+        <a class="on">홈</a><a>학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a>
+      </nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right">
+        <div class="wbtn-ghost">로그인</div>
+        <div class="wbtn">회원가입</div>
+      </div>
+    </div>
+    <div class="hero-web">
+      <div class="txt">
+        <h1>우리 아이에게 맞는<br><em>학원</em>, 비교하고 결정하세요</h1>
+        <p>수강료·후기·합격 실적까지 — 흩어진 학원 정보를 한 곳에서 비교하는 가장 쉬운 방법.</p>
+        <div class="hero-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span>학원명·과목·지역으로 검색해 보세요</span>
+          <div class="go">검색</div>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,400+</b><span>등록 학원</span></div>
+          <div><b>3.1만</b><span>누적 비교 건수</span></div>
+          <div><b>4.7</b><span>평균 만족도</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-card tall"><div class="hv-ph">학원 사진</div><div class="name" style="font-size:16px;font-weight:800;margin-top:14px;">브릿지 어학원</div><div class="hv-mini"><span class="r"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span>후기 312 · 월 28만</div></div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+      </div>
+    </div>
+    <div class="sect" style="padding-bottom:0;">
+      <div class="sect-head"><h2>카테고리로 둘러보기</h2></div>
+      <div class="wcats">
+        <div class="wcat"><div class="ci c1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"></path><path d="M8 7h7M8 11h7"></path></svg></div><div class="cn">입시·보습</div></div>
+        <div class="wcat"><div class="ci c2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M12 5v16M7 21h10"></path><path d="M6 9l3 3-3 3M18 9l-3 3 3 3"></path></svg></div><div class="cn">영어·어학</div></div>
+        <div class="wcat"><div class="ci c3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"></path></svg></div><div class="cn">코딩·IT</div></div>
+        <div class="wcat"><div class="ci c4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5"></path><circle cx="12" cy="19" r="2.5"></circle><path d="M12 5c3 0 5 1 5 3s-2 2.5-5 2.5"></path></svg></div><div class="cn">예체능</div></div>
+        <div class="wcat"><div class="ci c5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="cn">자격·취업</div></div>
+        <div class="wcat"><div class="ci c6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div><div class="cn">성인·취미</div></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sect-head"><h2>지금 뜨는 비교 학원</h2><span class="more">전체보기 ›</span></div>
+      <div class="wgrid">
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag">입시수학</span><div class="name">에이플러스 수학학원</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.8</span><span>후기 214 · 0.4km</span></div><div class="bottom"><div class="fee">월<b>38만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">영어회화</span><div class="name">글로벌 영어스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div><div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag o">코딩</span><div class="name">코드포켓 코딩스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.7</span><span>후기 156 · 1.3km</span></div><div class="bottom"><div class="fee">월<b>32만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+      </div>
+    </div>
+    <div class="promo-web">
+      <div class="blob"></div>
+      <div><h3>학원 3곳까지 한눈에 비교해보세요</h3><p>수강료·후기·실적을 나란히 놓고 가장 좋은 선택을 하세요</p></div>
+      <div class="go">비교하러 가기</div>
+    </div>
+    <footer class="wfoot" style="margin-top:56px;">
+      <div class="fl">© 2026 다니고(Danigo). All rights reserved.</div>
+      <div class="fnav"><span>이용약관</span><span>개인정보처리방침</span><span>고객센터</span></div>
+    </footer>
+  </div>
+</div>
+
+<div class="block" style="left:2600px; top:60px; width:390px;">
+  <div class="label"><span class="dot"></span>웹 · 메인 <span class="sub">· 모바일 웹 390px</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav">
+        <a class="on">홈</a><a>학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a>
+      </nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right">
+        <div class="wbtn-ghost">로그인</div>
+        <div class="wbtn">회원가입</div>
+      </div>
+    </div>
+    <div class="hero-web">
+      <div class="txt">
+        <h1>우리 아이에게 맞는<br><em>학원</em>, 비교하고 결정하세요</h1>
+        <p>수강료·후기·합격 실적까지 — 흩어진 학원 정보를 한 곳에서 비교하는 가장 쉬운 방법.</p>
+        <div class="hero-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span>학원명·과목·지역으로 검색해 보세요</span>
+          <div class="go">검색</div>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,400+</b><span>등록 학원</span></div>
+          <div><b>3.1만</b><span>누적 비교 건수</span></div>
+          <div><b>4.7</b><span>평균 만족도</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-card tall"><div class="hv-ph">학원 사진</div><div class="name" style="font-size:16px;font-weight:800;margin-top:14px;">브릿지 어학원</div><div class="hv-mini"><span class="r"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span>후기 312 · 월 28만</div></div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+        <div class="hv-card"><div class="hv-ph">학원 사진</div></div>
+      </div>
+    </div>
+    <div class="sect" style="padding-bottom:0;">
+      <div class="sect-head"><h2>카테고리로 둘러보기</h2></div>
+      <div class="wcats">
+        <div class="wcat"><div class="ci c1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"></path><path d="M8 7h7M8 11h7"></path></svg></div><div class="cn">입시·보습</div></div>
+        <div class="wcat"><div class="ci c2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M12 5v16M7 21h10"></path><path d="M6 9l3 3-3 3M18 9l-3 3 3 3"></path></svg></div><div class="cn">영어·어학</div></div>
+        <div class="wcat"><div class="ci c3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"></path></svg></div><div class="cn">코딩·IT</div></div>
+        <div class="wcat"><div class="ci c4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5"></path><circle cx="12" cy="19" r="2.5"></circle><path d="M12 5c3 0 5 1 5 3s-2 2.5-5 2.5"></path></svg></div><div class="cn">예체능</div></div>
+        <div class="wcat"><div class="ci c5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="cn">자격·취업</div></div>
+        <div class="wcat"><div class="ci c6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div><div class="cn">성인·취미</div></div>
+      </div>
+    </div>
+    <div class="sect">
+      <div class="sect-head"><h2>지금 뜨는 비교 학원</h2><span class="more">전체보기 ›</span></div>
+      <div class="wgrid">
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag">입시수학</span><div class="name">에이플러스 수학학원</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.8</span><span>후기 214 · 0.4km</span></div><div class="bottom"><div class="fee">월<b>38만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">영어회화</span><div class="name">글로벌 영어스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div><div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        <div class="wcard"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag o">코딩</span><div class="name">코드포켓 코딩스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.7</span><span>후기 156 · 1.3km</span></div><div class="bottom"><div class="fee">월<b>32만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+      </div>
+    </div>
+    <div class="promo-web">
+      <div class="blob"></div>
+      <div><h3>학원 3곳까지 한눈에 비교해보세요</h3><p>수강료·후기·실적을 나란히 놓고 가장 좋은 선택을 하세요</p></div>
+      <div class="go">비교하러 가기</div>
+    </div>
+    <footer class="wfoot" style="margin-top:56px;">
+      <div class="fl">© 2026 다니고(Danigo). All rights reserved.</div>
+      <div class="fnav"><span>이용약관</span><span>개인정보처리방침</span><span>고객센터</span></div>
+    </footer>
+  </div>
+</div>
+
+<div class="block" style="left:1650px; top:2750px; width:834px;">
+  <div class="label"><span class="dot"></span>웹 · 학원 찾기 <span class="sub">· 태블릿 834px</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a class="on">학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div style="padding:28px 48px 0;">
+      <div class="hero-search" style="max-width:none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+        <span style="color:var(--ink); font-weight:600;">영어</span>
+        <div class="go">검색</div>
+      </div>
+    </div>
+    <div class="find-wrap">
+      <div class="filters">
+        <div class="fbox"><h4>지역</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>강남구 역삼동</div><div class="frow"><div class="box"></div>강남구 대치동</div><div class="frow"><div class="box"></div>서초구 반포동</div></div>
+        <div class="fbox"><h4>월 수강료</h4><div class="frange"><i></i><b style="left:15%;"></b><b style="left:65%;"></b></div><div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); font-weight:700;"><span>15만원</span><span>45만원</span></div></div>
+        <div class="fbox"><h4>평점</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>4.5 이상</div><div class="frow"><div class="box"></div>4.0 이상</div><div class="frow"><div class="box"></div>전체</div></div>
+        <div class="fbox"><h4>수업 방식</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>대면</div><div class="frow"><div class="box"></div>온라인</div><div class="frow"><div class="box"></div>대면+온라인</div></div>
+      </div>
+      <div class="fmain">
+        <div class="fmain-top"><div class="cnt">총 <b>127</b>개 학원</div><div class="sortbar">거리순<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+        <div class="wgrid3">
+          <div class="wcard compact"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">영어회화</span><span class="tag o" style="margin-left:5px;">원어민</span><div class="name">글로벌 영어스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div><div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+          <div class="wcard compact" style="outline:2px solid var(--brand); outline-offset:-1px;"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--coral)"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">입시영어</span><div class="name">브릿지 어학원</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><span>후기 312 · 1.1km</span></div><div class="bottom"><div class="fee">월<b>28만</b></div><div class="cmpbtn" style="background:var(--brand); color:#fff;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg>담김</div></div></div></div>
+          <div class="wcard compact"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">주니어영어</span><div class="name">키즈랩 잉글리시</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><span>후기 76 · 1.6km</span></div><div class="bottom"><div class="fee">월<b>19만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        </div>
+        <div class="selbar"><div class="l">선택한 학원 비교하기<span>2곳</span></div><div class="go">비교하기</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="block" style="left:2600px; top:2750px; width:390px;">
+  <div class="label"><span class="dot"></span>웹 · 학원 찾기 <span class="sub">· 모바일 웹 390px</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a class="on">학원 찾기</a><a>학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div style="padding:28px 48px 0;">
+      <div class="hero-search" style="max-width:none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+        <span style="color:var(--ink); font-weight:600;">영어</span>
+        <div class="go">검색</div>
+      </div>
+    </div>
+    <div class="find-wrap">
+      <div class="filters">
+        <div class="fbox"><h4>지역</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>강남구 역삼동</div><div class="frow"><div class="box"></div>강남구 대치동</div><div class="frow"><div class="box"></div>서초구 반포동</div></div>
+        <div class="fbox"><h4>월 수강료</h4><div class="frange"><i></i><b style="left:15%;"></b><b style="left:65%;"></b></div><div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); font-weight:700;"><span>15만원</span><span>45만원</span></div></div>
+        <div class="fbox"><h4>평점</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>4.5 이상</div><div class="frow"><div class="box"></div>4.0 이상</div><div class="frow"><div class="box"></div>전체</div></div>
+        <div class="fbox"><h4>수업 방식</h4><div class="frow on"><div class="box"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></div>대면</div><div class="frow"><div class="box"></div>온라인</div><div class="frow"><div class="box"></div>대면+온라인</div></div>
+      </div>
+      <div class="fmain">
+        <div class="fmain-top"><div class="cnt">총 <b>127</b>개 학원</div><div class="sortbar">거리순<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+        <div class="wgrid3">
+          <div class="wcard compact"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">영어회화</span><span class="tag o" style="margin-left:5px;">원어민</span><div class="name">글로벌 영어스쿨</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 0.8km</span></div><div class="bottom"><div class="fee">월<b>22만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+          <div class="wcard compact" style="outline:2px solid var(--brand); outline-offset:-1px;"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--coral)"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">입시영어</span><div class="name">브릿지 어학원</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><span>후기 312 · 1.1km</span></div><div class="bottom"><div class="fee">월<b>28만</b></div><div class="cmpbtn" style="background:var(--brand); color:#fff;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg>담김</div></div></div></div>
+          <div class="wcard compact"><div class="thumb"><div class="ph">학원 사진</div><div class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div></div><div class="body"><span class="tag b">주니어영어</span><div class="name">키즈랩 잉글리시</div><div class="meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><span>후기 76 · 1.6km</span></div><div class="bottom"><div class="fee">월<b>19만</b></div><div class="cmpbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div></div></div></div>
+        </div>
+        <div class="selbar"><div class="l">선택한 학원 비교하기<span>2곳</span></div><div class="go">비교하기</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="block" style="left:1650px; top:5200px; width:834px;">
+  <div class="label"><span class="dot"></span>웹 · 학원 비교 <span class="sub">· 태블릿 834px (가로 스크롤)</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a>학원 찾기</a><a class="on">학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div class="cmp-wrap">
+      <div class="cmp-title"><h1>학원 비교</h1><span style="font-size:13.5px; color:var(--muted); font-weight:700;">최대 4곳까지 비교할 수 있어요</span></div>
+      <div class="cmp-scroll"><div class="cmp-table">
+        <div class="cmp-head-web">
+          <div class="cmp-th-web" style="display:flex; align-items:center; justify-content:center; color:var(--faint); font-weight:700;">비교 항목</div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">브릿지 어학원</div><span class="best">추천</span></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">글로벌 영어스쿨</div></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">키즈랩 잉글리시</div></div>
+          <div class="cmp-th-web add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>학원 추가</div>
+        </div>
+        <div class="cmp-r-web"><div class="cmp-k-web">월 수강료</div><div class="cmp-v-web">28만원</div><div class="cmp-v-web">22만원</div><div class="cmp-v-web win"><span>19만원</span><span style="font-size:10.5px; font-weight:800; color:var(--brand-700);">최저</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">위치·거리</div><div class="cmp-v-web"><span>역삼동</span><small>1.1km</small></div><div class="cmp-v-web win"><span>역삼동</span><small>0.8km</small></div><div class="cmp-v-web"><span>대치동</span><small>1.6km</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">후기·평점</div><div class="cmp-v-web win"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><small>312개</small></div><div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><small>98개</small></div><div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><small>76개</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">합격·실적</div><div class="cmp-v-web win"><span>특목 42명</span><small>1등급 78%</small></div><div class="cmp-v-web"><span>회화 중심</span><small>실적 비공개</small></div><div class="cmp-v-web"><span>초등 위주</span><small>—</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">강사진</div><div class="cmp-v-web"><span>4명</span><small>원어민 2</small></div><div class="cmp-v-web"><span>6명</span><small>원어민 4</small></div><div class="cmp-v-web"><span>3명</span><small>원어민 1</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">반 규모</div><div class="cmp-v-web win"><span>8명</span><small>소수정예</small></div><div class="cmp-v-web"><span>12명</span></div><div class="cmp-v-web"><span>10명</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">수업 방식</div><div class="cmp-v-web"><span>대면+온라인</span></div><div class="cmp-v-web win"><span>대면+화상</span></div><div class="cmp-v-web"><span>대면</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">시설</div><div class="cmp-v-web"><span>자습실 O</span></div><div class="cmp-v-web"><span>라운지 O</span></div><div class="cmp-v-web"><span>놀이방 O</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+      </div></div>
+      <div class="cmp-insight">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span><b>브릿지 어학원</b>이 평점·실적·반 규모에서 가장 앞서요</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="block" style="left:2600px; top:5200px; width:390px;">
+  <div class="label"><span class="dot"></span>웹 · 학원 비교 <span class="sub">· 모바일 웹 390px (가로 스크롤)</span></div>
+  <div class="page">
+    <div class="whd">
+      <div class="wlogo">다니<b>고</b></div>
+      <nav class="wnav"><a>홈</a><a>학원 찾기</a><a class="on">학원 비교</a><a>후기</a><a>고객센터</a></nav>
+      <div class="whamburger"><i></i><i></i><i></i></div>
+      <div class="whd-right"><div class="wbtn-ghost">로그인</div><div class="wbtn">회원가입</div></div>
+    </div>
+    <div class="cmp-wrap">
+      <div class="cmp-title"><h1>학원 비교</h1><span style="font-size:13.5px; color:var(--muted); font-weight:700;">최대 4곳까지 비교할 수 있어요</span></div>
+      <div class="cmp-scroll"><div class="cmp-table">
+        <div class="cmp-head-web">
+          <div class="cmp-th-web" style="display:flex; align-items:center; justify-content:center; color:var(--faint); font-weight:700;">비교 항목</div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">브릿지 어학원</div><span class="best">추천</span></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">글로벌 영어스쿨</div></div>
+          <div class="cmp-th-web"><div class="thumb"><div class="ph">사진</div></div><div class="name">키즈랩 잉글리시</div></div>
+          <div class="cmp-th-web add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>학원 추가</div>
+        </div>
+        <div class="cmp-r-web"><div class="cmp-k-web">월 수강료</div><div class="cmp-v-web">28만원</div><div class="cmp-v-web">22만원</div><div class="cmp-v-web win"><span>19만원</span><span style="font-size:10.5px; font-weight:800; color:var(--brand-700);">최저</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">위치·거리</div><div class="cmp-v-web"><span>역삼동</span><small>1.1km</small></div><div class="cmp-v-web win"><span>역삼동</span><small>0.8km</small></div><div class="cmp-v-web"><span>대치동</span><small>1.6km</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">후기·평점</div><div class="cmp-v-web win"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><small>312개</small></div><div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><small>98개</small></div><div class="cmp-v-web"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><small>76개</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">합격·실적</div><div class="cmp-v-web win"><span>특목 42명</span><small>1등급 78%</small></div><div class="cmp-v-web"><span>회화 중심</span><small>실적 비공개</small></div><div class="cmp-v-web"><span>초등 위주</span><small>—</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">강사진</div><div class="cmp-v-web"><span>4명</span><small>원어민 2</small></div><div class="cmp-v-web"><span>6명</span><small>원어민 4</small></div><div class="cmp-v-web"><span>3명</span><small>원어민 1</small></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">반 규모</div><div class="cmp-v-web win"><span>8명</span><small>소수정예</small></div><div class="cmp-v-web"><span>12명</span></div><div class="cmp-v-web"><span>10명</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">수업 방식</div><div class="cmp-v-web"><span>대면+온라인</span></div><div class="cmp-v-web win"><span>대면+화상</span></div><div class="cmp-v-web"><span>대면</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+        <div class="cmp-r-web"><div class="cmp-k-web">시설</div><div class="cmp-v-web"><span>자습실 O</span></div><div class="cmp-v-web"><span>라운지 O</span></div><div class="cmp-v-web"><span>놀이방 O</span></div><div class="cmp-v-web" style="border-right:0;"></div></div>
+      </div></div>
+      <div class="cmp-insight">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+        <span><b>브릿지 어학원</b>이 평점·실적·반 규모에서 가장 앞서요</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</body></html>

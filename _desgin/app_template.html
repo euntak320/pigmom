@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+
+<title>학원 비교 앱 — 다니고</title>
+<style>/*
+Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+*/
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 900;
+	font-display: swap;
+	src: local('Pretendard Black'), url("ed04d6ea-323f-4515-8e82-e1797a8f0d73") format('woff2'), url("fa20c014-c6a5-444a-ac95-4638fd2c8bbc") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 800;
+	font-display: swap;
+	src: local('Pretendard ExtraBold'), url("17d5083d-6237-44b1-9dcf-38ee1fb829e8") format('woff2'), url("815a1591-c7c5-473f-8db3-e05e13c96d83") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 700;
+	font-display: swap;
+	src: local('Pretendard Bold'), url("2588e31b-5901-4fd5-b03c-c5f1fdfa2a58") format('woff2'), url("a93560f4-6534-478a-b7ee-21612684bc17") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 600;
+	font-display: swap;
+	src: local('Pretendard SemiBold'), url("a7d9fcc9-541a-4f53-88c0-bb1a016866fc") format('woff2'), url("b90ae0d3-21a7-4de2-8bc4-fccf5576c6ec") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 500;
+	font-display: swap;
+	src: local('Pretendard Medium'), url("b1fcfbd6-5206-4b74-8d08-f5ab3b5edddb") format('woff2'), url("9bd35282-6886-4070-9197-4a99cdd3d2e7") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 400;
+	font-display: swap;
+	src: local('Pretendard Regular'), url("881ec8df-d108-4db7-937d-d24d878a3d34") format('woff2'), url("6c08e596-8488-4437-82f5-eff13961fd3e") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 300;
+	font-display: swap;
+	src: local('Pretendard Light'), url("c1637cc9-fde5-4dbc-bf96-9c0c16a9cece") format('woff2'), url("aec93f8f-7b56-4351-af74-ee94881d674e") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 200;
+	font-display: swap;
+	src: local('Pretendard ExtraLight'), url("db5f89be-0b69-4a7f-9647-9bf3b84fb31e") format('woff2'), url("2aa552c5-5dcf-43f9-b512-c213582d668f") format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 100;
+	font-display: swap;
+	src: local('Pretendard Thin'), url("e6c3f687-d81d-4f70-ac02-0f1585b30a52") format('woff2'), url("5d52274e-5bde-468c-b242-fe83c404a218") format('woff');
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("a2455853-487b-4a18-bbf5-2d2c72251b18") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("655d3f73-556f-41f3-b2d1-de9a686d96fe") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("6e92e2dc-d177-49a1-a9fd-99b1f4575f45") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("eb6411d7-fac5-4479-893f-37aa9c32197c") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("57fc68b4-1074-4c58-a23b-3012ab8e6855") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("2989ea59-f18f-4033-8c22-76b1dd92098f") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+  :root{
+    --brand:#17c3a3;
+    --brand-600:#12a58a;
+    --brand-700:#0e8874;
+    --brand-050:#e7f8f3;
+    --brand-100:#cdf0e7;
+    --ink:#152a26;
+    --ink-2:#41544f;
+    --muted:#7d8f8a;
+    --faint:#a9b7b2;
+    --line:#e9edeb;
+    --line-2:#f1f4f3;
+    --bg:#f4f7f6;
+    --card:#ffffff;
+    --amber:#ffb020;
+    --coral:#ff7a66;
+    --sky:#eaf6ff;
+    --violet:#8b7cf0;
+    --shadow: 0 24px 60px -22px rgba(20,50,44,.32), 0 8px 20px -12px rgba(20,50,44,.18);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{ background:#e7ecea; color:var(--ink); -webkit-font-smoothing:antialiased; }
+
+  /* ---- canvas frame block ---- */
+  .block{ position:absolute; }
+  .label{ font-size:15px; font-weight:700; color:#33403c; margin-bottom:14px; display:flex; align-items:center; gap:9px; letter-spacing:-.01em;}
+  .label .dot{ width:9px; height:9px; border-radius:50%; background:var(--brand);}
+  .label .sub{ font-weight:500; color:#8b9994; font-size:13px;}
+
+  /* ---- phone ---- */
+  .phone{
+    width:390px; background:var(--bg); border-radius:44px; overflow:hidden;
+    position:relative; box-shadow:var(--shadow); border:1px solid #dfe6e3;
+  }
+  .status{ height:52px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 26px 6px; font-size:14px; font-weight:600; color:var(--ink); background:transparent;}
+  .status .rr{ display:flex; gap:6px; align-items:center;}
+  .notch{ position:absolute; top:15px; left:50%; transform:translateX(-50%); width:120px; height:30px; background:#0d1512; border-radius:16px; z-index:20;}
+
+  .scr{ position:relative; }
+  .pad{ padding:0 20px; }
+
+  /* topbar */
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:6px 20px 14px;}
+  .wordmark{ font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--brand-700); display:flex; align-items:center; gap:2px;}
+  .wordmark b{ color:var(--brand);}
+  .tb-ic{ display:flex; gap:14px; color:var(--ink-2);}
+  .icbtn{ width:26px; height:26px; display:grid; place-items:center;}
+
+  /* search */
+  .search{ display:flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--brand-100); border-radius:16px; padding:14px 16px; box-shadow:0 6px 18px -12px rgba(23,195,163,.5);}
+  .search.ghost{ border-color:var(--line); box-shadow:none; background:#fff;}
+  .search svg{ color:var(--brand); flex:none;}
+  .search .ph-tx{ font-size:15px; color:var(--muted); font-weight:500;}
+  .search .val{ color:var(--ink); font-weight:600;}
+
+  /* location */
+  .loc{ display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:600; color:var(--ink-2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:999px;}
+  .loc svg{color:var(--brand);}
+
+  /* category chips grid */
+  .cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .cat{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px 8px 12px; text-align:center;}
+  .cat .ci{ width:44px; height:44px; margin:0 auto 8px; border-radius:14px; display:grid; place-items:center;}
+  .cat .cn{ font-size:12.5px; font-weight:600; color:var(--ink);}
+  .c1{background:var(--brand-050);color:var(--brand-700)}
+  .c2{background:#eaf3ff;color:#3b82f6}
+  .c3{background:#f2ecff;color:#7c5cf0}
+  .c4{background:#fff0ec;color:#f2765c}
+  .c5{background:#fff6e3;color:#e2960a}
+  .c6{background:#eafaf0;color:#22a35a}
+
+  /* section head */
+  .sh{ display:flex; align-items:baseline; justify-content:space-between; margin:0 0 13px;}
+  .sh h3{ font-size:18px; font-weight:800; letter-spacing:-.02em;}
+  .sh .more{ font-size:13px; color:var(--muted); font-weight:600;}
+
+  /* academy card */
+  .acard{ background:#fff; border:1px solid var(--line); border-radius:20px; padding:14px; display:flex; gap:13px; }
+  .thumb{ width:74px; height:74px; border-radius:15px; flex:none; overflow:hidden; position:relative;}
+  .ph{ width:100%; height:100%; background:repeating-linear-gradient(45deg,#eef2f0,#eef2f0 7px,#e5eae7 7px,#e5eae7 14px); display:grid; place-items:center; color:#9fb0aa; font:500 9px/1.3 "JetBrains Mono",monospace; text-align:center;}
+  .ac-body{ flex:1; min-width:0;}
+  .ac-top{ display:flex; align-items:center; gap:6px; margin-bottom:3px;}
+  .tag{ font-size:10.5px; font-weight:700; padding:2.5px 7px; border-radius:6px; background:var(--brand-050); color:var(--brand-700);}
+  .tag.b{background:#eaf3ff;color:#3b82f6}
+  .tag.o{background:#fff0ec;color:#f2765c}
+  .ac-name{ font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ac-meta{ display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--muted); font-weight:500; margin-top:5px;}
+  .ac-meta .rate{ color:var(--ink); font-weight:700; display:flex; align-items:center; gap:3px;}
+  .ac-meta .rate svg{ color:var(--amber);}
+  .ac-tags{ display:flex; gap:6px; margin-top:9px; flex-wrap:wrap;}
+  .mini{ font-size:11px; font-weight:600; color:var(--ink-2); background:var(--line-2); padding:4px 8px; border-radius:7px;}
+  .ac-fee{ text-align:right; font-size:12px; color:var(--faint); font-weight:600;}
+  .ac-fee b{ display:block; font-size:16px; color:var(--ink); font-weight:800; margin-top:1px;}
+
+  /* pills / filters */
+  .chips{ display:flex; gap:8px; overflow:hidden;}
+  .chip{ font-size:13px; font-weight:600; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); white-space:nowrap; display:inline-flex; align-items:center; gap:5px;}
+  .chip.on{ background:var(--ink); color:#fff; border-color:var(--ink);}
+  .chip.br{ background:var(--brand); border-color:var(--brand); color:#fff;}
+  .chip svg{ width:13px; height:13px;}
+
+  /* promo banner */
+  .promo{ border-radius:20px; padding:20px; color:#063a30; background:linear-gradient(135deg,#2fdcbb 0%,#17c3a3 60%,#12a58a 100%); position:relative; overflow:hidden;}
+  .promo h4{ font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+  .promo p{ font-size:12.5px; font-weight:600; opacity:.82; margin-top:6px;}
+  .promo .blob{ position:absolute; right:-30px; bottom:-40px; width:130px; height:130px; border-radius:50%; background:rgba(255,255,255,.22);}
+  .promo .blob2{ position:absolute; right:26px; top:-26px; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.16);}
+
+  /* navbar */
+  .nav{ position:absolute; bottom:0; left:0; right:0; height:82px; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-top:1px solid var(--line); display:flex; padding:10px 8px 22px; z-index:15;}
+  .nav a{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--faint); font-size:11px; font-weight:700;}
+  .nav a.on{ color:var(--brand);}
+  .nav a svg{ width:24px; height:24px;}
+
+  /* detail hero */
+  .hero{ height:200px; position:relative; }
+  .hero .ph{ border-radius:0;}
+  .hero .back{ position:absolute; top:12px; left:16px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; color:var(--ink); z-index:5;}
+  .hero .heart{ position:absolute; top:12px; right:16px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; color:var(--coral); z-index:5;}
+  .dtitle{ background:#fff; margin-top:-20px; border-radius:22px 22px 0 0; position:relative; padding:20px 20px 0;}
+  .dtitle h2{ font-size:22px; font-weight:800; letter-spacing:-.03em;}
+  .addr{ font-size:13px; color:var(--muted); font-weight:500; margin-top:8px; display:flex; align-items:center; gap:5px;}
+  .actions{ display:flex; gap:8px; margin-top:16px;}
+  .abtn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; padding:11px 0; border:1px solid var(--line); border-radius:13px; font-size:11.5px; font-weight:700; color:var(--ink-2); background:#fff;}
+  .abtn svg{color:var(--brand-600);}
+  .tabs{ display:flex; gap:22px; margin-top:20px; border-bottom:1px solid var(--line); padding:0 2px;}
+  .tabs span{ padding-bottom:12px; font-size:14.5px; font-weight:700; color:var(--faint);}
+  .tabs span.on{ color:var(--ink); box-shadow:inset 0 -2.5px 0 var(--brand);}
+  .info-row{ display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--line-2); font-size:14px;}
+  .info-row .k{ color:var(--muted); font-weight:600;}
+  .info-row .v{ font-weight:700; color:var(--ink);}
+  .info-row .v em{ font-style:normal; color:var(--brand-700);}
+
+  .teacher{ display:flex; gap:12px; align-items:center; padding:12px 0;}
+  .tav{ width:52px; height:52px; border-radius:50%; overflow:hidden; flex:none;}
+  .card-lite{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px;}
+
+  /* review */
+  .rev{ padding:14px 0; border-bottom:1px solid var(--line-2);}
+  .rev-top{ display:flex; align-items:center; justify-content:space-between;}
+  .stars{ display:flex; gap:2px; color:var(--amber);}
+  .rev p{ font-size:13.5px; color:var(--ink-2); line-height:1.55; margin-top:8px; font-weight:500;}
+
+  /* stat bars */
+  .statrow{ margin-top:14px;}
+  .statrow .lb{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--ink-2);}
+  .track{ height:9px; border-radius:6px; background:var(--line); overflow:hidden;}
+  .track i{ display:block; height:100%; border-radius:6px; background:var(--brand);}
+
+  /* ---- comparison table ---- */
+  .cmp-head{ display:grid; grid-template-columns:84px 1fr 1fr 1fr; position:sticky; top:0; }
+  .cmp-th{ padding:12px 8px; text-align:center; }
+  .cmp-th .th-thumb{ width:52px; height:52px; border-radius:13px; margin:0 auto 7px; overflow:hidden;}
+  .cmp-th .th-name{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.25;}
+  .cmp-th.spacer{ }
+  .cmp-th .best{ display:inline-block; margin-top:5px; font-size:9.5px; font-weight:800; color:#fff; background:var(--brand); padding:2px 7px; border-radius:6px;}
+  .cmp-grid{ background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .cmp-r{ display:grid; grid-template-columns:84px 1fr 1fr 1fr; border-top:1px solid var(--line-2);}
+  .cmp-r:first-child{ border-top:0;}
+  .cmp-k{ background:#f8faf9; padding:14px 10px; font-size:11.5px; font-weight:700; color:var(--muted); display:flex; align-items:center; border-right:1px solid var(--line-2);}
+  .cmp-v{ padding:13px 8px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; border-right:1px solid var(--line-2); line-height:1.35;}
+  .cmp-v:last-child{ border-right:0;}
+  .cmp-v.win{ background:var(--brand-050);}
+  .cmp-v small{ font-size:10.5px; color:var(--muted); font-weight:600;}
+  .cmp-v .wtag{ font-size:9px; font-weight:800; color:var(--brand-700);}
+  .cmp-v .rate{ color:var(--amber); display:flex; align-items:center; gap:2px;}
+
+  /* login */
+  .login-wrap{ padding:0 26px; display:flex; flex-direction:column; min-height:100%;}
+  .login-hero{ text-align:center; margin-top:14px;}
+  .login-hero .mk{ font-size:34px; font-weight:800; letter-spacing:-.04em; color:var(--brand-700);}
+  .login-hero .mk b{color:var(--brand);}
+  .login-hero p{ font-size:14.5px; color:var(--muted); font-weight:600; margin-top:12px; line-height:1.5;}
+  .field{ margin-top:12px;}
+  .field label{ font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:7px; display:block;}
+  .field .inp{ background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:15px 16px; font-size:14.5px; color:var(--faint); font-weight:500;}
+  .field .inp.filled{ color:var(--ink); font-weight:600; border-color:var(--brand-100);}
+  .primary{ background:var(--brand); color:#fff; border-radius:14px; padding:16px; text-align:center; font-size:15.5px; font-weight:800; margin-top:20px; box-shadow:0 12px 24px -12px rgba(23,195,163,.7);}
+  .divider{ display:flex; align-items:center; gap:12px; color:var(--faint); font-size:12px; font-weight:600; margin:22px 0;}
+  .divider::before,.divider::after{ content:""; flex:1; height:1px; background:var(--line);}
+  .social{ display:flex; flex-direction:column; gap:10px;}
+  .sbtn{ display:flex; align-items:center; justify-content:center; gap:9px; padding:14px; border-radius:14px; font-size:14.5px; font-weight:700; border:1px solid var(--line);}
+  .sbtn .si{ width:20px; height:20px; border-radius:5px; display:grid; place-items:center; font-size:12px; font-weight:900;}
+  .sk{ background:#FEE500; color:#191600; border-color:#FEE500;}
+  .sn{ background:#03C75A; color:#fff; border-color:#03C75A;}
+  .se{ background:#fff; color:var(--ink);}
+  .foot-links{ text-align:center; margin-top:auto; padding-top:24px; font-size:13px; color:var(--muted); font-weight:600;}
+  .foot-links a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--faint); padding-bottom:1px;}
+  a{color:var(--brand-600);} a:hover{color:var(--brand-700);}
+
+  .divide-soft{ height:8px; background:#eef2f0; margin:18px 0;}
+</style>
+</head>
+<body>
+
+<!-- ============ MAIN A ============ -->
+<div class="block" style="left:120px; top:130px;">
+  <div class="label" data-screen-label="메인 시안 A"><span class="dot"></span>메인 (홈) <span class="sub">· 시안 A — 카테고리 중심</span></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="메인 시안 A">
+      <div class="topbar">
+        <div class="wordmark">다니<b>고</b></div>
+        <div class="tb-ic">
+          <span class="icbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></span>
+          <span class="icbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>강남구 역삼동 · 반경 3km</div>
+        <div style="height:14px;"></div>
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span class="ph-tx">학원·과목·지역으로 검색해 보세요</span>
+        </div>
+        <div style="height:22px;"></div>
+        <div class="cats">
+          <div class="cat"><div class="ci c1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"></path><path d="M8 7h7M8 11h7"></path></svg></div><div class="cn">입시·보습</div></div>
+          <div class="cat"><div class="ci c2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18M12 5v16M7 21h10"></path><path d="M6 9l3 3-3 3M18 9l-3 3 3 3"></path></svg></div><div class="cn">영어·어학</div></div>
+          <div class="cat"><div class="ci c3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"></path></svg></div><div class="cn">코딩·IT</div></div>
+          <div class="cat"><div class="ci c4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5"></path><circle cx="12" cy="19" r="2.5"></circle><path d="M12 5c3 0 5 1 5 3s-2 2.5-5 2.5"></path></svg></div><div class="cn">예체능</div></div>
+          <div class="cat"><div class="ci c5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div class="cn">자격·취업</div></div>
+          <div class="cat"><div class="ci c6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div><div class="cn">성인·취미</div></div>
+        </div>
+        <div style="height:24px;"></div>
+        <div class="promo">
+          <div class="blob"></div><div class="blob2"></div>
+          <h4 style="position:relative;">학원 3곳까지 한눈에!<br>수강료·후기·실적 비교</h4>
+          <p style="position:relative;">궁금한 학원을 담아 바로 비교해 보세요</p>
+        </div>
+        <div style="height:26px;"></div>
+        <div class="sh"><h3>지금 뜨는 비교 학원</h3><span class="more">전체보기</span></div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="acard">
+            <div class="thumb"><div class="ph">학원 사진</div></div>
+            <div class="ac-body">
+              <div class="ac-top"><span class="tag">입시수학</span></div>
+              <div class="ac-name">에이플러스 수학학원</div>
+              <div class="ac-meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.8</span><span>후기 214</span><span>· 0.4km</span></div>
+              <div class="ac-tags"><span class="mini">소수정예</span><span class="mini">의대반</span></div>
+            </div>
+            <div class="ac-fee">월<b>38만</b></div>
+          </div>
+          <div class="acard">
+            <div class="thumb"><div class="ph">학원 사진</div></div>
+            <div class="ac-body">
+              <div class="ac-top"><span class="tag b">영어회화</span></div>
+              <div class="ac-name">글로벌 영어스쿨</div>
+              <div class="ac-meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98</span><span>· 0.8km</span></div>
+              <div class="ac-tags"><span class="mini">원어민</span><span class="mini">화상수업</span></div>
+            </div>
+            <div class="ac-fee">월<b>22만</b></div>
+          </div>
+        </div>
+      </div>
+      <div style="height:96px;"></div>
+      <div class="nav">
+        <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path><path d="M9 21v-7h6v7"></path></svg>홈</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>찾기</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg>비교</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>로그인</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN B ============ -->
+<div class="block" style="left:640px; top:130px;">
+  <div class="label" data-screen-label="메인 시안 B"><span class="dot"></span>메인 (홈) <span class="sub">· 시안 B — 랭킹/추천 중심</span></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="메인 시안 B">
+      <!-- greeting hero -->
+      <div style="background:linear-gradient(160deg,#e7f8f3,#f4f7f6); padding:6px 20px 26px;">
+        <div class="topbar" style="padding:6px 0 16px;">
+          <div class="wordmark">다니<b>고</b></div>
+          <div class="tb-ic">
+            <span class="icbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></span>
+            <span class="icbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span>
+          </div>
+        </div>
+        <h2 style="font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.35;">우리 아이에게 맞는<br>학원, 비교하고 결정하세요</h2>
+        <div style="height:16px;"></div>
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span class="ph-tx">어떤 학원을 찾으세요?</span>
+        </div>
+      </div>
+      <div class="pad" style="padding-top:22px;">
+        <div class="chips">
+          <span class="chip br">전체</span><span class="chip">입시</span><span class="chip">영어</span><span class="chip">코딩</span><span class="chip">예체능</span>
+        </div>
+        <div style="height:22px;"></div>
+        <div class="sh"><h3>이번 주 인기 랭킹</h3><span class="more">역삼동 · 수학</span></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="acard" style="align-items:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--brand); width:22px; text-align:center;">1</div>
+            <div class="thumb" style="width:58px;height:58px;"><div class="ph">사진</div></div>
+            <div class="ac-body">
+              <div class="ac-name" style="font-size:15px;">에이플러스 수학학원</div>
+              <div class="ac-meta"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.8</span><span>월 38만 · 0.4km</span></div>
+            </div>
+            <div style="color:var(--brand);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6"></path></svg></div>
+          </div>
+          <div class="acard" style="align-items:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--brand); width:22px; text-align:center;">2</div>
+            <div class="thumb" style="width:58px;height:58px;"><div class="ph">사진</div></div>
+            <div class="ac-body">
+              <div class="ac-name" style="font-size:15px;">더퍼스트 수학</div>
+              <div class="ac-meta"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.7</span><span>월 32만 · 0.9km</span></div>
+            </div>
+            <div style="color:var(--brand);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6"></path></svg></div>
+          </div>
+          <div class="acard" style="align-items:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--faint); width:22px; text-align:center;">3</div>
+            <div class="thumb" style="width:58px;height:58px;"><div class="ph">사진</div></div>
+            <div class="ac-body">
+              <div class="ac-name" style="font-size:15px;">수리온 학원</div>
+              <div class="ac-meta"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.5</span><span>월 29만 · 1.2km</span></div>
+            </div>
+            <div style="color:var(--coral);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+          </div>
+        </div>
+        <div style="height:22px;"></div>
+        <div class="card-lite" style="display:flex; align-items:center; gap:14px; background:var(--brand-050); border-color:var(--brand-100);">
+          <div style="width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--brand-700);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg></div>
+          <div style="flex:1;">
+            <div style="font-size:14.5px; font-weight:800;">담아둔 학원 2곳 비교하기</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:600; margin-top:2px;">에이플러스 · 더퍼스트</div>
+          </div>
+          <div style="background:var(--brand); color:#fff; font-size:12.5px; font-weight:800; padding:9px 14px; border-radius:10px;">비교</div>
+        </div>
+      </div>
+      <div style="height:96px;"></div>
+      <div class="nav">
+        <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path><path d="M9 21v-7h6v7"></path></svg>홈</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>찾기</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg>비교</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>로그인</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FIND / LIST ============ -->
+<div class="block" style="left:120px; top:1330px;">
+  <div class="label" data-screen-label="학원 찾기"><span class="dot"></span>학원 찾기 <span class="sub">· 목록 · 검색 · 필터</span></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="학원 찾기">
+      <div class="topbar" style="padding-bottom:12px;">
+        <span class="icbtn" style="color:var(--ink);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></span>
+        <div style="font-size:17px; font-weight:800;">학원 찾기</div>
+        <span class="icbtn" style="color:var(--ink-2);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"></path></svg></span>
+      </div>
+      <div class="pad">
+        <div class="search ghost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>
+          <span class="ph-tx val">영어</span>
+          <span style="margin-left:auto; color:var(--faint);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span>
+        </div>
+      </div>
+      <div style="height:14px;"></div>
+      <div style="overflow:hidden; padding:0 20px;">
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>필터</span>
+          <span class="chip on">지역 ▾</span>
+          <span class="chip">수강료 ▾</span>
+          <span class="chip">평점 ▾</span>
+          <span class="chip">수업방식 ▾</span>
+        </div>
+      </div>
+      <div class="pad" style="margin-top:16px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="font-size:13px; font-weight:600; color:var(--muted);">총 <b style="color:var(--ink);">127</b>개 학원</div>
+        <div style="font-size:13px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:4px;">거리순<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+      </div>
+      <div class="pad" style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+        <div class="acard" style="flex-direction:column; gap:0;">
+          <div style="display:flex; gap:13px;">
+            <div class="thumb"><div class="ph">학원 사진</div></div>
+            <div class="ac-body">
+              <div class="ac-top"><span class="tag b">영어회화</span><span class="tag o">원어민</span></div>
+              <div class="ac-name">글로벌 영어스쿨</div>
+              <div class="ac-meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><span>후기 98 · 역삼동 0.8km</span></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--line-2);">
+            <div style="font-size:13px; color:var(--muted); font-weight:600;">월 수강료 <b style="color:var(--ink); font-size:15px;">22만원</b></div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--brand-700); background:var(--brand-050); padding:8px 12px; border-radius:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div>
+          </div>
+        </div>
+        <div class="acard" style="flex-direction:column; gap:0; outline:2px solid var(--brand); outline-offset:-1px;">
+          <div style="display:flex; gap:13px;">
+            <div class="thumb"><div class="ph">학원 사진</div></div>
+            <div class="ac-body">
+              <div class="ac-top"><span class="tag b">입시영어</span></div>
+              <div class="ac-name">브릿지 어학원</div>
+              <div class="ac-meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><span>후기 312 · 역삼동 1.1km</span></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--line-2);">
+            <div style="font-size:13px; color:var(--muted); font-weight:600;">월 수강료 <b style="color:var(--ink); font-size:15px;">28만원</b></div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:#fff; background:var(--brand); padding:8px 12px; border-radius:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg>담김</div>
+          </div>
+        </div>
+        <div class="acard" style="flex-direction:column; gap:0;">
+          <div style="display:flex; gap:13px;">
+            <div class="thumb"><div class="ph">학원 사진</div></div>
+            <div class="ac-body">
+              <div class="ac-top"><span class="tag b">주니어영어</span></div>
+              <div class="ac-name">키즈랩 잉글리시</div>
+              <div class="ac-meta"><span class="rate"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><span>후기 76 · 대치동 1.6km</span></div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--line-2);">
+            <div style="font-size:13px; color:var(--muted); font-weight:600;">월 수강료 <b style="color:var(--ink); font-size:15px;">19만원</b></div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--brand-700); background:var(--brand-050); padding:8px 12px; border-radius:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>비교담기</div>
+          </div>
+        </div>
+      </div>
+      <div style="height:150px;"></div>
+      <!-- floating compare button -->
+      <div style="position:absolute; bottom:98px; left:20px; right:20px; background:var(--ink); color:#fff; border-radius:16px; padding:15px 20px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 16px 30px -14px rgba(21,42,38,.6); z-index:14;">
+        <span style="font-size:14.5px; font-weight:800;">선택한 학원 비교하기</span>
+        <span style="background:var(--brand); font-size:13px; font-weight:800; padding:5px 12px; border-radius:999px;">2곳</span>
+      </div>
+      <div class="nav">
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path><path d="M9 21v-7h6v7"></path></svg>홈</a>
+        <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>찾기</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg>비교</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>로그인</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DETAIL ============ -->
+<div class="block" style="left:640px; top:1330px;">
+  <div class="label" data-screen-label="학원 상세"><span class="dot"></span>학원 상세 페이지</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="scr" data-screen-label="학원 상세">
+      <div class="hero">
+        <div class="ph">학원 대표 이미지 · 1080×720</div>
+        <div class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></div>
+        <div class="heart"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg></div>
+      </div>
+      <div class="dtitle">
+        <div class="ac-top"><span class="tag">입시영어</span><span class="tag o">원어민</span></div>
+        <div style="height:8px;"></div>
+        <h2>브릿지 어학원</h2>
+        <div class="ac-meta" style="margin-top:9px;"><span class="rate"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:var(--amber)"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><b style="font-size:14px;">4.9</b></span><span>후기 312개</span></div>
+        <div class="addr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>서울 강남구 역삼동 · 역삼역 3번 출구 2분</div>
+        <div class="actions">
+          <div class="abtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"></path></svg>전화</div>
+          <div class="abtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>길찾기</div>
+          <div class="abtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.5-9 9-9 9Z"></path></svg>찜</div>
+          <div class="abtn" style="background:var(--brand); border-color:var(--brand); color:#fff;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg>비교담기</div>
+        </div>
+        <div class="tabs"><span class="on">정보</span><span>수업·강사</span><span>후기</span><span>시설</span></div>
+      </div>
+      <div class="pad" style="padding-top:6px;">
+        <div style="height:8px;"></div>
+        <div class="info-row"><span class="k">월 수강료</span><span class="v"><em>28만원</em> / 주 3회</span></div>
+        <div class="info-row"><span class="k">반 규모</span><span class="v">정원 8명 · 소수정예</span></div>
+        <div class="info-row"><span class="k">수업 방식</span><span class="v">대면 + 온라인 병행</span></div>
+        <div class="info-row"><span class="k">대상 학년</span><span class="v">중1 ~ 고3</span></div>
+        <div class="info-row" style="border-bottom:0;"><span class="k">운영 시간</span><span class="v">평일 14:00–22:00</span></div>
+      </div>
+      <div class="divide-soft"></div>
+      <div class="pad">
+        <div class="sh"><h3>강사진</h3><span class="more">4명</span></div>
+        <div class="teacher" style="padding-top:0;">
+          <div class="tav"><div class="ph">강사</div></div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800;">James Park · 원장</div>
+            <div style="font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px;">TESOL · 입시영어 15년 경력</div>
+          </div>
+        </div>
+        <div class="teacher" style="border-top:1px solid var(--line-2);">
+          <div class="tav"><div class="ph">강사</div></div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800;">Sarah Kim · 원어민 강사</div>
+            <div style="font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px;">회화·라이팅 전담</div>
+          </div>
+        </div>
+      </div>
+      <div class="divide-soft"></div>
+      <div class="pad">
+        <div class="sh"><h3>합격·성적 실적</h3></div>
+        <div class="card-lite">
+          <div class="statrow" style="margin-top:0;">
+            <div class="lb"><span>내신 1등급 향상</span><span style="color:var(--brand-700);">78%</span></div>
+            <div class="track"><i style="width:78%;"></i></div>
+          </div>
+          <div class="statrow">
+            <div class="lb"><span>특목·자사고 합격</span><span style="color:var(--brand-700);">42명</span></div>
+            <div class="track"><i style="width:62%;"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="divide-soft"></div>
+      <div class="pad">
+        <div class="sh"><h3>수강생 후기</h3><span class="more">312개</span></div>
+        <div class="rev" style="padding-top:0;">
+          <div class="rev-top">
+            <div style="font-size:13.5px; font-weight:800;">학부모 이○○</div>
+            <div class="stars"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg></div>
+          </div>
+          <p>소수정예라 아이 한 명 한 명 꼼꼼히 봐주세요. 3개월 만에 내신이 확 올랐습니다.</p>
+        </div>
+        <div class="rev" style="border-bottom:0;">
+          <div class="rev-top">
+            <div style="font-size:13.5px; font-weight:800;">학생 김○○</div>
+            <div class="stars"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg></div>
+          </div>
+          <p>원어민 회화 수업이 정말 도움돼요. 발표에 자신감이 생겼어요.</p>
+        </div>
+      </div>
+      <div style="height:96px;"></div>
+      <!-- sticky CTA -->
+      <div style="position:absolute; bottom:0; left:0; right:0; padding:14px 20px 26px; background:#fff; border-top:1px solid var(--line); display:flex; gap:10px; z-index:16;">
+        <div style="flex:1; text-align:center; padding:15px; border:1.5px solid var(--brand); color:var(--brand-700); font-weight:800; font-size:14.5px; border-radius:14px;">비교담기</div>
+        <div style="flex:1.4; text-align:center; padding:15px; background:var(--brand); color:#fff; font-weight:800; font-size:14.5px; border-radius:14px;">상담 신청하기</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPARE ============ -->
+<div class="block" style="left:120px; top:2830px;">
+  <div class="label" data-screen-label="학원 비교"><span class="dot"></span>학원 비교표 <span class="sub">· 최대 3곳</span></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="학원 비교">
+      <div class="topbar" style="padding-bottom:12px;">
+        <span class="icbtn" style="color:var(--ink);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></span>
+        <div style="font-size:17px; font-weight:800;">학원 비교</div>
+        <span class="icbtn" style="color:var(--ink-2); font-size:13px; font-weight:700;">편집</span>
+      </div>
+      <div class="pad" style="padding-top:4px;">
+        <!-- header row -->
+        <div class="cmp-head" style="background:#fff; border:1px solid var(--line); border-radius:18px 18px 0 0; border-bottom:0;">
+          <div class="cmp-th spacer"></div>
+          <div class="cmp-th">
+            <div class="th-thumb"><div class="ph">사진</div></div>
+            <div class="th-name">브릿지<br>어학원</div>
+            <span class="best">추천</span>
+          </div>
+          <div class="cmp-th">
+            <div class="th-thumb"><div class="ph">사진</div></div>
+            <div class="th-name">글로벌<br>영어스쿨</div>
+          </div>
+          <div class="cmp-th">
+            <div class="th-thumb"><div class="ph">사진</div></div>
+            <div class="th-name">키즈랩<br>잉글리시</div>
+          </div>
+        </div>
+        <div class="cmp-grid" style="border-radius:0 0 18px 18px;">
+          <div class="cmp-r">
+            <div class="cmp-k">월 수강료</div>
+            <div class="cmp-v">28만원</div>
+            <div class="cmp-v">22만원</div>
+            <div class="cmp-v win"><span>19만원</span><span class="wtag">최저</span></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">위치·거리</div>
+            <div class="cmp-v"><span>역삼동</span><small>1.1km</small></div>
+            <div class="cmp-v win"><span>역삼동</span><small>0.8km</small></div>
+            <div class="cmp-v"><span>대치동</span><small>1.6km</small></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">후기·평점</div>
+            <div class="cmp-v win"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.9</span><small>312개</small></div>
+            <div class="cmp-v"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.6</span><small>98개</small></div>
+            <div class="cmp-v"><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1Z"></path></svg>4.4</span><small>76개</small></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">합격·실적</div>
+            <div class="cmp-v win"><span>특목 42명</span><small>1등급 78%</small></div>
+            <div class="cmp-v"><span>회화 중심</span><small>실적 비공개</small></div>
+            <div class="cmp-v"><span>초등 위주</span><small>—</small></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">강사진</div>
+            <div class="cmp-v"><span>4명</span><small>원어민 2</small></div>
+            <div class="cmp-v"><span>6명</span><small>원어민 4</small></div>
+            <div class="cmp-v"><span>3명</span><small>원어민 1</small></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">반 규모</div>
+            <div class="cmp-v win"><span>8명</span><small>소수정예</small></div>
+            <div class="cmp-v"><span>12명</span></div>
+            <div class="cmp-v"><span>10명</span></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">수업 방식</div>
+            <div class="cmp-v"><span>대면+온라인</span></div>
+            <div class="cmp-v win"><span>대면+화상</span></div>
+            <div class="cmp-v"><span>대면</span></div>
+          </div>
+          <div class="cmp-r">
+            <div class="cmp-k">시설</div>
+            <div class="cmp-v"><span>자습실 O</span></div>
+            <div class="cmp-v"><span>라운지 O</span></div>
+            <div class="cmp-v"><span>놀이방 O</span></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:14px; padding:12px 14px; background:var(--brand-050); border-radius:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-700)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          <span style="font-size:12.5px; font-weight:600; color:var(--brand-700); line-height:1.4;"><b>브릿지 어학원</b>이 평점·실적·반 규모에서 가장 앞서요</span>
+        </div>
+      </div>
+      <div style="height:110px;"></div>
+      <div style="position:absolute; bottom:98px; left:20px; right:20px; display:flex; gap:10px; z-index:14;">
+        <div style="flex:1; text-align:center; padding:15px; background:#fff; border:1px solid var(--line); color:var(--ink-2); font-weight:800; font-size:14px; border-radius:14px; box-shadow:0 10px 24px -16px rgba(21,42,38,.5);">학원 추가</div>
+        <div style="flex:1.3; text-align:center; padding:15px; background:var(--brand); color:#fff; font-weight:800; font-size:14px; border-radius:14px; box-shadow:0 12px 24px -12px rgba(23,195,163,.7);">상담 신청</div>
+      </div>
+      <div class="nav">
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path><path d="M9 21v-7h6v7"></path></svg>홈</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3-3"></path></svg>찾기</a>
+        <a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v14H4zM13 4h7v16h-7z"></path></svg>비교</a>
+        <a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>로그인</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="block" style="left:640px; top:2830px;">
+  <div class="label" data-screen-label="로그인"><span class="dot"></span>로그인</div>
+  <div class="phone" style="height:844px;">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="로그인" style="height:792px;">
+      <div class="login-wrap" style="height:100%;">
+        <div class="login-hero">
+          <div style="height:20px;"></div>
+          <div class="mk">다니<b>고</b></div>
+          <p>학원, 비교하고 똑똑하게 선택하세요</p>
+        </div>
+        <div style="height:20px;"></div>
+        <div class="field">
+          <label>이메일</label>
+          <div class="inp filled">parent@danigo.kr</div>
+        </div>
+        <div class="field">
+          <label>비밀번호</label>
+          <div class="inp">비밀번호를 입력하세요</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-size:12.5px; font-weight:600; color:var(--muted);">
+          <span style="display:flex; align-items:center; gap:6px;"><span style="width:17px;height:17px;border-radius:5px;background:var(--brand);display:grid;place-items:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></span>자동 로그인</span>
+          <span>비밀번호 찾기</span>
+        </div>
+        <div class="primary">로그인</div>
+        <div class="divider">간편 로그인</div>
+        <div class="social">
+          <div class="sbtn sk"><span class="si">K</span>카카오로 시작하기</div>
+          <div class="sbtn sn"><span class="si" style="color:#03C75A;background:#fff;">N</span>네이버로 시작하기</div>
+          <div class="sbtn se"><span class="si" style="background:#f1f4f3;color:var(--ink);">G</span>Google로 시작하기</div>
+        </div>
+        <div class="foot-links">아직 회원이 아니신가요? <a href="#">회원가입</a></div>
+        <div style="height:26px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SIGNUP ============ -->
+<div class="block" style="left:1160px; top:2830px;">
+  <div class="label" data-screen-label="회원가입"><span class="dot"></span>회원가입</div>
+  <div class="phone" style="height:844px;">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span class="rr">●●● ▮</span></div>
+    <div class="scr" data-screen-label="회원가입" style="height:792px;">
+      <div class="topbar" style="padding-top:14px;">
+        <span class="icbtn" style="color:var(--ink);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></span>
+        <div style="font-size:17px; font-weight:800;">회원가입</div>
+        <span style="width:26px;"></span>
+      </div>
+      <div class="login-wrap" style="padding-top:2px;">
+        <div style="text-align:center; margin-top:4px;">
+          <p style="font-size:14.5px; color:var(--muted); font-weight:600; line-height:1.5;">우리 아이 맞춤 학원, <b style="color:var(--ink);">다니고</b>에서 비교해 보세요</p>
+        </div>
+        <div style="height:18px;"></div>
+        <!-- step indicator -->
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:22px;">
+          <div style="flex:1; height:4px; border-radius:3px; background:var(--brand);"></div>
+          <div style="flex:1; height:4px; border-radius:3px; background:var(--line);"></div>
+          <div style="flex:1; height:4px; border-radius:3px; background:var(--line);"></div>
+        </div>
+        <div class="field" style="margin-top:0;">
+          <label>이름</label>
+          <div class="inp filled">김민지</div>
+        </div>
+        <div class="field">
+          <label>휴대폰 번호</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="inp filled" style="flex:1;">010-1234-5678</div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--brand-700); background:var(--brand-050); padding:15px 14px; border-radius:14px; white-space:nowrap;">인증요청</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>이메일</label>
+          <div class="inp">이메일을 입력하세요</div>
+        </div>
+        <div class="field">
+          <label>비밀번호</label>
+          <div class="inp">영문·숫자 포함 8자 이상</div>
+        </div>
+        <div class="field">
+          <label>비밀번호 확인</label>
+          <div class="inp">비밀번호를 한 번 더 입력하세요</div>
+        </div>
+        <div style="height:16px;"></div>
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:center; gap:9px; font-size:13px; font-weight:700; color:var(--ink);">
+            <span style="width:18px;height:18px;border-radius:5px;background:var(--brand);display:grid;place-items:center; flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+            전체 동의
+          </div>
+          <div style="height:1px; background:var(--line-2);"></div>
+          <div style="display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600; color:var(--ink-2);">
+            <span style="width:16px;height:16px;border-radius:5px;background:var(--brand);display:grid;place-items:center; flex:none;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+            <span style="flex:1;">[필수] 이용약관 동의</span><span style="color:var(--faint);">›</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600; color:var(--ink-2);">
+            <span style="width:16px;height:16px;border-radius:5px;background:var(--brand);display:grid;place-items:center; flex:none;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+            <span style="flex:1;">[필수] 개인정보 수집·이용 동의</span><span style="color:var(--faint);">›</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600; color:var(--muted);">
+            <span style="width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line); flex:none;"></span>
+            <span style="flex:1;">[선택] 마케팅 정보 수신 동의</span><span style="color:var(--faint);">›</span>
+          </div>
+        </div>
+        <div class="primary">다음</div>
+        <div class="foot-links">이미 계정이 있으신가요? <a href="#">로그인</a></div>
+        <div style="height:26px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body></html>
