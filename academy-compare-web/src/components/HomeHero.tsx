@@ -1,20 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { fetchAcademies } from "@/lib/api";
 import RegionPicker from "./RegionPicker";
 import styles from "./HomeHero.module.css";
 
 export default function HomeHero() {
   const router = useRouter();
-  const [totalAcademies, setTotalAcademies] = useState<number | null>(null);
-
-  useEffect(() => {
-    fetchAcademies({ limit: 1 })
-      .then(({ total }) => setTotalAcademies(total))
-      .catch(() => setTotalAcademies(null));
-  }, []);
 
   const onSearch = (regionId: number, regionName: string) => {
     const params = new URLSearchParams({ region_id: String(regionId) });
@@ -36,14 +27,6 @@ export default function HomeHero() {
         <div className={styles.searchWrap}>
           <RegionPicker onSearch={onSearch} />
         </div>
-        {totalAcademies != null && (
-          <div className={styles.stats}>
-            <div>
-              <b>{totalAcademies.toLocaleString("ko-KR")}+</b>
-              <span>공시 등록 학원</span>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HomeHero from "@/components/HomeHero";
 import CategoryGrid from "@/components/CategoryGrid";
+import AcademySpotlight from "@/components/AcademySpotlight";
 import styles from "./page.module.css";
 
 export default function HomePage() {
@@ -17,6 +18,8 @@ export default function HomePage() {
           <CategoryGrid />
         </div>
       </section>
+
+      <AcademySpotlight />
 
       <section className={styles.section} style={{ paddingTop: 0 }}>
         <div className="container">

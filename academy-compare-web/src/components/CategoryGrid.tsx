@@ -5,25 +5,35 @@ import Link from "next/link";
 import { fetchAcademyFields } from "@/lib/api";
 import styles from "./CategoryGrid.module.css";
 
-const COLOR_CLASSES = ["c1", "c2", "c3", "c4", "c5", "c6"];
+// 학원정보공시 등록 계열명에 맞춘 아이콘 — 새 계열명이 추가되면 fallback(📁)으로 표시된다.
+const CATEGORY_EMOJI: Record<string, string> = {
+  "국제화": "🌍",
+  "기예(대)": "🎭",
+  "기타(대)": "🔖",
+  "독서실": "📖",
+  "예능(대)": "🎨",
+  "인문사회(대)": "🏛️",
+  "입시.검정 및 보습": "✏️",
+  "정보": "💻",
+  "종합(대)": "🎓",
+  "직업기술": "🛠️",
+  "특수교육(대)": "🧩",
+};
 
-function FolderIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z" />
-      <path d="M8 7h7M8 11h7" />
-    </svg>
-  );
+function categoryEmoji(name: string): string {
+  return CATEGORY_EMOJI[name] ?? "📁";
+}
+
+// 노출 우선순위: 1) 국영수(입시·보습) 2) 예체능(기예·예능) 3) 그 외 나머지(원래 순서 유지)
+const PRIORITY_GROUPS: string[][] = [["입시.검정 및 보습"], ["기예(대)", "예능(대)"]];
+
+function categoryPriority(name: string): number {
+  const rank = PRIORITY_GROUPS.findIndex((group) => group.includes(name));
+  return rank === -1 ? PRIORITY_GROUPS.length : rank;
+}
+
+function sortByPriority(fields: string[]): string[] {
+  return [...fields].sort((a, b) => categoryPriority(a) - categoryPriority(b));
 }
 
 export default function CategoryGrid() {
@@ -32,7 +42,7 @@ export default function CategoryGrid() {
 
   useEffect(() => {
     fetchAcademyFields()
-      .then(setFields)
+      .then((names) => setFields(sortByPriority(names)))
       .catch(() => setError(true));
   }, []);
 
@@ -50,14 +60,14 @@ export default function CategoryGrid() {
 
   return (
     <div className={styles.grid}>
-      {fields.map((name, i) => (
+      {fields.map((name) => (
         <Link
           key={name}
           href={`/academies?field_name=${encodeURIComponent(name)}`}
           className={styles.card}
         >
-          <div className={`${styles.icon} ${styles[COLOR_CLASSES[i % COLOR_CLASSES.length]]}`}>
-            <FolderIcon />
+          <div className={styles.icon}>
+            <span aria-hidden="true">{categoryEmoji(name)}</span>
           </div>
           <div className={styles.name}>{name}</div>
         </Link>

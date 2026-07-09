@@ -1,0 +1,52 @@
+.wrap {
+  padding-top: 40px;
+  padding-bottom: 60px;
+  max-width: 760px;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.itemHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.itemTitle {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.itemDate {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.itemBody {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.7;
+}

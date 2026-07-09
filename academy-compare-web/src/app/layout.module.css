@@ -68,11 +68,33 @@
   }
 }
 
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: none;
+}
+
 .footerBrand {
   font-size: 15px;
   font-weight: 800;
   color: var(--brand-700);
   flex: none;
+}
+
+.footerNav {
+  display: flex;
+  gap: 16px;
+}
+
+.footerNav a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.footerNav a:hover {
+  color: var(--brand-700);
 }
 
 .footerNote {

@@ -7,6 +7,7 @@ import { fetchAcademies, fetchAcademyFields } from "@/lib/api";
 import { buildCompareHref, MAX_COMPARE, toggleCompareId } from "@/lib/compare";
 import type { Academy, SortKey } from "@/lib/types";
 import AcademyCard from "./AcademyCard";
+import RegionMap from "./RegionMap";
 import RegionPicker from "./RegionPicker";
 import { ChevronDownIcon, ScaleIcon } from "./icons";
 import styles from "./AcademyFind.module.css";
@@ -35,9 +36,20 @@ export default function AcademyFind({
   const [fieldFilter, setFieldFilter] = useState(initialFieldName ?? "");
   const [page, setPage] = useState(0);
   const [showRegionPicker, setShowRegionPicker] = useState(false);
+  const [previewRegionName, setPreviewRegionName] = useState("");
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [compareNames, setCompareNames] = useState<Record<number, string>>({});
   const [fieldNames, setFieldNames] = useState<string[]>([]);
+
+  // 같은 /academies 라우트 안에서 카테고리 링크로 이동하면 컴포넌트가 재마운트되지
+  // 않으므로, URL의 field_name이 바뀔 때 로컬 상태도 함께 맞춰준다.
+  const [syncedFieldName, setSyncedFieldName] = useState(initialFieldName);
+  if (initialFieldName !== syncedFieldName) {
+    setSyncedFieldName(initialFieldName);
+    setFieldFilter(initialFieldName ?? "");
+    setPage(0);
+  }
+
   const [result, setResult] = useState<{
     key: string;
     total?: number;
@@ -111,9 +123,9 @@ export default function AcademyFind({
   if (!browsing) {
     return (
       <div className={`container ${styles.emptyWrap}`}>
-        <h1 className={styles.pageTitle}>학원 찾기</h1>
-        <p className={styles.hint}>먼저 지역을 선택해 주세요.</p>
-        <RegionPicker onSearch={onRegionSearch} />
+        <h1 className={styles.emptyTitle}>먼저 지역을 선택해 주세요.</h1>
+        <RegionPicker onSearch={onRegionSearch} onRegionChange={setPreviewRegionName} />
+        <RegionMap regionName={previewRegionName} />
       </div>
     );
   }
@@ -255,23 +267,28 @@ export default function AcademyFind({
           )}
 
           {compareIds.length > 0 && (
-            <div className={styles.selbar}>
-              <div className={styles.selbarLeft}>
-                <ScaleIcon size={16} />
-                {selectedNames.join(" · ")}
-                <span className={styles.selbarCount}>{compareIds.length}곳</span>
+            <>
+              <div className={styles.selbarSpacer} aria-hidden="true" />
+              <div className={styles.selbar}>
+                <div className={styles.selbarInner}>
+                  <div className={styles.selbarLeft}>
+                    <ScaleIcon size={16} />
+                    {selectedNames.join(" · ")}
+                    <span className={styles.selbarCount}>{compareIds.length}곳</span>
+                  </div>
+                  <Link
+                    href={buildCompareHref(compareIds)}
+                    className={styles.selbarGo}
+                    aria-disabled={compareIds.length < 2}
+                    onClick={(e) => {
+                      if (compareIds.length < 2) e.preventDefault();
+                    }}
+                  >
+                    {compareIds.length < 2 ? "2곳 이상 선택" : "비교하기"}
+                  </Link>
+                </div>
               </div>
-              <Link
-                href={buildCompareHref(compareIds)}
-                className={styles.selbarGo}
-                aria-disabled={compareIds.length < 2}
-                onClick={(e) => {
-                  if (compareIds.length < 2) e.preventDefault();
-                }}
-              >
-                {compareIds.length < 2 ? "2곳 이상 선택" : "비교하기"}
-              </Link>
-            </div>
+            </>
           )}
         </div>
       </div>

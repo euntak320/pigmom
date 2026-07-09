@@ -11,12 +11,13 @@
 }
 
 .link {
-  position: relative;
+  display: inline-flex;
   font-size: 15px;
   font-weight: 700;
   color: var(--ink-2);
   padding: 8px 0;
   white-space: nowrap;
+  border-bottom: 3px solid transparent;
 }
 
 .link:hover {
@@ -25,15 +26,5 @@
 
 .on {
   color: var(--ink);
-}
-
-.on::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -27px;
-  height: 3px;
-  background: var(--brand);
-  border-radius: 3px 3px 0 0;
+  border-bottom-color: var(--brand);
 }

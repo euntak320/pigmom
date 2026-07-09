@@ -31,9 +31,14 @@ export default function RootLayout({
         <main className={styles.main}>{children}</main>
         <footer className={styles.footer}>
           <div className={`container ${styles.footerInner}`}>
-            <span className={styles.footerBrand}>
-              © 2026 다니<b className={styles.logoAccent}>고</b>(Danigo)
-            </span>
+            <div className={styles.footerLeft}>
+              <span className={styles.footerBrand}>
+                © 2026 다니<b className={styles.logoAccent}>고</b>(Danigo)
+              </span>
+              <nav className={styles.footerNav}>
+                <Link href="/notices">공지사항</Link>
+              </nav>
+            </div>
             <p className={styles.footerNote}>
               학원 찾기·비교 정보는 학원정보공시(NEIS)에 공시된 정량 수치만 제공하며, 추천·평가
               정보는 포함하지 않습니다. 리뷰는 이용자가 직접 남긴 의견으로 공식 데이터와는

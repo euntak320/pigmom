@@ -28,13 +28,14 @@ export default function CompareView({ ids }: { ids: number[] }) {
 
   if (ids.length < 2) {
     return (
-      <div className={`container ${styles.wrap}`}>
-        <p className={styles.hint}>
-          비교할 학원을 2곳 이상 선택해 주세요.{" "}
-          <Link href="/academies" className={styles.link}>
-            학원 찾기로 이동
-          </Link>
-        </p>
+      <div className={`container ${styles.emptyWrap}`}>
+        <div className={styles.emptyIcon} aria-hidden="true">
+          🧐
+        </div>
+        <p className={styles.emptyText}>비교할 학원을 2곳 이상 선택해 주세요.</p>
+        <Link href="/academies" className={styles.emptyButton}>
+          학원 찾기로 이동
+        </Link>
       </div>
     );
   }

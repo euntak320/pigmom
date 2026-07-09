@@ -7,17 +7,17 @@ import styles from "./RegionPicker.module.css";
 
 export default function RegionPicker({
   onSearch,
+  onRegionChange,
   compact = false,
 }: {
   onSearch: (regionId: number, regionName: string) => void;
+  onRegionChange?: (regionName: string) => void;
   compact?: boolean;
 }) {
   const [sidos, setSidos] = useState<Region[]>([]);
   const [sigungus, setSigungus] = useState<Region[]>([]);
-  const [dongs, setDongs] = useState<Region[]>([]);
   const [sidoId, setSidoId] = useState<number | null>(null);
   const [sigunguId, setSigunguId] = useState<number | null>(null);
-  const [dongId, setDongId] = useState<number | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -29,9 +29,9 @@ export default function RegionPicker({
   const onSidoChange = (id: number) => {
     setSidoId(id);
     setSigunguId(null);
-    setDongId(null);
     setSigungus([]);
-    setDongs([]);
+    const sido = sidos.find((s) => s.id === id);
+    onRegionChange?.(sido?.name ?? "");
     fetchRegions(id)
       .then(setSigungus)
       .catch(() => setError(true));
@@ -39,20 +39,16 @@ export default function RegionPicker({
 
   const onSigunguChange = (id: number) => {
     setSigunguId(id);
-    setDongId(null);
-    setDongs([]);
-    fetchRegions(id)
-      .then(setDongs)
-      .catch(() => setError(true));
+    const sido = sidos.find((s) => s.id === sidoId);
+    const sigungu = sigungus.find((g) => g.id === id);
+    const name = [sido?.name, sigungu?.name].filter(Boolean).join(" ");
+    onRegionChange?.(name);
   };
 
-  const regionId = dongId ?? sigunguId;
-
   const onSubmit = () => {
-    if (regionId == null) return;
-    const region =
-      dongs.find((d) => d.id === regionId) ?? sigungus.find((g) => g.id === regionId);
-    onSearch(regionId, region?.name ?? "");
+    if (sigunguId == null) return;
+    const region = sigungus.find((g) => g.id === sigunguId);
+    onSearch(sigunguId, region?.name ?? "");
   };
 
   if (error) {
@@ -66,14 +62,14 @@ export default function RegionPicker({
   return (
     <div className={`${styles.picker} ${compact ? styles.compact : ""}`}>
       <label className={styles.field}>
-        <span className={styles.label}>시/도</span>
         <select
           className={styles.select}
+          aria-label="시/도"
           value={sidoId ?? ""}
           onChange={(e) => onSidoChange(Number(e.target.value))}
         >
           <option value="" disabled>
-            선택
+            시/도
           </option>
           {sidos.map((r) => (
             <option key={r.id} value={r.id}>
@@ -83,35 +79,17 @@ export default function RegionPicker({
         </select>
       </label>
       <label className={styles.field}>
-        <span className={styles.label}>시/군/구</span>
         <select
           className={styles.select}
+          aria-label="시/군/구"
           value={sigunguId ?? ""}
           onChange={(e) => onSigunguChange(Number(e.target.value))}
           disabled={sidoId == null}
         >
           <option value="" disabled>
-            선택
+            시/군/구
           </option>
           {sigungus.map((r) => (
-            <option key={r.id} value={r.id}>
-              {r.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className={styles.field}>
-        <span className={styles.label}>동 (선택)</span>
-        <select
-          className={styles.select}
-          value={dongId ?? ""}
-          onChange={(e) => setDongId(e.target.value ? Number(e.target.value) : null)}
-          disabled={sigunguId == null || dongs.length === 0}
-        >
-          <option value="">
-            {sigunguId != null && dongs.length === 0 ? "동 단위 정보 없음" : "전체"}
-          </option>
-          {dongs.map((r) => (
             <option key={r.id} value={r.id}>
               {r.name}
             </option>
@@ -122,7 +100,7 @@ export default function RegionPicker({
         type="button"
         className={styles.button}
         onClick={onSubmit}
-        disabled={regionId == null}
+        disabled={sigunguId == null}
       >
         학원 찾기
       </button>

@@ -1,13 +1,21 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    /* 첫 줄 6개, 다음 줄 5개(총 11개 계열 기준)로 고정 노출 */
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
   }
 }
 
@@ -25,9 +33,15 @@
   box-shadow: var(--shadow-pop);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .card {
     padding: 16px 6px;
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    padding: 34px 14px;
   }
 }
 
@@ -35,43 +49,28 @@
   width: 52px;
   height: 52px;
   margin: 0 auto 12px;
-  border-radius: 16px;
   display: grid;
   place-items: center;
+  font-size: 24px;
+  line-height: 1;
 }
 
 @media (max-width: 640px) {
   .icon {
     width: 44px;
     height: 44px;
-    border-radius: 14px;
     margin-bottom: 8px;
+    font-size: 20px;
   }
 }
 
-.c1 {
-  background: var(--brand-050);
-  color: var(--brand-700);
-}
-.c2 {
-  background: #eaf3ff;
-  color: #3b82f6;
-}
-.c3 {
-  background: #f2ecff;
-  color: #7c5cf0;
-}
-.c4 {
-  background: #fff0ec;
-  color: #f2765c;
-}
-.c5 {
-  background: #fff6e3;
-  color: #e2960a;
-}
-.c6 {
-  background: #eafaf0;
-  color: #22a35a;
+@media (min-width: 900px) {
+  .icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
 }
 
 .name {
@@ -83,6 +82,12 @@
 @media (max-width: 640px) {
   .name {
     font-size: 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .name {
+    font-size: 16px;
   }
 }
 
