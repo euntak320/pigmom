@@ -1,4 +1,17 @@
-import type { Academy, Page, Region, Review, SortKey, User } from "./types";
+import type {
+  Academy,
+  Group,
+  Inquiry,
+  InquiryCategory,
+  Page,
+  Post,
+  PostComment,
+  Region,
+  Review,
+  SortKey,
+  TuitionStats,
+  User,
+} from "./types";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -59,6 +72,11 @@ export function fetchAcademyFields(regionId?: number): Promise<string[]> {
   return getJson<string[]>(`/academies/fields${query}`);
 }
 
+export function fetchTuitionStats(regionId?: number): Promise<TuitionStats> {
+  const query = regionId != null ? `?region_id=${regionId}` : "";
+  return getJson<TuitionStats>(`/academies/tuition-stats${query}`);
+}
+
 export function fetchAcademy(id: number): Promise<Academy> {
   return getJson<Academy>(`/academies/${id}`);
 }
@@ -79,6 +97,78 @@ export function fetchMe(): Promise<User> {
 
 export function logout(): Promise<{ status: string }> {
   return mutate("/auth/logout", "POST");
+}
+
+/** 지역 게시판(그룹) 조회. 아직 개설되지 않았으면 null. */
+export async function fetchGroupByRegion(regionId: number): Promise<Group | null> {
+  try {
+    return await getJson<Group>(`/groups/by-region/${regionId}`);
+  } catch {
+    return null;
+  }
+}
+
+export function joinGroup(regionId: number): Promise<Group> {
+  return mutate<Group>("/groups/join", "POST", { region_id: regionId });
+}
+
+export function fetchMyGroups(): Promise<Group[]> {
+  return apiFetch<Group[]>("/groups/mine", { credentials: "include" });
+}
+
+export function fetchPosts(params: {
+  groupId?: number;
+  limit?: number;
+  offset?: number;
+}): Promise<Page<Post>> {
+  const query = new URLSearchParams();
+  if (params.groupId != null) query.set("group_id", String(params.groupId));
+  if (params.limit != null) query.set("limit", String(params.limit));
+  if (params.offset != null) query.set("offset", String(params.offset));
+  const qs = query.toString();
+  return getJson<Page<Post>>(`/posts${qs ? `?${qs}` : ""}`);
+}
+
+export function fetchPost(id: number): Promise<Post> {
+  return getJson<Post>(`/posts/${id}`);
+}
+
+export function createPost(input: {
+  groupId: number;
+  title: string;
+  body: string;
+}): Promise<Post> {
+  return mutate<Post>("/posts", "POST", {
+    group_id: input.groupId,
+    title: input.title,
+    body: input.body,
+  });
+}
+
+export function fetchPostComments(postId: number): Promise<PostComment[]> {
+  return getJson<PostComment[]>(`/posts/${postId}/comments`);
+}
+
+export function createPostComment(postId: number, body: string): Promise<PostComment> {
+  return mutate<PostComment>(`/posts/${postId}/comments`, "POST", { body });
+}
+
+export function createInquiry(input: {
+  category: InquiryCategory;
+  title: string;
+  body: string;
+  email?: string;
+}): Promise<Inquiry> {
+  return mutate<Inquiry>("/inquiries", "POST", {
+    category: input.category,
+    title: input.title,
+    body: input.body,
+    email: input.email || undefined,
+  });
+}
+
+export function fetchMyInquiries(): Promise<Inquiry[]> {
+  return apiFetch<Inquiry[]>("/inquiries/me", { credentials: "include" });
 }
 
 export function fetchReviews(academyId: number): Promise<Review[]> {

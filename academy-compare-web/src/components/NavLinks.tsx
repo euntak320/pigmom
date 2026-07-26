@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import styles from "./NavLinks.module.css";
 
 const LINKS = [
-  { href: "/academies", label: "학원 찾기" },
-  { href: "/compare", label: "학원 비교" },
+  { href: "/academies", label: "학원 찾기", match: ["/academies", "/academy"] },
+  { href: "/compare", label: "학원 비교", match: ["/compare"] },
+  { href: "/stats", label: "수강료 시세", match: ["/stats"] },
+  { href: "/community", label: "커뮤니티", match: ["/community"] },
 ];
 
 export default function NavLinks() {
@@ -15,7 +17,7 @@ export default function NavLinks() {
   return (
     <nav className={styles.nav}>
       {LINKS.map((link) => {
-        const isActive = pathname.startsWith(link.href);
+        const isActive = link.match.some((prefix) => pathname.startsWith(prefix));
         return (
           <Link
             key={link.href}

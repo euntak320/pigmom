@@ -1,3 +1,6 @@
+import re
+import statistics
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -8,6 +11,30 @@ from app.models import Academy, Review
 router = APIRouter(prefix="/academies", tags=["academies"])
 
 SORTABLE = {"capacity", "instructor_count"}
+
+# 수강료 공시 원문("과정명:금액, 과정명:금액, ...")에서 금액만 추출한다.
+_TUITION_AMOUNT_RE = re.compile(r":\s*(\d+)")
+
+# 1만 원 미만은 미기재(0)·오기재로 보고 통계에서 제외한다.
+_MIN_VALID_TUITION = 10_000
+
+
+def _parse_tuition_amounts(raw: str) -> list[int]:
+    return [
+        amount
+        for m in _TUITION_AMOUNT_RE.findall(raw)
+        if (amount := int(m)) >= _MIN_VALID_TUITION
+    ]
+
+
+def _summarize(values: list[int]) -> dict:
+    return {
+        "count": len(values),
+        "average": round(statistics.fmean(values)),
+        "median": round(statistics.median(values)),
+        "min": min(values),
+        "max": max(values),
+    }
 
 
 def _rating_stats(session: Session, academy_ids: list[int]) -> dict[int, dict]:
@@ -87,6 +114,47 @@ def list_field_names(
     if region_id is not None:
         stmt = stmt.where(Academy.region_id == region_id)
     return sorted(session.scalars(stmt).all())
+
+
+@router.get("/tuition-stats")
+def tuition_stats(
+    region_id: int | None = None,
+    session: Session = Depends(get_session),
+):
+    """지역별 수강료 시세. 학원마다 공시된 과정별 금액의 중앙값을 대표값으로 삼아
+    분야별로 집계한다. 공시 원문 기반 참고용 통계."""
+    count_stmt = select(func.count()).select_from(Academy)
+    if region_id is not None:
+        count_stmt = count_stmt.where(Academy.region_id == region_id)
+    academy_count = session.scalar(count_stmt)
+
+    stmt = select(Academy.field_name, Academy.tuition_fee_raw).where(
+        Academy.tuition_fee_raw.is_not(None), Academy.tuition_fee_raw != ""
+    )
+    if region_id is not None:
+        stmt = stmt.where(Academy.region_id == region_id)
+
+    representatives: list[int] = []
+    by_field: dict[str, list[int]] = {}
+    for field_name, raw in session.execute(stmt).all():
+        amounts = _parse_tuition_amounts(raw)
+        if not amounts:
+            continue
+        representative = round(statistics.median(amounts))
+        representatives.append(representative)
+        by_field.setdefault(field_name or "기타", []).append(representative)
+
+    fields = sorted(
+        ({"field_name": name, **_summarize(values)} for name, values in by_field.items()),
+        key=lambda f: f["count"],
+        reverse=True,
+    )
+    return {
+        "region_id": region_id,
+        "academy_count": academy_count,
+        "overall": _summarize(representatives) if representatives else None,
+        "fields": fields,
+    }
 
 
 @router.get("/{academy_id}")

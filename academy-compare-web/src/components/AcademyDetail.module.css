@@ -28,7 +28,7 @@
   place-items: center;
   color: var(--faint);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 300;
 }
 
 .crumb {
@@ -39,7 +39,7 @@
   gap: 8px;
   align-items: center;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 300;
   color: #fff;
   background: rgba(0, 0, 0, 0.35);
   padding: 8px 14px;
@@ -77,7 +77,7 @@
 
 .tag {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 400;
   padding: 3px 8px;
   border-radius: 6px;
   background: var(--brand-050);
@@ -91,7 +91,7 @@
 
 .name {
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.02em;
   margin-top: 10px;
 }
@@ -105,7 +105,7 @@
 .addr {
   font-size: 14.5px;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 300;
   margin-top: 10px;
   display: flex;
   align-items: center;
@@ -122,7 +122,7 @@
   align-items: center;
   gap: 4px;
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 500;
   margin-left: 8px;
 }
 
@@ -132,7 +132,7 @@
 
 .reviewCount {
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 300;
   color: var(--muted);
   margin-left: 4px;
 }
@@ -162,18 +162,18 @@
 
 .k {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 300;
 }
 
 .v {
-  font-weight: 700;
+  font-weight: 400;
   text-align: right;
   overflow-wrap: anywhere;
 }
 
 .dsub {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.02em;
   margin-top: 38px;
   margin-bottom: 16px;
@@ -216,20 +216,20 @@
 
 .feeBig {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--ink);
 }
 
 .feeBig span {
   font-size: 13px;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 300;
   margin-left: 4px;
 }
 
 .feeUnknown {
   font-size: 14.5px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -240,7 +240,7 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--line-2);
   color: var(--ink-2);
-  font-weight: 600;
+  font-weight: 300;
   margin-top: 8px;
 }
 
@@ -269,7 +269,7 @@
   text-align: center;
   padding: 15px;
   border-radius: 12px;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 15px;
   border: none;
   cursor: pointer;
@@ -289,14 +289,42 @@
   text-align: center;
   padding: 14px;
   border-radius: 12px;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 15px;
+}
+
+.favB {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.favB:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.favBOn {
+  border-color: var(--coral);
+  background: #fff1ef;
+  color: var(--coral);
 }
 
 .error {
   padding-top: 40px;
   color: var(--danger);
-  font-weight: 600;
+  font-weight: 300;
 }
 
 .hint {

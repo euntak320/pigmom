@@ -54,9 +54,10 @@
 }
 
 .mk {
+  font-family: var(--font-logo), sans-serif;
   font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .mk b {
@@ -65,7 +66,7 @@
 
 .msg p {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 300;
   margin-top: 16px;
   opacity: 0.9;
   line-height: 1.6;
@@ -87,14 +88,32 @@
 
 .mk2 {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--ink);
 }
 
 .sub {
   font-size: 14px;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 300;
   margin-top: 8px;
   margin-bottom: 28px;
+}
+
+.terms {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.terms a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.terms a:hover {
+  color: var(--brand-700);
 }

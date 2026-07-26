@@ -77,7 +77,7 @@ export default function CompareView({ ids }: { ids: number[] }) {
               {academies.map((a) => (
                 <div key={a.id} className={styles.th}>
                   <div className={styles.thThumb}>사진</div>
-                  <Link href={`/academies/${a.id}`} className={styles.thName}>
+                  <Link href={`/academy?id=${a.id}`} className={styles.thName}>
                     {a.name}
                   </Link>
                 </div>

@@ -25,12 +25,26 @@
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-logo), sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--brand-700);
   flex: none;
   white-space: nowrap;
+}
+
+.logo b {
+  font-weight: 400;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 @media (max-width: 400px) {
@@ -56,15 +70,12 @@
 .footerInner {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 @media (min-width: 768px) {
   .footerInner {
-    flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 40px;
   }
 }
 
@@ -76,8 +87,9 @@
 }
 
 .footerBrand {
+  font-family: var(--font-logo), sans-serif;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 400;
   color: var(--brand-700);
   flex: none;
 }
@@ -89,7 +101,7 @@
 
 .footerNav a {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-2);
 }
 
@@ -102,5 +114,4 @@
   color: var(--muted);
   font-weight: 500;
   line-height: 1.6;
-  max-width: 640px;
 }

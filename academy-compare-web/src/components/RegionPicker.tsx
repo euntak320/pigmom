@@ -9,10 +9,12 @@ export default function RegionPicker({
   onSearch,
   onRegionChange,
   compact = false,
+  buttonLabel = "학원 찾기",
 }: {
   onSearch: (regionId: number, regionName: string) => void;
   onRegionChange?: (regionName: string) => void;
   compact?: boolean;
+  buttonLabel?: string;
 }) {
   const [sidos, setSidos] = useState<Region[]>([]);
   const [sigungus, setSigungus] = useState<Region[]>([]);
@@ -102,7 +104,7 @@ export default function RegionPicker({
         onClick={onSubmit}
         disabled={sigunguId == null}
       >
-        학원 찾기
+        {buttonLabel}
       </button>
     </div>
   );

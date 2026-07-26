@@ -80,6 +80,15 @@ def leave_group(
     return {"status": "ok"}
 
 
+@router.get("/by-region/{region_id}")
+def get_group_by_region(region_id: int, session: Session = Depends(get_session)):
+    """지역의 게시판(그룹) 조회. 아직 아무도 가입하지 않았으면 404 — 글이 없다는 뜻."""
+    group = session.scalar(select(Group).where(Group.region_id == region_id))
+    if group is None:
+        raise HTTPException(status_code=404, detail="group not found")
+    return _serialize(group)
+
+
 @router.get("/mine")
 def list_my_groups(
     user: User = Depends(get_current_user),

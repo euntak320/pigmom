@@ -1,0 +1,68 @@
+.wrap {
+  padding-top: 40px;
+  padding-bottom: 60px;
+  max-width: 760px;
+}
+
+.title {
+  font-size: 28px;
+}
+
+.effective {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.intro {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.sections {
+  list-style: none;
+  counter-reset: section;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  counter-increment: section;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.heading::before {
+  content: "제" counter(section) "조 ";
+}
+
+.paragraph {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.list {
+  margin-top: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.7;
+}

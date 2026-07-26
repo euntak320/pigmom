@@ -40,7 +40,9 @@ export default function UserMenu() {
 
   return (
     <div className={styles.menu}>
-      <span className={styles.nickname}>{user.nickname}님</span>
+      <Link href="/mypage" className={styles.nickname}>
+        {user.nickname}님
+      </Link>
       <button type="button" className={styles.logout} onClick={handleLogout}>
         로그아웃
       </button>

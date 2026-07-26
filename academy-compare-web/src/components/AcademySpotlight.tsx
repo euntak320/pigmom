@@ -95,7 +95,7 @@ export default function AcademySpotlight() {
               const fee = formatTuitionShort(a.tuition_fee_raw);
               return (
                 <SwiperSlide key={a.id}>
-                  <Link href={`/academies/${a.id}`} className={styles.card}>
+                  <Link href={`/academy?id=${a.id}`} className={styles.card}>
                     <div className={styles.thumb}>학원 사진</div>
                     <div className={styles.body}>
                       {a.field_name && <span className={styles.tag}>{a.field_name}</span>}

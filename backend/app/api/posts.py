@@ -22,10 +22,11 @@ class UpdatePostRequest(BaseModel):
     body: str | None = None
 
 
-def _serialize(post: Post) -> dict:
+def _serialize(post: Post, nickname: str | None = None) -> dict:
     return {
         "id": post.id,
         "author_id": post.author_id,
+        "author_nickname": nickname,
         "group_id": post.group_id,
         "academy_id": post.academy_id,
         "title": post.title,
@@ -33,6 +34,13 @@ def _serialize(post: Post) -> dict:
         "created_at": post.created_at.isoformat(),
         "updated_at": post.updated_at.isoformat(),
     }
+
+
+def _nicknames(session: Session, author_ids: list[int]) -> dict[int, str]:
+    if not author_ids:
+        return {}
+    stmt = select(User.id, User.nickname).where(User.id.in_(author_ids))
+    return dict(session.execute(stmt).all())
 
 
 def _is_group_member(session: Session, group_id: int, user_id: int) -> bool:
@@ -62,7 +70,11 @@ def list_posts(
 
     stmt = stmt.order_by(Post.created_at.desc(), Post.id.desc())
     posts = session.scalars(stmt.limit(limit).offset(offset)).all()
-    return {"total": total, "items": [_serialize(p) for p in posts]}
+    nicknames = _nicknames(session, [p.author_id for p in posts])
+    return {
+        "total": total,
+        "items": [_serialize(p, nicknames.get(p.author_id)) for p in posts],
+    }
 
 
 @router.post("")
@@ -84,7 +96,7 @@ def create_post(
     session.add(post)
     session.commit()
     session.refresh(post)
-    return _serialize(post)
+    return _serialize(post, user.nickname)
 
 
 @router.get("/{post_id}")
@@ -92,7 +104,8 @@ def get_post(post_id: int, session: Session = Depends(get_session)):
     post = session.get(Post, post_id)
     if post is None:
         raise HTTPException(status_code=404, detail="post not found")
-    return _serialize(post)
+    author = session.get(User, post.author_id)
+    return _serialize(post, author.nickname if author else None)
 
 
 @router.patch("/{post_id}")

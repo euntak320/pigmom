@@ -18,7 +18,7 @@
 
 .author {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .rating {
@@ -26,7 +26,7 @@
   align-items: center;
   gap: 3px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--amber);
 }
 
@@ -43,7 +43,7 @@
   display: block;
   margin-top: 6px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 300;
   color: var(--faint);
 }
 

@@ -15,11 +15,12 @@ class CreateCommentRequest(BaseModel):
     body: str
 
 
-def _serialize(comment: Comment) -> dict:
+def _serialize(comment: Comment, nickname: str | None = None) -> dict:
     return {
         "id": comment.id,
         "post_id": comment.post_id,
         "author_id": comment.author_id,
+        "author_nickname": nickname,
         "body": comment.body,
         "created_at": comment.created_at.isoformat(),
     }
@@ -33,7 +34,13 @@ def list_comments(post_id: int, session: Session = Depends(get_session)):
 
     stmt = select(Comment).where(Comment.post_id == post_id).order_by(Comment.created_at)
     comments = session.scalars(stmt).all()
-    return [_serialize(c) for c in comments]
+    author_ids = [c.author_id for c in comments]
+    nicknames: dict[int, str] = {}
+    if author_ids:
+        nicknames = dict(
+            session.execute(select(User.id, User.nickname).where(User.id.in_(author_ids))).all()
+        )
+    return [_serialize(c, nicknames.get(c.author_id)) for c in comments]
 
 
 @posts_router.post("/{post_id}/comments")
@@ -59,7 +66,7 @@ def create_comment(
     session.add(comment)
     session.commit()
     session.refresh(comment)
-    return _serialize(comment)
+    return _serialize(comment, user.nickname)
 
 
 @comments_router.delete("/{comment_id}")

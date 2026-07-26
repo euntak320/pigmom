@@ -28,7 +28,7 @@
 
 .sectionSub {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 300;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -67,7 +67,7 @@
 
 .promo h3 {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.4;
   position: relative;
@@ -81,7 +81,7 @@
 
 .promo p {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 300;
   opacity: 0.85;
   margin-top: 8px;
   position: relative;
@@ -91,7 +91,7 @@
   position: relative;
   background: #fff;
   color: var(--brand-700);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 14.5px;
   padding: 14px 26px;
   border-radius: 12px;

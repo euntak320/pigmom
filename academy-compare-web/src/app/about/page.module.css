@@ -1,0 +1,139 @@
+.wrap {
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.hero {
+  max-width: 720px;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.lead {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.section {
+  margin-top: 56px;
+}
+
+.sectionTitle {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.cards {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.cardIndex {
+  font-size: 13px;
+  color: var(--brand);
+}
+
+.cardTitle {
+  margin-top: 8px;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.cardBody {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.dataBox {
+  margin-top: 18px;
+  background: var(--brand-050);
+  border: 1px solid var(--brand-100);
+  border-radius: 16px;
+  padding: 26px 28px;
+}
+
+.paragraph {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.paragraph + .paragraph {
+  margin-top: 12px;
+}
+
+.inlineLink {
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.features {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature:hover {
+  border-color: var(--brand);
+  box-shadow: 0 14px 30px -18px rgba(23, 195, 163, 0.5);
+}
+
+.featureTitle {
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+.featureBody {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  flex: 1;
+}
+
+.featureCta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--brand-700);
+}

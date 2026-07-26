@@ -34,7 +34,7 @@
   );
   color: var(--faint);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 300;
 }
 
 @media (max-width: 640px) {

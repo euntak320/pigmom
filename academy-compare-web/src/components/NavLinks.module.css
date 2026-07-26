@@ -13,7 +13,7 @@
 .link {
   display: inline-flex;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-2);
   padding: 8px 0;
   white-space: nowrap;

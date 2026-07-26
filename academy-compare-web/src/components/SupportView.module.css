@@ -1,0 +1,165 @@
+.wrap {
+  padding-top: 48px;
+  padding-bottom: 80px;
+  max-width: 760px;
+}
+
+.title {
+  font-size: 28px;
+  color: var(--ink);
+}
+
+.faqList {
+  margin-top: 20px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.faqItem + .faqItem {
+  border-top: 1px solid var(--line-2);
+}
+
+.faqQ {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.faqQMark {
+  flex: none;
+  color: var(--brand);
+}
+
+.faqArrow {
+  margin-left: auto;
+  color: var(--faint);
+  transition: transform 0.15s ease;
+}
+
+.faqArrowOpen {
+  transform: rotate(180deg);
+}
+
+.faqA {
+  padding: 0 22px 20px 48px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.formSection {
+  margin-top: 52px;
+}
+
+.formTitle {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.formSub {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.doneBox {
+  margin-top: 16px;
+  background: var(--brand-050);
+  border: 1px solid var(--brand-100);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--brand-700);
+}
+
+.form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categoryRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.categoryBtn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.categoryOn {
+  border-color: var(--brand);
+  background: var(--brand-050);
+  color: var(--brand-700);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.error {
+  font-size: 13.5px;
+  color: var(--danger);
+}
+
+.submit {
+  align-self: flex-start;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 26px;
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: var(--brand-600);
+}
+
+.submit:disabled {
+  background: var(--faint);
+  cursor: default;
+}

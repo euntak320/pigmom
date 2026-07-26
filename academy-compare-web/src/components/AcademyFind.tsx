@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchAcademies, fetchAcademyFields } from "@/lib/api";
-import { buildCompareHref, MAX_COMPARE, toggleCompareId } from "@/lib/compare";
+import { buildCompareHref } from "@/lib/compare";
+import { useCompareCart } from "@/lib/useCompareCart";
 import type { Academy, SortKey } from "@/lib/types";
 import AcademyCard from "./AcademyCard";
 import RegionMap from "./RegionMap";
@@ -37,8 +38,8 @@ export default function AcademyFind({
   const [page, setPage] = useState(0);
   const [showRegionPicker, setShowRegionPicker] = useState(false);
   const [previewRegionName, setPreviewRegionName] = useState("");
-  const [compareIds, setCompareIds] = useState<number[]>([]);
-  const [compareNames, setCompareNames] = useState<Record<number, string>>({});
+  const { ids: compareIds, names: compareSelectedNames, toggle: toggleCompare, max: MAX_COMPARE } =
+    useCompareCart();
   const [fieldNames, setFieldNames] = useState<string[]>([]);
 
   // 같은 /academies 라우트 안에서 카테고리 링크로 이동하면 컴포넌트가 재마운트되지
@@ -103,15 +104,7 @@ export default function AcademyFind({
   const error = current?.error ?? false;
   const lastPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
 
-  const selectedNames = useMemo(
-    () => compareIds.map((id) => compareNames[id]).filter(Boolean),
-    [compareIds, compareNames],
-  );
-
-  const onToggleCompare = (a: Academy) => {
-    setCompareIds((ids) => toggleCompareId(ids, a.id));
-    setCompareNames((names) => ({ ...names, [a.id]: a.name }));
-  };
+  const onToggleCompare = (a: Academy) => toggleCompare(a.id, a.name);
 
   const onRegionSearch = (id: number, name: string) => {
     const params = new URLSearchParams({ region_id: String(id) });
@@ -273,7 +266,7 @@ export default function AcademyFind({
                 <div className={styles.selbarInner}>
                   <div className={styles.selbarLeft}>
                     <ScaleIcon size={16} />
-                    {selectedNames.join(" · ")}
+                    {compareSelectedNames.join(" · ")}
                     <span className={styles.selbarCount}>{compareIds.length}곳</span>
                   </div>
                   <Link

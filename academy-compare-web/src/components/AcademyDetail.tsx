@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAcademy } from "@/lib/api";
 import { formatTuitionFeeRaw, formatTuitionShort } from "@/lib/tuition";
-import { buildCompareHref, toggleCompareId } from "@/lib/compare";
+import { buildCompareHref } from "@/lib/compare";
+import { useCompareCart } from "@/lib/useCompareCart";
+import { useFavorites } from "@/lib/useFavorites";
 import type { Academy } from "@/lib/types";
-import { ChevronLeftIcon, LocationIcon, ScaleIcon, StarIcon } from "./icons";
+import { ChevronLeftIcon, HeartIcon, LocationIcon, ScaleIcon, StarIcon } from "./icons";
 import ReviewForm from "./ReviewForm";
 import ReviewList from "./ReviewList";
 import styles from "./AcademyDetail.module.css";
@@ -27,7 +29,8 @@ export default function AcademyDetail({ id }: { id: number }) {
     error?: true;
   } | null>(null);
   const [reviewsVersion, setReviewsVersion] = useState(0);
-  const [compareIds, setCompareIds] = useState<number[]>([]);
+  const { ids: compareIds, toggle: toggleCompare } = useCompareCart();
+  const { ids: favoriteIds, toggle: toggleFavorite } = useFavorites();
   const validId = Number.isInteger(id);
 
   useEffect(() => {
@@ -68,7 +71,9 @@ export default function AcademyDetail({ id }: { id: number }) {
   }
 
   const selected = compareIds.includes(academy.id);
-  const onToggleCompare = () => setCompareIds((ids) => toggleCompareId(ids, academy.id));
+  const onToggleCompare = () => toggleCompare(academy.id, academy.name);
+  const favorite = favoriteIds.includes(academy.id);
+  const onToggleFavorite = () => toggleFavorite(academy.id, academy.name);
 
   return (
     <div>
@@ -173,6 +178,15 @@ export default function AcademyDetail({ id }: { id: number }) {
               >
                 <ScaleIcon size={15} />
                 {selected ? "비교함에 담김" : "비교함에 담기"}
+              </button>
+              <button
+                type="button"
+                className={`${styles.favB} ${favorite ? styles.favBOn : ""}`}
+                aria-pressed={favorite}
+                onClick={onToggleFavorite}
+              >
+                <HeartIcon size={15} filled={favorite} />
+                {favorite ? "찜한 학원" : "찜하기"}
               </button>
               {selected && (
                 <Link href={buildCompareHref(compareIds)} className={styles.ghostB}>

@@ -1,0 +1,177 @@
+.wrap {
+  padding-top: 36px;
+  padding-bottom: 72px;
+  max-width: 860px;
+}
+
+.title {
+  font-size: 30px;
+  color: var(--ink);
+}
+
+.sub {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.pickerBox {
+  margin-top: 20px;
+  display: inline-block;
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--brand-100);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 14px 30px -18px rgba(23, 195, 163, 0.5);
+}
+
+.error {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.hint {
+  margin-top: 32px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.board {
+  margin-top: 36px;
+}
+
+.boardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.boardTitle {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.writeBtn,
+.joinBtn {
+  margin-left: auto;
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.writeBtn:hover,
+.joinBtn:hover {
+  background: var(--brand-600);
+}
+
+.form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.submit {
+  align-self: flex-end;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  background: var(--faint);
+  cursor: default;
+}
+
+.empty {
+  margin-top: 24px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.postList {
+  margin-top: 16px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.postItem + .postItem {
+  border-top: 1px solid var(--line-2);
+}
+
+.postLink {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.postLink:hover {
+  background: var(--brand-050);
+}
+
+.postTitle {
+  font-size: 15px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postMeta {
+  margin-left: auto;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.note {
+  margin-top: 40px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
