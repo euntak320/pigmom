@@ -15,6 +15,12 @@ import type { Group, Post, User } from "@/lib/types";
 import RegionPicker from "@/components/RegionPicker";
 import styles from "./CommunityView.module.css";
 
+export const DEFAULT_REGION = {
+  sidoId: 5,
+  sigunguId: 57,
+  name: "노원구",
+};
+
 export function formatPostDate(iso: string): string {
   const date = new Date(iso);
   const diffMs = Date.now() - date.getTime();
@@ -29,9 +35,11 @@ export function formatPostDate(iso: string): string {
 export default function CommunityView({
   regionId,
   regionName,
+  isDefaultRegion = false,
 }: {
   regionId?: number;
   regionName?: string;
+  isDefaultRegion?: boolean;
 }) {
   const router = useRouter();
   const [me, setMe] = useState<User | null>(null);
@@ -126,7 +134,13 @@ export default function CommunityView({
           누구나, 글쓰기는 로그인 후 동네 모임에 가입하면 할 수 있어요.
         </p>
         <div className={styles.pickerBox}>
-          <RegionPicker compact onSearch={onSearch} buttonLabel="게시판 보기" />
+          <RegionPicker
+            compact
+            onSearch={onSearch}
+            autoSubmit
+            defaultSidoId={isDefaultRegion ? DEFAULT_REGION.sidoId : undefined}
+            defaultSigunguId={isDefaultRegion ? DEFAULT_REGION.sigunguId : undefined}
+          />
         </div>
       </section>
 

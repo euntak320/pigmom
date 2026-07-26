@@ -10,22 +10,41 @@ export default function RegionPicker({
   onRegionChange,
   compact = false,
   buttonLabel = "학원 찾기",
+  autoSubmit = false,
+  defaultSidoId,
+  defaultSigunguId,
 }: {
   onSearch: (regionId: number, regionName: string) => void;
   onRegionChange?: (regionName: string) => void;
   compact?: boolean;
   buttonLabel?: string;
+  autoSubmit?: boolean;
+  defaultSidoId?: number;
+  defaultSigunguId?: number;
 }) {
   const [sidos, setSidos] = useState<Region[]>([]);
   const [sigungus, setSigungus] = useState<Region[]>([]);
-  const [sidoId, setSidoId] = useState<number | null>(null);
-  const [sigunguId, setSigunguId] = useState<number | null>(null);
+  const [sidoId, setSidoId] = useState<number | null>(defaultSidoId ?? null);
+  const [sigunguId, setSigunguId] = useState<number | null>(defaultSigunguId ?? null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     fetchRegions()
-      .then(setSidos)
+      .then((data) => {
+        setSidos(data);
+        if (defaultSidoId == null) return;
+        const sido = data.find((s) => s.id === defaultSidoId);
+        onRegionChange?.(sido?.name ?? "");
+        return fetchRegions(defaultSidoId).then((subs) => {
+          setSigungus(subs);
+          if (defaultSigunguId == null) return;
+          const sigungu = subs.find((g) => g.id === defaultSigunguId);
+          const name = [sido?.name, sigungu?.name].filter(Boolean).join(" ");
+          onRegionChange?.(name);
+        });
+      })
       .catch(() => setError(true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onSidoChange = (id: number) => {
@@ -45,6 +64,9 @@ export default function RegionPicker({
     const sigungu = sigungus.find((g) => g.id === id);
     const name = [sido?.name, sigungu?.name].filter(Boolean).join(" ");
     onRegionChange?.(name);
+    if (autoSubmit) {
+      onSearch(id, sigungu?.name ?? "");
+    }
   };
 
   const onSubmit = () => {
@@ -98,14 +120,16 @@ export default function RegionPicker({
           ))}
         </select>
       </label>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={onSubmit}
-        disabled={sigunguId == null}
-      >
-        {buttonLabel}
-      </button>
+      {!autoSubmit && (
+        <button
+          type="button"
+          className={styles.button}
+          onClick={onSubmit}
+          disabled={sigunguId == null}
+        >
+          {buttonLabel}
+        </button>
+      )}
     </div>
   );
 }
