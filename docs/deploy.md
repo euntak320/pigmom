@@ -24,6 +24,12 @@ cd academy-compare-web && NEXT_PUBLIC_API_BASE_URL=https://danigo-api.onrender.c
 `out` 폴더 자체가 아니라 그 안의 파일들이다. `_next/`는 파일명이 해시라 옛 파일이 쌓이므로
 지우고 새로 올리는 편이 깔끔하다.
 
+**"바뀐 파일만" 부분 업로드는 불가능하다.** Turbopack이 빌드마다 `_next/static/chunks/*` 해시와
+빌드 ID 폴더(`_next/static/<id>/`)를 새로 부여해서, 코드가 실제로 안 바뀐 페이지도 매 빌드마다
+파일명이 통째로 달라진다. 게다가 헤더/푸터(`layout.tsx`)처럼 모든 페이지가 공유하는 컴포넌트를
+고치면 무관해 보이는 페이지(`/terms` 등)의 HTML도 실제로 바뀐다(2026-07-26 확인:
+직전 커밋으로 별도 빌드해 두 결과물을 diff해봄). 매번 `out/` 전체를 올리는 게 맞다.
+
 - FTP 호스트 `euntak320.dothome.co.kr`, 사용자명 `euntak320`, 포트 21
 - 닷홈 관리 페이지에서 **무료 SSL(보안서버)** 을 켜 둬야 한다. HTTPS가 아니면 인증 쿠키가 동작하지 않는다.
 - `trailingSlash: true`가 켜져 있다. Apache에서 `/about` 같은 경로를 새로고침해도 404가 나지 않도록
@@ -94,6 +100,11 @@ pg_restore --no-owner --no-privileges -d "$NEON_URL" academy.dump
 - `pg_dump`는 옵션(`-f`)을 접속 URL보다 **앞에** 둬야 한다. 뒤에 두면 인자 개수 오류가 난다.
 - 복원 전 스키마를 지우지 않으면 alembic이 만들어 둔 테이블과 충돌해 "already exists"가 쏟아진다.
 - 마이그레이션만 따로 적용할 때는 `DATABASE_URL=<neon> .venv/Scripts/python -m alembic upgrade head`.
+- **로컬 DB에서 돌린 일회성 스크립트(시드 데이터, 데이터 정정 등)는 운영에 반영되지 않는다.**
+  로컬과 Neon은 완전히 분리된 DB라서, 운영에도 같은 변경이 필요하면 `backend/.env`의
+  `NEON_DATABASE_URL`(`postgresql://` → `postgresql+psycopg://`로 스킴만 바꿔서)을
+  `DATABASE_URL`로 넘겨 같은 스크립트를 한 번 더 돌려야 한다. (2026-07-26: 커뮤니티 더미
+  데이터를 로컬에만 넣고 "운영에 왜 안 보이냐"는 문의가 있었음 — 실수하기 쉬운 지점.)
 
 ## 지도·좌표
 
