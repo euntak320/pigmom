@@ -97,7 +97,7 @@ async def callback(
         COOKIE_NAME,
         jwt_token,
         httponly=True,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=settings.cookie_secure,
         max_age=settings.jwt_expires_minutes * 60,
     )
@@ -108,7 +108,11 @@ async def callback(
 @router.post("/logout")
 def logout():
     response = JSONResponse({"status": "ok"})
-    response.delete_cookie(COOKIE_NAME)
+    response.delete_cookie(
+        COOKIE_NAME,
+        samesite=settings.cookie_samesite,
+        secure=settings.cookie_secure,
+    )
     return response
 
 

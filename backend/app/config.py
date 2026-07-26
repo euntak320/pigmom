@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expires_minutes: int = 60 * 24 * 14  # 2주
     cookie_secure: bool = False  # 프로덕션(HTTPS)에서는 True
+    # 프론트와 백엔드 도메인이 다르면(예: 닷홈 + Render) "none"으로 설정해야
+    # 브라우저가 크로스 사이트 fetch에 쿠키를 실어 보낸다. none은 cookie_secure=True 필수.
+    cookie_samesite: str = "lax"
 
     google_client_id: str = ""
     google_client_secret: str = ""
