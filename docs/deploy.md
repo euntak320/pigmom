@@ -28,6 +28,30 @@ cd academy-compare-web && NEXT_PUBLIC_API_BASE_URL=https://danigo-api.onrender.c
 - 닷홈 관리 페이지에서 **무료 SSL(보안서버)** 을 켜 둬야 한다. HTTPS가 아니면 인증 쿠키가 동작하지 않는다.
 - `trailingSlash: true`가 켜져 있다. Apache에서 `/about` 같은 경로를 새로고침해도 404가 나지 않도록
   `about/index.html` 구조로 출력하기 위한 설정이라 끄면 안 된다.
+- HTML만 올리고 `public/`에서 온 파일(`og-image.png`, `icon.svg`)을 빼먹기 쉽다.
+  루트에 있는 파일도 전부 `html/` **최상단**에 올려야 한다.
+
+### 업로드 후 확인
+
+```bash
+for p in "" og-image.png icon.svg academies/; do
+  printf "%-16s " "/$p"; curl -sS -o /dev/null -w "%{http_code}\n" "https://euntak320.dothome.co.kr/$p"
+done
+```
+
+넷 다 `200`이어야 한다. `og-image.png`가 `404`면 카카오톡·페이스북 공유 썸네일이 빈칸으로 나온다.
+og 태그 자체는 `out/index.html`에 절대 URL(`https://euntak320.dothome.co.kr/og-image.png`)로
+박혀 있으니, 썸네일이 안 뜨면 먼저 이 파일이 서버에 있는지부터 확인한다.
+
+### 공유 썸네일이 안 뜰 때
+
+카카오는 크롤링 결과를 **실패까지 캐시**한다. 파일을 올린 뒤에도 캐시가 남아 있으면 계속 빈칸이다.
+
+1. 위 curl로 `og-image.png`가 200인지 확인
+2. [카카오 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에서 URL 입력 → **초기화** → 다시 디버그
+3. 카톡에서 링크를 새로 전송해 확인 (이미 보낸 메시지의 미리보기는 갱신되지 않는다)
+
+페이스북/인스타는 [Sharing Debugger](https://developers.facebook.com/tools/debug/)에서 같은 방식으로 다시 스크랩한다.
 
 ## 백엔드 배포 (Render)
 
