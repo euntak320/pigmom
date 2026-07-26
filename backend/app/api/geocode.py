@@ -15,6 +15,11 @@ def geocode(query: str):
     try:
         with httpx.Client() as client:
             point = geocode_address(query, client)
+    except httpx.HTTPStatusError as exc:
+        # 상류 상태 코드를 그대로 노출한다 — 401(키 오류)과 429(한도 초과)를 구분하기 위함.
+        raise HTTPException(
+            status_code=502, detail=f"geocoding upstream error ({exc.response.status_code})"
+        )
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="geocoding upstream error")
 
