@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.academies import router as academies_router
 from app.api.auth import router as auth_router
 from app.api.comments import comments_router, posts_router as post_comments_router
+from app.api.geocode import router as geocode_router
 from app.api.groups import router as groups_router
 from app.api.inquiries import router as inquiries_router
 from app.api.posts import router as posts_router
@@ -28,6 +29,7 @@ app.include_router(post_comments_router)
 app.include_router(comments_router)
 app.include_router(reviews_router)
 app.include_router(inquiries_router)
+app.include_router(geocode_router)
 
 
 @app.get("/health")
