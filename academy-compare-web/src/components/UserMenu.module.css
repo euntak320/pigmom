@@ -5,6 +5,9 @@
 }
 
 .ghost {
+  font: inherit;
+  background: none;
+  cursor: pointer;
   font-size: 14px;
   font-weight: 400;
   color: var(--ink-2);
@@ -20,6 +23,9 @@
 }
 
 .solid {
+  font: inherit;
+  border: none;
+  cursor: pointer;
   font-size: 14px;
   font-weight: 400;
   color: #fff;

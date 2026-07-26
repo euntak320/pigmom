@@ -1,16 +1,29 @@
 import re
 import statistics
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
+from app.geo import (
+    find_nearest_region,
+    geocode_address,
+    geocoding_configured,
+    haversine_km,
+    region_full_name,
+)
 from app.models import Academy, Review
 
 router = APIRouter(prefix="/academies", tags=["academies"])
 
 SORTABLE = {"capacity", "instructor_count"}
+
+# "내 위치에서 찾기"용 좌표 캐시 정책. 요청마다 조금씩 채워 첫 응답이 느려지지 않게 하고,
+# 지역당 상한까지만 지오코딩해 API 호출을 아낀다.
+NEARBY_GEOCODE_BATCH = 8
+NEARBY_GEOCODE_CAP = 60
 
 # 수강료 공시 원문("과정명:금액, 과정명:금액, ...")에서 금액만 추출한다.
 _TUITION_AMOUNT_RE = re.compile(r":\s*(\d+)")
@@ -67,6 +80,8 @@ def _serialize(a: Academy, rating: dict | None = None) -> dict:
         "tuition_disclosed": a.tuition_disclosed,
         "is_dormitory": a.is_dormitory,
         "road_address": a.road_address,
+        "latitude": a.latitude,
+        "longitude": a.longitude,
         "average_rating": rating["average_rating"] if rating else None,
         "review_count": rating["review_count"] if rating else 0,
     }
@@ -154,6 +169,86 @@ def tuition_stats(
         "academy_count": academy_count,
         "overall": _summarize(representatives) if representatives else None,
         "fields": fields,
+    }
+
+
+def _fill_missing_coordinates(session: Session, region_id: int) -> None:
+    """해당 지역에서 좌표가 비어 있는 학원 일부를 지오코딩해 저장한다."""
+    if not geocoding_configured():
+        return
+
+    geocoded_count = session.scalar(
+        select(func.count())
+        .select_from(Academy)
+        .where(Academy.region_id == region_id, Academy.latitude.is_not(None))
+    )
+    quota = min(NEARBY_GEOCODE_BATCH, NEARBY_GEOCODE_CAP - geocoded_count)
+    if quota <= 0:
+        return
+
+    pending = session.scalars(
+        select(Academy)
+        .where(
+            Academy.region_id == region_id,
+            Academy.latitude.is_(None),
+            Academy.road_address.is_not(None),
+        )
+        .order_by(Academy.capacity.desc().nulls_last(), Academy.id)
+        .limit(quota)
+    ).all()
+    if not pending:
+        return
+
+    with httpx.Client() as client:
+        for academy in pending:
+            try:
+                point = geocode_address(academy.road_address, client)
+            except httpx.HTTPError:
+                break  # 외부 API 장애 — 남은 건 다음 요청에서 다시 시도한다
+            if point is not None:
+                academy.latitude, academy.longitude = point
+    session.commit()
+
+
+@router.get("/nearby")
+def nearby_academies(
+    lat: float,
+    lng: float,
+    limit: int = Query(default=6, ge=1, le=20),
+    session: Session = Depends(get_session),
+):
+    """현재 위치에서 가장 가까운 시/군/구의 학원을 거리순으로 돌려준다."""
+    region = find_nearest_region(session, lat, lng)
+    if region is None:
+        raise HTTPException(status_code=503, detail="region coordinates not loaded")
+
+    _fill_missing_coordinates(session, region.id)
+
+    candidates = session.scalars(
+        select(Academy).where(Academy.region_id == region.id, Academy.latitude.is_not(None))
+    ).all()
+    ranked = sorted(candidates, key=lambda a: haversine_km(lat, lng, a.latitude, a.longitude))[
+        :limit
+    ]
+    stats = _rating_stats(session, [a.id for a in ranked])
+
+    total = session.scalar(
+        select(func.count()).select_from(Academy).where(Academy.region_id == region.id)
+    )
+    return {
+        "region": {
+            "id": region.id,
+            "name": region.name,
+            "full_name": region_full_name(region),
+            "academy_count": total,
+        },
+        "items": [
+            {
+                **_serialize(a, stats.get(a.id)),
+                "distance_km": round(haversine_km(lat, lng, a.latitude, a.longitude), 2),
+            }
+            for a in ranked
+        ],
     }
 
 

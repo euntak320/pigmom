@@ -29,3 +29,7 @@ class Academy(Base):
 
     # 주소
     road_address: Mapped[str | None] = mapped_column(String(300))  # FA_RDNMA
+
+    # 지도 표시용 좌표 — road_address를 지오코딩해 요청 시 채워 넣고 재사용한다.
+    latitude: Mapped[float | None]
+    longitude: Mapped[float | None]

@@ -3,6 +3,7 @@ import type {
   Group,
   Inquiry,
   InquiryCategory,
+  NearbyResult,
   Page,
   Post,
   PostComment,
@@ -45,6 +46,14 @@ function mutate<T>(path: string, method: string, body?: unknown): Promise<T> {
 export function fetchRegions(parentId?: number): Promise<Region[]> {
   const query = parentId != null ? `?parent_id=${parentId}` : "";
   return getJson<Region[]>(`/regions${query}`);
+}
+
+export function fetchNearbyAcademies(
+  lat: number,
+  lng: number,
+  limit = 6,
+): Promise<NearbyResult> {
+  return getJson<NearbyResult>(`/academies/nearby?lat=${lat}&lng=${lng}&limit=${limit}`);
 }
 
 export function fetchAcademies(params: {

@@ -1,6 +1,80 @@
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .title {
   font-size: 20px;
-  margin-bottom: 14px;
+}
+
+.locateBtn {
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.locateBtn:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand-700);
+}
+
+.locateBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.locateError {
+  margin: -6px 0 10px;
+  font-size: 13.5px;
+  color: #d4544f;
+}
+
+.nearby {
+  margin-top: 18px;
+}
+
+.nearbyLabel {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.nearbyList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .nearbyList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.moreBtn {
+  display: block;
+  margin-top: 14px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--ink-2);
+  background: #fff;
+}
+
+.moreBtn:hover {
+  border-color: var(--brand);
+  color: var(--brand-700);
 }
 
 .wrap {

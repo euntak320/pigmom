@@ -22,8 +22,22 @@ export interface Academy {
   tuition_disclosed: boolean | null;
   is_dormitory: boolean | null;
   road_address: string | null;
+  latitude: number | null;
+  longitude: number | null;
   average_rating: number | null;
   review_count: number;
+}
+
+/** 내 위치 기준으로 조회한 학원 — 좌표와 거리가 항상 채워져 있다. */
+export interface NearbyAcademy extends Academy {
+  latitude: number;
+  longitude: number;
+  distance_km: number;
+}
+
+export interface NearbyResult {
+  region: { id: number; name: string; full_name: string; academy_count: number };
+  items: NearbyAcademy[];
 }
 
 export type SortKey = "capacity" | "instructor_count";

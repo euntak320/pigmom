@@ -13,9 +13,25 @@ const jua = Jua({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://euntak320.dothome.co.kr"),
   title: "다니GO — 학원 비교",
   description:
     "수강료·후기·합격 실적까지, 흩어진 학원 정보를 한 곳에서 비교하는 가장 쉬운 방법. 학원정보공시(NEIS) 데이터를 기반으로 합니다.",
+  openGraph: {
+    title: "다니GO — 학원 비교",
+    description: "우리 아이 학원, 비교하고 결정하세요. 학원정보공시 데이터 기반 학원 비교 서비스.",
+    url: "/",
+    siteName: "다니GO",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "다니GO — 학원 비교" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "다니GO — 학원 비교",
+    description: "우리 아이 학원, 비교하고 결정하세요.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
