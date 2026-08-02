@@ -13,7 +13,8 @@ function AcademiesPageInner() {
     <AcademyFind
       regionId={Number.isInteger(regionId) ? regionId : undefined}
       regionName={searchParams.get("region_name") ?? undefined}
-      initialFieldName={searchParams.get("field_name") ?? undefined}
+      initialFieldNames={searchParams.getAll("field_name")}
+      initialQuery={searchParams.get("q") ?? undefined}
     />
   );
 }

@@ -3,7 +3,7 @@ import statistics
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
@@ -92,7 +92,8 @@ def list_academies(
     region_id: int | None = None,
     sort_by: str | None = None,
     order: str = Query(default="asc", pattern="^(asc|desc)$"),
-    field_name: str | None = None,
+    field_name: list[str] | None = Query(default=None),
+    q: str | None = None,
     ids: list[int] | None = Query(default=None),
     limit: int = Query(default=24, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
@@ -103,8 +104,20 @@ def list_academies(
         stmt = stmt.where(Academy.id.in_(ids))
     if region_id is not None:
         stmt = stmt.where(Academy.region_id == region_id)
-    if field_name is not None:
-        stmt = stmt.where(Academy.field_name == field_name)
+    if field_name:
+        stmt = stmt.where(Academy.field_name.in_(field_name))
+    if q:
+        # 학원명뿐 아니라 "국어"·"영어"·"수학" 같은 과목 검색도 되도록 과정명·계열명·
+        # 수강료 공시 원문(과정별 과목명이 담겨 있음)까지 함께 훑는다.
+        like = f"%{q}%"
+        stmt = stmt.where(
+            or_(
+                Academy.name.ilike(like),
+                Academy.course_name.ilike(like),
+                Academy.series_name.ilike(like),
+                Academy.tuition_fee_raw.ilike(like),
+            )
+        )
 
     total = session.scalar(select(func.count()).select_from(stmt.subquery()))
 

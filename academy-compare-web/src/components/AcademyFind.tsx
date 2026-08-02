@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchAcademies, fetchAcademyFields } from "@/lib/api";
 import { buildCompareHref } from "@/lib/compare";
-import { categoryDisplayName } from "@/lib/categoryLabels";
+import {
+  categoryDisplayName,
+  fieldNamesForDisplayName,
+  groupFieldsByDisplayName,
+} from "@/lib/categoryLabels";
 import { useCompareCart } from "@/lib/useCompareCart";
 import type { Academy, SortKey } from "@/lib/types";
 import AcademyCard from "./AcademyCard";
@@ -24,18 +28,27 @@ const SORT_LABELS: Record<SortOption, string> = {
   instructor_count: "강사 수 많은순",
 };
 
+// URL의 field_name(들)에서 초기 분야 필터(표시 이름)를 계산한다.
+function displayNameFromFieldNames(fieldNames?: string[]): string {
+  return fieldNames && fieldNames.length > 0 ? categoryDisplayName(fieldNames[0]) : "";
+}
+
 export default function AcademyFind({
   regionId,
   regionName,
-  initialFieldName,
+  initialFieldNames,
+  initialQuery,
 }: {
   regionId?: number;
   regionName?: string;
-  initialFieldName?: string;
+  initialFieldNames?: string[];
+  initialQuery?: string;
 }) {
   const router = useRouter();
   const [sortBy, setSortBy] = useState<SortOption>("");
-  const [fieldFilter, setFieldFilter] = useState(initialFieldName ?? "");
+  const [fieldFilter, setFieldFilter] = useState(displayNameFromFieldNames(initialFieldNames));
+  const [qInput, setQInput] = useState(initialQuery ?? "");
+  const [q, setQ] = useState(initialQuery ?? "");
   const [page, setPage] = useState(0);
   const [showRegionPicker, setShowRegionPicker] = useState(false);
   const [previewRegionName, setPreviewRegionName] = useState("");
@@ -45,10 +58,18 @@ export default function AcademyFind({
 
   // 같은 /academies 라우트 안에서 카테고리 링크로 이동하면 컴포넌트가 재마운트되지
   // 않으므로, URL의 field_name이 바뀔 때 로컬 상태도 함께 맞춰준다.
-  const [syncedFieldName, setSyncedFieldName] = useState(initialFieldName);
-  if (initialFieldName !== syncedFieldName) {
-    setSyncedFieldName(initialFieldName);
-    setFieldFilter(initialFieldName ?? "");
+  const initialFieldKey = initialFieldNames?.join("|") ?? "";
+  const [syncedFieldKey, setSyncedFieldKey] = useState(initialFieldKey);
+  if (initialFieldKey !== syncedFieldKey) {
+    setSyncedFieldKey(initialFieldKey);
+    setFieldFilter(displayNameFromFieldNames(initialFieldNames));
+    setPage(0);
+  }
+  const [syncedQuery, setSyncedQuery] = useState(initialQuery);
+  if (initialQuery !== syncedQuery) {
+    setSyncedQuery(initialQuery);
+    setQInput(initialQuery ?? "");
+    setQ(initialQuery ?? "");
     setPage(0);
   }
 
@@ -59,8 +80,8 @@ export default function AcademyFind({
     error?: true;
   } | null>(null);
 
-  const browsing = regionId != null || fieldFilter !== "";
-  const queryKey = `${regionId}|${sortBy}|${fieldFilter}|${page}`;
+  const browsing = regionId != null || fieldFilter !== "" || q !== "";
+  const queryKey = `${regionId}|${sortBy}|${fieldFilter}|${q}|${page}`;
 
   useEffect(() => {
     if (!browsing) return;
@@ -68,7 +89,8 @@ export default function AcademyFind({
     fetchAcademies({
       regionId,
       sortBy: sortBy || undefined,
-      fieldName: fieldFilter || undefined,
+      fieldName: fieldFilter ? fieldNamesForDisplayName(fieldFilter) : undefined,
+      q: q || undefined,
       limit: PAGE_SIZE,
       offset: page * PAGE_SIZE,
     })
@@ -82,7 +104,19 @@ export default function AcademyFind({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browsing, regionId, sortBy, fieldFilter, page]);
+  }, [browsing, regionId, sortBy, fieldFilter, q, page]);
+
+  const onSearchSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setQ(qInput.trim());
+    setPage(0);
+  };
+
+  const onClearSearch = () => {
+    setQInput("");
+    setQ("");
+    setPage(0);
+  };
 
   useEffect(() => {
     if (!browsing) return;
@@ -110,9 +144,15 @@ export default function AcademyFind({
   const onRegionSearch = (id: number, name: string) => {
     const params = new URLSearchParams({ region_id: String(id) });
     if (name) params.set("region_name", name);
-    if (fieldFilter) params.set("field_name", fieldFilter);
+    if (fieldFilter) {
+      for (const rawName of fieldNamesForDisplayName(fieldFilter)) {
+        params.append("field_name", rawName);
+      }
+    }
     router.push(`/academies?${params.toString()}`);
   };
+
+  const fieldGroups = groupFieldsByDisplayName(fieldNames);
 
   if (!browsing) {
     return (
@@ -129,7 +169,13 @@ export default function AcademyFind({
       <div className={styles.topSearch}>
         <div className={styles.topSearchInner}>
           <span className={styles.topSearchLabel}>
-            {regionName ? regionName : fieldFilter ? `${categoryDisplayName(fieldFilter)} · 전국` : "전체"}
+            {regionName
+              ? regionName
+              : fieldFilter
+                ? `${fieldFilter} · 전국`
+                : q
+                  ? `"${q}" 검색 · 전국`
+                  : "전체"}
           </span>
           <button
             type="button"
@@ -179,30 +225,57 @@ export default function AcademyFind({
               />
               전체
             </label>
-            {fieldNames.map((name) => (
-              <label key={name} className={`${styles.frow} ${fieldFilter === name ? styles.on : ""}`}>
+            {fieldGroups.map((group) => (
+              <label
+                key={group.displayName}
+                className={`${styles.frow} ${fieldFilter === group.displayName ? styles.on : ""}`}
+              >
                 <input
                   type="radio"
                   name="field"
-                  checked={fieldFilter === name}
+                  checked={fieldFilter === group.displayName}
                   onChange={() => {
-                    setFieldFilter(name);
+                    setFieldFilter(group.displayName);
                     setPage(0);
                   }}
                 />
-                {categoryDisplayName(name)}
+                {group.displayName}
               </label>
             ))}
           </div>
         </aside>
 
         <div className={styles.fmain}>
+          <form className={styles.searchBox} onSubmit={onSearchSubmit}>
+            <input
+              type="text"
+              className={styles.searchInput}
+              placeholder="검색어를 입력해주세요"
+              value={qInput}
+              onChange={(e) => setQInput(e.target.value)}
+            />
+            {q && (
+              <button type="button" className={styles.searchClear} onClick={onClearSearch}>
+                지우기
+              </button>
+            )}
+            <button type="submit" className={styles.searchBtn}>
+              검색
+            </button>
+          </form>
+
           <div className={styles.fmainTop}>
             <div className={styles.cnt}>
               {current ? (
-                <>
-                  총 <b>{total.toLocaleString("ko-KR")}</b>개 학원
-                </>
+                q ? (
+                  <>
+                    &quot;{q}&quot; 검색 결과 <b>{total.toLocaleString("ko-KR")}</b>개
+                  </>
+                ) : (
+                  <>
+                    총 <b>{total.toLocaleString("ko-KR")}</b>개 학원
+                  </>
+                )
               ) : (
                 "불러오는 중…"
               )}

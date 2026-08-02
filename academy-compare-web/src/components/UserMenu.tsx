@@ -28,11 +28,8 @@ export default function UserMenu() {
   if (!user) {
     return (
       <div className={styles.actions}>
-        <Link href="/login" className={styles.ghost}>
-          로그인
-        </Link>
         <Link href="/login" className={styles.solid}>
-          회원가입
+          로그인
         </Link>
       </div>
     );

@@ -59,7 +59,8 @@ export function fetchNearbyAcademies(
 export function fetchAcademies(params: {
   regionId?: number;
   sortBy?: SortKey;
-  fieldName?: string;
+  fieldName?: string | string[];
+  q?: string;
   limit?: number;
   offset?: number;
 }): Promise<Page<Academy>> {
@@ -69,7 +70,11 @@ export function fetchAcademies(params: {
     query.set("sort_by", params.sortBy);
     query.set("order", "desc"); // 정원·강사 수는 많은 순이 기본
   }
-  if (params.fieldName) query.set("field_name", params.fieldName);
+  if (params.fieldName) {
+    const names = Array.isArray(params.fieldName) ? params.fieldName : [params.fieldName];
+    names.forEach((name) => query.append("field_name", name));
+  }
+  if (params.q) query.set("q", params.q);
   if (params.limit != null) query.set("limit", String(params.limit));
   if (params.offset != null) query.set("offset", String(params.offset));
   const qs = query.toString();

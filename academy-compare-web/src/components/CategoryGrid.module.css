@@ -13,7 +13,7 @@
 
 @media (min-width: 900px) {
   .grid {
-    /* 첫 줄 6개, 다음 줄 5개(총 11개 계열 기준)로 고정 노출 */
+    /* 기본 노출 6개(사교육 핵심 계열)가 한 줄에 맞도록 6열 고정 */
     grid-template-columns: repeat(6, 1fr);
     gap: 16px;
   }
@@ -89,6 +89,25 @@
   .name {
     font-size: 16px;
   }
+}
+
+.moreBtn {
+  display: block;
+  margin: 16px auto 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-2);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+.moreBtn:hover {
+  border-color: var(--brand);
+  color: var(--brand-700);
 }
 
 .hint {
