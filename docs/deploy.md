@@ -123,6 +123,8 @@ pg_restore --no-owner --no-privileges -d "$NEON_URL" academy.dump
 - **Safari(아이폰)는 크로스 도메인 쿠키를 차단**해서 로그인이 사파리에서 실패할 수 있다.
   근본 해결은 도메인을 하나 사서 `example.kr`(닷홈) + `api.example.kr`(Render 커스텀 도메인)로 묶는 것.
   비로그인 기능(검색·비교·시세)은 영향 없다.
-- 소셜 로그인 키가 없는 동안 로그인/회원가입 버튼은 준비중 모달만 띄운다(`ComingSoonModal`).
-  키를 넣은 뒤에는 `LoginButtons.tsx`를 `<a href={loginUrl(...)}>`로 되돌리고
-  `UserMenu.tsx`의 버튼을 `/login` 링크로 되돌리면 된다.
+- **2026-08-02부터 로그인/회원가입 버튼이 실제 OAuth 링크로 연결돼 있다** (`ComingSoonModal` 제거됨,
+  `LoginButtons.tsx`는 `<a href={loginUrl(...)}>`, `UserMenu.tsx`는 `/login` 링크 사용).
+  **운영(Render) `GOOGLE_*`/`KAKAO_*` 키를 넣기 전까지는 버튼을 누르면 준비중 안내가 아니라
+  구글/카카오 쪽 에러 페이지("invalid_client" 등)가 뜬다.** 배포 전에 반드시 실 자격증명을
+  Render 환경변수에 채워 넣을 것 — tech-debt-tracker.md #4 참고.

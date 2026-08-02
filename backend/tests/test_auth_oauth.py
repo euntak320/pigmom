@@ -20,6 +20,13 @@ def test_build_authorize_url_contains_state_and_client_id() -> None:
     assert url.startswith("https://accounts.google.com/o/oauth2/v2/auth?")
 
 
+def test_build_authorize_url_kakao_scope_is_comma_separated() -> None:
+    # 카카오 인가 API는 scope를 쉼표로 구분한다. 공백이면 KOE205(동의항목 미설정)가 난다.
+    url = build_authorize_url("kakao", state="abc123")
+    assert url.startswith("https://kauth.kakao.com/oauth/authorize?")
+    assert "scope=profile_nickname,profile_image" in url
+
+
 def test_exchange_code_for_token_google() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.host == "oauth2.googleapis.com"

@@ -49,7 +49,10 @@ def _kakao_config() -> ProviderConfig:
         client_id=settings.kakao_client_id,
         client_secret=settings.kakao_client_secret,
         redirect_uri=settings.kakao_redirect_uri,
-        scope="profile_nickname profile_image account_email",
+        # 카카오는 구글(공백)과 달리 scope를 쉼표로 구분한다.
+        # account_email은 비즈 앱 전환을 해야 동의항목으로 켤 수 있어 제외했다.
+        # 비즈 앱 전환 후에는 ",account_email"을 다시 붙이면 된다.
+        scope="profile_nickname,profile_image",
     )
 
 

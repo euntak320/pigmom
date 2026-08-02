@@ -4,13 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchMe, logout as apiLogout } from "@/lib/api";
 import type { User } from "@/lib/types";
-import ComingSoonModal from "./ComingSoonModal";
 import styles from "./UserMenu.module.css";
 
 export default function UserMenu() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showComingSoon, setShowComingSoon] = useState(false);
 
   useEffect(() => {
     fetchMe()
@@ -30,13 +28,12 @@ export default function UserMenu() {
   if (!user) {
     return (
       <div className={styles.actions}>
-        <button type="button" className={styles.ghost} onClick={() => setShowComingSoon(true)}>
+        <Link href="/login" className={styles.ghost}>
           로그인
-        </button>
-        <button type="button" className={styles.solid} onClick={() => setShowComingSoon(true)}>
+        </Link>
+        <Link href="/login" className={styles.solid}>
           회원가입
-        </button>
-        <ComingSoonModal open={showComingSoon} onClose={() => setShowComingSoon(false)} />
+        </Link>
       </div>
     );
   }

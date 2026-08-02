@@ -21,8 +21,8 @@ export default function LoginPage() {
       </div>
       <div className={styles.formWrap}>
         <div className={styles.form}>
-          <div className={styles.mk2}>로그인</div>
-          <p className={styles.sub}>다니GO 계정으로 학원 비교를 이어가세요</p>
+          <div className={styles.mk2}>로그인·회원가입</div>
+          <p className={styles.sub}>구글 또는 카카오 계정으로 3초 만에 시작하세요</p>
           <LoginButtons />
           <p className={styles.terms}>
             로그인 시 <Link href="/terms">이용약관</Link> 및{" "}
