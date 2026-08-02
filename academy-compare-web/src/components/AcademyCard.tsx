@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Academy } from "@/lib/types";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import { formatTuitionShort } from "@/lib/tuition";
 import { useFavorites } from "@/lib/useFavorites";
 import { CheckIcon, HeartIcon, ScaleIcon, StarIcon } from "./icons";
@@ -28,7 +29,9 @@ export default function AcademyCard({
     <li className={`${styles.card} ${compact ? styles.compact : ""}`}>
       <div className={styles.thumb}>학원 사진</div>
       <div className={styles.body}>
-        {academy.field_name && <span className={styles.tag}>{academy.field_name}</span>}
+        {academy.field_name && (
+          <span className={styles.tag}>{categoryDisplayName(academy.field_name)}</span>
+        )}
         <Link href={`/academy?id=${academy.id}`} className={styles.name}>
           {academy.name}
         </Link>

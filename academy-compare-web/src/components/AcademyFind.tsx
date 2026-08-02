@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { fetchAcademies, fetchAcademyFields } from "@/lib/api";
 import { buildCompareHref } from "@/lib/compare";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import { useCompareCart } from "@/lib/useCompareCart";
 import type { Academy, SortKey } from "@/lib/types";
 import AcademyCard from "./AcademyCard";
@@ -128,7 +129,7 @@ export default function AcademyFind({
       <div className={styles.topSearch}>
         <div className={styles.topSearchInner}>
           <span className={styles.topSearchLabel}>
-            {regionName ? regionName : fieldFilter ? `${fieldFilter} · 전국` : "전체"}
+            {regionName ? regionName : fieldFilter ? `${categoryDisplayName(fieldFilter)} · 전국` : "전체"}
           </span>
           <button
             type="button"
@@ -189,7 +190,7 @@ export default function AcademyFind({
                     setPage(0);
                   }}
                 />
-                {name}
+                {categoryDisplayName(name)}
               </label>
             ))}
           </div>

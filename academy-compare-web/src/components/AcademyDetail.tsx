@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAcademy } from "@/lib/api";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import { formatTuitionFeeRaw, formatTuitionShort } from "@/lib/tuition";
 import { buildCompareHref } from "@/lib/compare";
 import { useCompareCart } from "@/lib/useCompareCart";
@@ -88,7 +89,9 @@ export default function AcademyDetail({ id }: { id: number }) {
       <div className={`container ${styles.body}`}>
         <div className={styles.main}>
           <div className={styles.tags}>
-            {academy.field_name && <span className={styles.tag}>{academy.field_name}</span>}
+            {academy.field_name && (
+              <span className={styles.tag}>{categoryDisplayName(academy.field_name)}</span>
+            )}
             {academy.course_name && (
               <span className={`${styles.tag} ${styles.tagO}`}>{academy.course_name}</span>
             )}

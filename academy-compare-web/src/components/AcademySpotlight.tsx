@@ -7,6 +7,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import { fetchAcademies } from "@/lib/api";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import { formatTuitionShort } from "@/lib/tuition";
 import type { Academy } from "@/lib/types";
 import { StarIcon } from "./icons";
@@ -98,7 +99,9 @@ export default function AcademySpotlight() {
                   <Link href={`/academy?id=${a.id}`} className={styles.card}>
                     <div className={styles.thumb}>학원 사진</div>
                     <div className={styles.body}>
-                      {a.field_name && <span className={styles.tag}>{a.field_name}</span>}
+                      {a.field_name && (
+                        <span className={styles.tag}>{categoryDisplayName(a.field_name)}</span>
+                      )}
                       <div className={styles.name}>{a.name}</div>
                       <div className={styles.meta}>
                         {a.average_rating != null ? (

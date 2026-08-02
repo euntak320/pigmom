@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAcademiesByIds } from "@/lib/api";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import { formatTuitionFeeRaw } from "@/lib/tuition";
 import type { Academy } from "@/lib/types";
 import { StarIcon } from "./icons";
@@ -87,7 +88,7 @@ export default function CompareView({ ids }: { ids: number[] }) {
             <div className={styles.row} style={{ gridTemplateColumns: `160px repeat(${academies.length}, 1fr)` }}>
               <div className={styles.k}>분야</div>
               {academies.map((a) => (
-                <Cell key={a.id}>{a.field_name ?? "—"}</Cell>
+                <Cell key={a.id}>{a.field_name ? categoryDisplayName(a.field_name) : "—"}</Cell>
               ))}
             </div>
             <div className={styles.row} style={{ gridTemplateColumns: `160px repeat(${academies.length}, 1fr)` }}>

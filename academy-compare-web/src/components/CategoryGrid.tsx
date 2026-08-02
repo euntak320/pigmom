@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAcademyFields } from "@/lib/api";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import styles from "./CategoryGrid.module.css";
 
 // 학원정보공시 등록 계열명에 맞춘 아이콘 — 새 계열명이 추가되면 fallback(📁)으로 표시된다.
@@ -69,7 +70,7 @@ export default function CategoryGrid() {
           <div className={styles.icon}>
             <span aria-hidden="true">{categoryEmoji(name)}</span>
           </div>
-          <div className={styles.name}>{name}</div>
+          <div className={styles.name}>{categoryDisplayName(name)}</div>
         </Link>
       ))}
     </div>

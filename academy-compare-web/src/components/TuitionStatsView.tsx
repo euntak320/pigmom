@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchTuitionStats } from "@/lib/api";
+import { categoryDisplayName } from "@/lib/categoryLabels";
 import type { TuitionStats } from "@/lib/types";
 import RegionPicker from "@/components/RegionPicker";
 import styles from "./TuitionStatsView.module.css";
@@ -142,7 +143,7 @@ export default function TuitionStatsView({
                 {stats.fields.map((f) => (
                   <li key={f.field_name} className={styles.fieldRow}>
                     <div className={styles.fieldHead}>
-                      <span className={styles.fieldName}>{f.field_name}</span>
+                      <span className={styles.fieldName}>{categoryDisplayName(f.field_name)}</span>
                       <span className={styles.fieldCount}>
                         {f.count.toLocaleString("ko-KR")}곳
                       </span>
